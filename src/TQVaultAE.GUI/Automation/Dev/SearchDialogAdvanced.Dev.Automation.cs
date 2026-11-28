@@ -54,4 +54,7 @@ public partial class SearchDialogAdvanced
 			this.toolTip.Show(text, list, point.X + 4, point.Y + 20);
 		return text;
 	}
+
+	/// <summary>Hides the matching items tool tip of a category list, as the pointer leaving it does.</summary>
+	internal void AutomationHideCountTooltip(Components.Layout.VirtualCheckedListBox list) => this.toolTip.Hide(list);
 }

@@ -2,6 +2,7 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
+using ModelContextProtocol;
 
 namespace TQVaultAE.Automation;
 
@@ -60,7 +61,7 @@ public static partial class ControlImages
 	public static (Bitmap Image, Rectangle Bounds) RenderWindow(IntPtr hwnd)
 	{
 		if (!GetWindowRect(hwnd, out var r))
-			throw new InvalidOperationException("GetWindowRect failed.");
+			throw new McpException("GetWindowRect failed: the window is gone.");
 		var bounds = Rectangle.FromLTRB(r.Left, r.Top, r.Right, r.Bottom);
 		return (Print(hwnd, bounds.Size), bounds);
 	}
@@ -73,7 +74,7 @@ public static partial class ControlImages
 		try
 		{
 			if (!PrintWindow(hwnd, hdc, PW_RENDERFULLCONTENT))
-				throw new InvalidOperationException("PrintWindow failed.");
+				throw new McpException("PrintWindow failed: the window cannot be copied.");
 		}
 		finally
 		{

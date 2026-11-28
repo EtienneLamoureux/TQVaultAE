@@ -30,6 +30,18 @@ internal static partial class AutomationTools
 				return Serialize(new { form = target.Text, type = target.GetType().Name, controls });
 			});
 
+		[McpServerTool(Name = "tag_box_text", Destructive = true)]
+		[Description("Puts a text in the new tag box (Tags > Add Tags) of the character menu without pressing Enter, as a name typed but not yet sent: capture_menu then shows it. Test tags only (names starting with 'test-'); empty clears the box. tag_box adds a tag.")]
+		public static string TagBoxText(
+			[Description("The text shown in the box.")] string text)
+			=> AutomationHost.OnUi(form =>
+			{
+				if (!string.IsNullOrEmpty(text) && !AutomationTestNames.IsTestTag(text))
+					throw new McpException($"Test tags only: the name must start with '{AutomationTestNames.TagPrefix}'.");
+				form.AutomationCharacterCombo.AutomationSetNewTagText(text);
+				return Serialize(new { text });
+			});
+
 		[McpServerTool(Name = "set_control", Destructive = true)]
 		[Description("Sets the value of a control of an open form or dialog, or of the settings shown in the main window ('Settings'), like a user would, so its own events run (CheckedChanged, ValueChanged, SelectedIndexChanged...). Value: true/false for check boxes, radio buttons and check group boxes; a number for numeric boxes and track bars (then Scroll is raised, as after a drag); the item text or '#index' for combo boxes (then SelectionChangeCommitted is raised, as after a pick in the list; any text for an editable one) and list boxes; the text for text boxes (then Validating, Validated and Leave are raised, as when the user leaves the box). Other control types are refused (use click_control or mouse_click). Returns the values of the form's input controls afterwards. Changes made in a dialog are applied by its OK button (close_dialog).")]
 		public static string SetControl(

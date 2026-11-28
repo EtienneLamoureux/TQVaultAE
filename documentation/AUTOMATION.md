@@ -303,7 +303,7 @@ General rules:
   Capture with `capture("tooltip")`.
 - **`search_count_tooltip(list, index)`** *(Debug)*: rests the pointer on a category list entry of the open Advanced
   Search dialog (the list's own MouseMove handler) and shows its "matching item(s)" tool tip; returns the text, the
-  screen bounds and a PNG of that native tool tip window (PrintWindow).
+  screen bounds and a PNG of that native tool tip window (PrintWindow), then hides it.
 
 ### State, search and mods
 
@@ -776,6 +776,8 @@ General rules:
     answers its confirmation with `OK` (the menu's own handler refreshes the menu and the character list).
   - `assign` / `unassign`: ticks or unticks an existing tag for the selected test character (see [Safety](#safety)).
   - Tags are shared by every character (`Config\TagConfig.json`): back the file up first.
+- **`tag_box_text(text)`** *(Debug)*: puts a `test-` name in the *Add Tags* box without pressing Enter, so
+  `capture_menu` shows it typed; empty clears it.
 - **`list_tags`**: read only. The character tags (`name`, `color` as `#RRGGBB`) and the selected character's
   (`selectedCharacterTags`).
 - **`tag_archive_all(tag, archived)`**: clicks *Archive all* or *Unarchive all* in a tag's menu, moving the save folders
