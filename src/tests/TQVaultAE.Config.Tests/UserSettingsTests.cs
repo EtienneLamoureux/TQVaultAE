@@ -105,6 +105,34 @@ public sealed class UserSettingsTests : IDisposable
 		}
 	}
 
+	#region Debug log
+
+	[Fact]
+	public void WantsDebugLog_DefaultSettings_IsFalse()
+		=> new UserSettings().WantsDebugLog.Should().BeFalse("the log file stays at Info unless a debug setting asks");
+
+	[Theory]
+	[InlineData(nameof(UserSettings.DebugEnabled))]
+	[InlineData(nameof(UserSettings.ARCFileDebugLevel))]
+	[InlineData(nameof(UserSettings.DatabaseDebugLevel))]
+	[InlineData(nameof(UserSettings.ItemDebugLevel))]
+	[InlineData(nameof(UserSettings.ItemAttributesDebugLevel))]
+	public void WantsDebugLog_OneDebugSettingOn_IsTrue(string setting)
+	{
+		var settings = new UserSettings();
+		var property = typeof(UserSettings).GetProperty(setting)!;
+		property.SetValue(settings, property.PropertyType == typeof(bool) ? true : 1);
+
+		settings.WantsDebugLog.Should().BeTrue();
+	}
+
+	[Fact]
+	public void WantsDebugLog_LootTableDebugOnly_IsFalse()
+		=> new UserSettings { LootTableDebugEnabled = true }.WantsDebugLog.Should()
+			.BeFalse("the loot table checks log warnings and errors, which Info keeps");
+
+	#endregion
+
 	#region Missing, empty, round trip
 
 	[Fact]

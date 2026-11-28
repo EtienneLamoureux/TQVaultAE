@@ -222,6 +222,7 @@ public static class Program
 			Program.ServiceProvider = scol.BuildServiceProvider();
 
 			var userSettings = ServiceProvider.GetRequiredService<UserSettings>();
+			TQVaultAE.GUI.Infrastructure.LogFileLevel.Apply(userSettings.WantsDebugLog);
 
 			// The MCP automation endpoint, when the user turned it on in the settings (off by default). See documentation/mcp.md
 			TQVaultAE.GUI.Automation.AutomationHost.Apply(userSettings.EnableMcpServer, userSettings.McpServerPort, LoggerFactory);

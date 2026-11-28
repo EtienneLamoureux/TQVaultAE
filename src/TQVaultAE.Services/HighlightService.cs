@@ -85,13 +85,8 @@ public class HighlightService(
 
 			if (hasSearch)
 			{
-				var (isRegex, _, regex, regexIsValid) = StringHelper.IsTQVaultSearchRegEx(this.HighlightSearch);
-
-				availableItems = availableItems.Where(i =>
-					isRegex && regexIsValid
-						? i.FriendlyNames.FulltextIsMatchRegex(regex!)
-						: i.FriendlyNames.FulltextIsMatchIndexOf(this.HighlightSearch!)
-				);
+				var isMatch = ToFriendlyNameResult.FulltextMatcher(this.HighlightSearch!);
+				availableItems = availableItems.Where(i => isMatch(i.FriendlyNames));
 			}
 
 			if (this.HighlightFilter is { } filter)

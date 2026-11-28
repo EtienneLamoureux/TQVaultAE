@@ -101,12 +101,11 @@ public interface IItemDatabaseService
 	IReadOnlyList<T> KeepEntriesMatching<T>(IEnumerable<T> entries, Func<T, IEnumerable<SearchResult>> resultsOf, IEnumerable<SearchResult> results);
 
 	/// <summary>
-	/// Performs a full-text search on items.
+	/// Performs a full-text search on items (<see cref="TQVaultAE.Domain.Results.ToFriendlyNameResult.FulltextMatcher"/>).
 	/// </summary>
-	/// <param name="searchText">The search text.</param>
-	/// <param name="isRegex">Whether the search text is a regex pattern.</param>
+	/// <param name="searchText">The search text: <c>/pattern</c> for a regular expression, else a literal.</param>
 	/// <returns>Matching results.</returns>
-	IReadOnlyList<SearchResult> FullTextSearch(string searchText, bool isRegex = false);
+	IReadOnlyList<SearchResult> FullTextSearch(string searchText);
 
 	/// <summary>
 	/// Finds the items matching <paramref name="source"/> for the item menu's <i>Search</i> (<see cref="ItemCopySearch"/>)

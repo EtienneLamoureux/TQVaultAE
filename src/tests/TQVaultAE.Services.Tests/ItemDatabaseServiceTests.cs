@@ -350,6 +350,67 @@ public class ItemDatabaseServiceTests
 		result.Should().BeEmpty();
 	}
 
+	/// <summary>
+	/// Loads a rune whose damage lines are only in its attributes (or in <paramref name="runeFlavor"/>) and a sword
+	/// with neither; returns the rune.
+	/// </summary>
+	private async Task<Item> AddRuneAndSwordAsync(params string[] runeFlavor)
+	{
+		var rune = CreateTestItem();
+		var sword = CreateTestItem();
+		_mockItemProvider.Setup(x => x.GetFriendlyNames(rune, It.IsAny<FriendlyNamesExtraScopes?>(), It.IsAny<bool>()))
+			.Returns(new ToFriendlyNameResult(rune)
+			{
+				BaseItemInfoDescription = "Rune of Test",
+				BaseAttributes = ["+25% Cold Damage", "Fire Damage"],
+				FlavorText = runeFlavor,
+			});
+		_mockItemProvider.Setup(x => x.GetFriendlyNames(sword, It.IsAny<FriendlyNamesExtraScopes?>(), It.IsAny<bool>()))
+			.Returns(new ToFriendlyNameResult(sword) { BaseItemInfoDescription = "Sword", BaseAttributes = ["+10 Strength"] });
+		_service.TryAddItemToDatabase(rune);
+		_service.TryAddItemToDatabase(sword);
+		await _service.WarmUpAsync();
+		return rune;
+	}
+
+	[Theory]
+	[InlineData("/rune")]       // the leading slash marks the pattern, it is not part of it
+	[InlineData("/^rune of")]   // anchored on the name line
+	[InlineData("/RUNE")]       // ignoring case, as the literal search
+	public async Task FullTextSearch_WithRegex_MatchesThePatternWithoutTheSlash(string search)
+	{
+		var rune = await AddRuneAndSwordAsync();
+
+		_service.FullTextSearch(search).Select(r => r.Item).Should().Equal(rune);
+	}
+
+	[Theory]
+	[InlineData(@"/\+.+%.+(cold|fire) damage")] // the example of documentation/ADVANCEDSEARCH.md
+	[InlineData("cold damage")]                  // the literal search reads the same lines
+	public async Task FullTextSearch_MatchesTheAttributes_NotOnlyTheName(string search)
+	{
+		var rune = await AddRuneAndSwordAsync();
+
+		_service.FullTextSearch(search).Select(r => r.Item).Should().Equal(rune);
+	}
+
+	[Fact]
+	public async Task FullTextSearch_WithRegex_MatchesEachLineApart()
+	{
+		await AddRuneAndSwordAsync();
+
+		// "Cold Damage" ends one line and "Fire Damage" starts the next one.
+		_service.FullTextSearch("/cold damage.*fire").Should().BeEmpty();
+	}
+
+	[Fact]
+	public async Task FullTextSearch_WithInvalidRegex_SearchesTheTextLiterally()
+	{
+		var rune = await AddRuneAndSwordAsync("/(test");
+
+		_service.FullTextSearch("/(test").Select(r => r.Item).Should().Equal(rune);
+	}
+
 	[Fact]
 	public void ExecuteAdvancedSearch_WithHasSkill_KeepsOnlyTheItemsGrantingASkill()
 	{
