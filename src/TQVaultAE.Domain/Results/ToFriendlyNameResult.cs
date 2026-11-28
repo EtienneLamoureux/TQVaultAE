@@ -46,15 +46,20 @@ public partial class ToFriendlyNameResult
 
 
 	public bool FulltextIsMatch(string? search)
+		=> !string.IsNullOrWhiteSpace(search) && FulltextMatcher(search)(this);
+
+	/// <summary>
+	/// The full text test for <paramref name="search"/> in the TQVault search syntax, parsed once for many items:
+	/// <c>/pattern</c> is a regular expression, any other text (an invalid pattern included) a literal search,
+	/// both ignoring case.
+	/// </summary>
+	public static Func<ToFriendlyNameResult, bool> FulltextMatcher(string search)
 	{
-		if (string.IsNullOrWhiteSpace(search)) return false;
+		var (isRegex, _, regex, regexIsValid) = StringHelper.IsTQVaultSearchRegEx(search);
 
-		var isrex = StringHelper.IsTQVaultSearchRegEx(search);
-
-		if (isrex.IsRegex)
-			return FulltextIsMatchRegex(isrex.Pattern);
-
-		return FulltextIsMatchIndexOf(search);
+		return isRegex && regexIsValid
+			? fnr => fnr.FulltextIsMatchRegex(regex!)
+			: fnr => fnr.FulltextIsMatchIndexOf(search);
 	}
 
 	public bool FulltextIsMatchIndexOf(string? search)

@@ -1,5 +1,4 @@
 using System.Collections.Concurrent;
-using System.Text.RegularExpressions;
 using Microsoft.Extensions.Logging;
 using TQVaultAE.Application.Contracts.Providers;
 using TQVaultAE.Application.Contracts.Services;
@@ -210,7 +209,7 @@ public class ItemDatabaseService(
 	#region Search Methods
 
 	/// <inheritdoc/>
-	public IReadOnlyList<SearchResult> FullTextSearch(string searchText, bool isRegex = false)
+	public IReadOnlyList<SearchResult> FullTextSearch(string searchText)
 	{
 		if (string.IsNullOrWhiteSpace(searchText))
 			return Array.Empty<SearchResult>();
@@ -219,7 +218,8 @@ public class ItemDatabaseService(
 		if (itemDatabase is null || itemDatabase.IsEmpty)
 			return Array.Empty<SearchResult>();
 
-		return this.ApplyTextSearch(itemDatabase, searchText, isRegex).ToList();
+		var isMatch = ToFriendlyNameResult.FulltextMatcher(searchText);
+		return itemDatabase.Where(r => r.FriendlyNames is not null && isMatch(r.FriendlyNames)).ToList();
 	}
 
 	/// <inheritdoc/>
@@ -406,40 +406,6 @@ public class ItemDatabaseService(
 			return Array.Empty<T>();
 
 		return entries.Where(e => resultsOf(e).Any(resultSet.Contains)).ToList();
-	}
-
-	#endregion
-
-	#region Private Helper Methods
-
-	/// <summary>
-	/// Applies text search to results.
-	/// </summary>
-	private IEnumerable<SearchResult> ApplyTextSearch(IEnumerable<SearchResult> results, string searchText, bool isRegex)
-	{
-		if (string.IsNullOrWhiteSpace(searchText))
-			return results;
-
-		if (isRegex)
-		{
-			try
-			{
-				var regex = new Regex(searchText, RegexOptions.IgnoreCase | RegexOptions.Compiled);
-				return results.Where(r => r.FriendlyNames is not null &&
-					regex.IsMatch(r.FriendlyNames.FullNameClean ?? string.Empty));
-			}
-			catch (ArgumentException)
-			{
-				// Invalid regex, fall back to contains
-				return results.Where(r => r.FriendlyNames is not null &&
-					(r.FriendlyNames.FullNameClean ?? string.Empty).Contains(searchText, StringComparison.OrdinalIgnoreCase));
-			}
-		}
-		else
-		{
-			return results.Where(r => r.FriendlyNames is not null &&
-				r.FriendlyNames.FulltextIsMatchIndexOf(searchText));
-		}
 	}
 
 	#endregion
