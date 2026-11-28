@@ -45,12 +45,7 @@ public partial class SearchDialogAdvanced
 		if (string.IsNullOrWhiteSpace(txt))
 			searchTermBoxItem.MatchingResults = [];
 		else
-		{
-			// Item fulltext search using service method
-			var (isRegex, _, regex, regexIsValid) = StringHelper.IsTQVaultSearchRegEx(txt);
-
-			searchTermBoxItem.MatchingResults = this.ItemDatabaseService.FullTextSearch(txt, isRegex && regexIsValid).ToList();
-		}
+			searchTermBoxItem.MatchingResults = this.ItemDatabaseService.FullTextSearch(txt).ToList();
 
 		// When this method is used as a BoxItem factory, i don't want the textbox to keep the reference.
 		if (searchTerm is not null)
