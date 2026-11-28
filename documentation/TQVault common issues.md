@@ -18,6 +18,7 @@ If an issue is not known, it is helpful to turn on debugging to help isolate the
 ### Solution 
 Manually edit the config file (`UserConfig.xml`, next to `TQVaultAE.exe`) to turn on debugging. Set the keys below in the file; if one is missing (TQVault has not saved its settings yet), add it.   
 Each level key works on its own. The *DebugEnabled* key adds a few more messages.   
+Without any of these keys, the log file (`Logging` folder, next to `TQVaultAE.exe`) keeps only information, warnings and errors.   
    
 - ARCFileDebugLevel - Used for debugging the decoding of the arc files.   
 - DatabaseDebugLevel - Used for debugging of decoding and loading the databases. Resource loading issues should be shown here.   

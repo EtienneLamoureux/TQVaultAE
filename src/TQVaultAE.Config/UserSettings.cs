@@ -274,6 +274,18 @@ public class UserSettings
 	[XmlElement(ElementName = nameof(DebugEnabled))]
  	public bool DebugEnabled { get; set; }
 
+	/// <summary>
+	/// Whether a debug setting asks for debug log lines (<see cref="DebugEnabled"/> or a debug level above 0): the log
+	/// file then takes the Debug level, else Info.
+	/// </summary>
+	[XmlIgnore]
+	public bool WantsDebugLog
+		=> this.DebugEnabled
+		|| this.ARCFileDebugLevel > 0
+		|| this.DatabaseDebugLevel > 0
+		|| this.ItemDebugLevel > 0
+		|| this.ItemAttributesDebugLevel > 0;
+
 	[XmlElement(ElementName = nameof(TQOriginalHowtoUrl))]
 	public string TQOriginalHowtoUrl { get; set; } = "https://github.com/EtienneLamoureux/TQVaultAE/blob/master/documentation/TQORIGINAL.md";
 
