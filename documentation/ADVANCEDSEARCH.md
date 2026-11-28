@@ -65,11 +65,8 @@ You can hide it.
 
 ![ShowHide](advancedsearch/showhide.png)
 
-Not on the screenshots:
-
-- the "Mod" category: the mods the items come from (the mod whose data gave at least one of the item's records, read
-  with the data of its vault, character or shared stash), installed mods first;
-- the "Modded" quick filter: keeps every item from a mod.
+The "Mod" category lists the mods the items come from (the mod whose data gave at least one of the item's records, read
+with the data of its vault, character or shared stash), installed mods first.
 
 ---
 
@@ -119,7 +116,7 @@ You can setup a requirement range.
 ---
 
 ### <a id="QuickFilters"></a>Quick filters
-You can narrow the results with these quick filters before being specific.
+You can narrow the results with these quick filters before being specific. "Modded" keeps every item from a mod.
 
 ![Quick filters](advancedsearch/quickfilters.png)
 
