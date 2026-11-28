@@ -75,6 +75,7 @@ public static class Program
 	private static string? StartServices(ILoggerFactory loggerFactory)
 	{
 		Program.ServiceProvider = ConfigureServices(loggerFactory).BuildServiceProvider();
+		TQVaultAE.GUI.Infrastructure.LogFileLevel.Apply(Program.ServiceProvider.GetRequiredService<UserSettings>().WantsDebugLog);
 
 		var gamePathResolver = Program.ServiceProvider.GetRequiredService<IGamePathService>();
 		try
