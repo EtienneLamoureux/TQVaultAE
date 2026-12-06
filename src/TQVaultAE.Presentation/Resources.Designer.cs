@@ -3899,7 +3899,7 @@ namespace TQVaultAE.Presentation {
         /// <summary>
         ///   Looks up a localized string similar to All &quot;in game&quot; update of a monitored save file (Player, Stash, Transfer Stash, Relic Stash) are visible in real time in TQVaultAE.
         ///In case you have unsaved changes in TQVaultAE, the &quot;in game&quot; saving system prevail and override your changes.
-        ///You still have to close TQVaultAE to apply your changes.
+        ///The &quot;Save&quot; button of the toolbar saves your changes without closing TQVaultAE.
         ///    .
         /// </summary>
         public static string SettingsEnableHotReloadTT {

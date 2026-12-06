@@ -1045,8 +1045,7 @@ TQVault关闭仍有物品在垃圾桶时将不会有提示信息。</value>
   </data>
     <data name="SettingsEnableHotReloadTT" xml:space="preserve">
     <value>在TQVaultAE中，所有受监控的保存文件（玩家、存储箱、转移存储箱、遗物存储箱）在“游戏中”的更新都是实时可见的。
-如果您在TQVaultAE中有未保存的更改，则以“游戏中”保存系统为准，并覆盖您的更改。
-您要关闭TQVaultAE才能应用更改。</value>
+如果您在TQVaultAE中有未保存的更改，则以“游戏中”保存系统为准，并覆盖您的更改。</value>
   </data>
     <data name="ItemEmbers" xml:space="preserve">
     <value>永恒余烬物品</value>
