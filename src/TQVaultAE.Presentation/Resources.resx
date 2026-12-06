@@ -1236,7 +1236,7 @@ Would you like to disable loading all files?</value>
 	<data name="SettingsEnableHotReloadTT" xml:space="preserve">
     <value>All "in game" update of a monitored save file (Player, Stash, Transfer Stash, Relic Stash) are visible in real time in TQVaultAE.
 In case you have unsaved changes in TQVaultAE, the "in game" saving system prevail and override your changes.
-You still have to close TQVaultAE to apply your changes.
+The "Save" button of the toolbar saves your changes without closing TQVaultAE.
     </value>
   </data>
 	<data name="DuplicateCharacter_SourceRequired" xml:space="preserve">

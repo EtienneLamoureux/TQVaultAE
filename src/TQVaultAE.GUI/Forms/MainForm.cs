@@ -195,6 +195,7 @@ Item Debug Level: {ItemDebugLevel}
 		this.showVaulButton.Text = Resources.MainFormBtnPanelSelect;
 		this.Icon = Images.TQVIcon;
 		this.searchButton.Text = Resources.MainFormSearchButtonText;
+		this.saveButton.Text = Resources.GlobalSave;
 
 #if DEBUG
 		this.DebugLayoutBorderVisible = false;// Set here what you want during debug
