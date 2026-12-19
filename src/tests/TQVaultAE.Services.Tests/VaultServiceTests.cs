@@ -29,6 +29,7 @@ public class VaultServiceTests
 	private readonly UserSettings _userSettings;
 	private readonly Mock<IItemProvider> _mockItemProvider;
 	private readonly Mock<IItemTextFormatter> _mockItemText;
+	private readonly Mock<IVaultAffinityOrderService> _mockAffinityOrder = new();
 	private readonly VaultService _vaultService;
 
 	/// <summary>
@@ -61,7 +62,8 @@ public class VaultServiceTests
 			_mockPathIO.Object,
 			_userSettings,
 			_mockItemProvider.Object,
-			_mockItemText.Object
+			_mockItemText.Object,
+			_mockAffinityOrder.Object
 		);
 	}
 
@@ -674,6 +676,7 @@ public class VaultServiceTests
 		_sessionContext.Vaults.ContainsKey(newFile).Should().BeFalse();
 		// The items found under the old name go; they come back under the new one when it is loaded.
 		_mockItemDatabaseService.Verify(x => x.RemoveContainerFromDatabase(oldFile), Times.Once);
+		_mockAffinityOrder.Verify(x => x.Rename("Gear", IVaultService.MainVault), Times.Once);
 	}
 
 	[Fact]
@@ -706,6 +709,7 @@ public class VaultServiceTests
 		renamed.Should().BeFalse();
 		_mockFileIO.Verify(x => x.Move(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
 		_sessionContext.Vaults.ContainsKey(oldFile).Should().BeTrue();
+		_mockAffinityOrder.Verify(x => x.Rename(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
 	}
 
 	[Fact]

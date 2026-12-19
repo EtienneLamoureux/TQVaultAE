@@ -285,6 +285,8 @@ public partial class MainForm
 		{
 			GamePathResolver.TQVaultSaveFolder = settings.VaultPath;
 			this.vaultService.UpdateVaultPath(settings.VaultPath);
+			// Its affinities are those of the other folder's vaults
+			this.mainView.CloseVaultAffinities();
 			this.mainView.GetVaultList(true);
 		}
 
@@ -326,7 +328,7 @@ public partial class MainForm
 
 		if (restart)
 		{
-			if (this.DoCloseStuff())
+			if (this.mainView.ConfirmDropVaultAffinities() && this.DoCloseStuff())
 				System.Windows.Forms.Application.Restart();
 		}
 	}

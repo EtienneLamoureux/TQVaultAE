@@ -42,6 +42,16 @@ public class AutoMoveRulesTests
 		=> ItemActionRules.MoveDestinations(new MoveContext(
 			here, sackType, maxSacks, playerSackCount, panels ?? AllPanels, secondaryVaultShown, immortalThrone, item));
 
+	[Fact]
+	public void Clicked_AnItemOfTheSelection_ActsOnTheWholeSelection_AnotherItemOnItself()
+	{
+		Item first = Sized(1, 1), second = Sized(1, 1), other = Sized(1, 1);
+
+		AutoMovePlanner.Clicked([first, second], second).Should().Equal(first, second);
+		AutoMovePlanner.Clicked([first, second], other).Should().ContainSingle().Which.Should().BeSameAs(other);
+		AutoMovePlanner.Clicked(null, other).Should().ContainSingle().Which.Should().BeSameAs(other);
+	}
+
 	#region MoveDestinations
 
 	[Fact]

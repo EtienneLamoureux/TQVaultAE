@@ -212,6 +212,12 @@ public class UserSettings
 	public SortSettings Sort { get; set; } = new();
 
 	/// <summary>
+	/// A dispatch by affinity sends the items no vault takes to the vault shown. Off by default: they stay.
+	/// </summary>
+	[XmlElement(ElementName = nameof(DispatchUnclaimedToShownVault))]
+	public bool DispatchUnclaimedToShownVault { get; set; } = false;
+
+	/// <summary>
 	/// The key and mouse bindings changed by the user: <c>&lt;KeyBinds ItemDuplicateClick="Ctrl+Click" /&gt;</c>.
 	/// Missing or empty, every action has its default.
 	/// </summary>

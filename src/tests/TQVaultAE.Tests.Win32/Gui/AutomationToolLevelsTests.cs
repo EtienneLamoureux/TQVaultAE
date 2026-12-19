@@ -47,7 +47,7 @@ public sealed class AutomationToolLevelsTests
 		"mouse_click", "mouse_wheel", "move_window", "open_form", "open_input_dialog", "picture_fault", "player_stats_fonts",
 		"player_stats_hover", "press_key", "raw_tooltip_lines", "recent_log", "results_move", "recent_sounds", "search_count_tooltip", "search_dialog_scroll",
 		"search_dialog_state", "search_tooltip", "set_control", "set_grid_cell", "socket_click", "stash_background_switch", "tag_box_text", "text_fit",
-		"tooltip_text_dump", "window_bounds", "window_state", "zoom",
+		"tooltip_text_dump", "vault_affinities", "vault_dispatch", "window_bounds", "window_state", "zoom",
 	];
 
 	private static IEnumerable<string> ToolNames(Type type)

@@ -124,6 +124,7 @@ public partial class MainFormUserControl
 		MenuStyle.Apply(vaultExportContextMenu, this.Services.FontService, this.Services.UIService.FontZoom);
 
 		vaultExportContextMenu.Items.Add(Resources.MainFormMaintainVault, null, (s, e) => this.MaintainVaultFilesDialog());
+		vaultExportContextMenu.Items.Add(Resources.VaultAffinitiesMenu, null, (s, e) => this.EditVaultAffinities());
 
 		// The vault's mod: built when the menu opens, for the vault shown then.
 		vaultExportContextMenu.Items.Add("-");

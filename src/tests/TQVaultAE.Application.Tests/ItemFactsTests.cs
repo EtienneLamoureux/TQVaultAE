@@ -46,7 +46,7 @@ public class ItemFactsTests
 
 		facts.Tier.Should().Be(expected);
 		facts.GameTier.Should().Be(expected);
-		ItemTiers.Game.Should().Contain(expected, "a condition only accepts the listed tiers");
+		ItemTiers.All.Should().Contain(expected, "a condition only accepts the listed tiers");
 	}
 
 	[Fact]
@@ -84,6 +84,21 @@ public class ItemFactsTests
 		Facts(sword).Stats.Should().BeEquivalentTo("fire", "physical", "pet");
 	}
 
+	[Theory]
+	[InlineData("characterStrength", "attributes", "strength")]
+	[InlineData("characterLifeModifier", "attributes", "health")]
+	[InlineData("characterMana", "attributes", "energy")]
+	[InlineData("characterLifeRegen", "regeneration", "regenhealth")]
+	[InlineData("characterManaRegenModifier", "regeneration", "regenenergy")]
+	[InlineData("characterRunSpeedModifier", "speed", "speedrun")]
+	[InlineData("characterTotalSpeedModifier", "speed", "speedattack", "speedcast", "speedrun")]
+	[InlineData("characterAttackSpeed")]
+	[InlineData("defensiveElementalResistance", "resist", "resistfire", "resistcold", "resistlightning", "resistelemental")]
+	[InlineData("defensiveStun", "resist", "resiststun")]
+	[InlineData("defensiveConvert", "resist")]
+	public void AttributesAndResistances_GiveTheirKindAndTheWhole(string field, params string[] stats)
+		=> Facts(Create(Item.ICLASS_SWORD, (field, 10f))).Stats.Should().BeEquivalentTo(stats);
+
 	[Fact]
 	public void SocketedRelic_GivesItsRecordAndStats()
 	{
@@ -93,7 +108,7 @@ public class ItemFactsTests
 
 		var facts = Facts(sword);
 		facts.Relics.Should().Equal("records/test/relic.dbr");
-		facts.Stats.Should().BeEquivalentTo("resist");
+		facts.Stats.Should().BeEquivalentTo("resist", "resistcold");
 		facts.Shards.Should().BeNull("the sword itself has no shards");
 		facts.Complete.Should().BeNull();
 	}

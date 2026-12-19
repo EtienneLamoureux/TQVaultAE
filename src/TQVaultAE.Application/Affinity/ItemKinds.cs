@@ -39,6 +39,19 @@ public static class ItemKinds
 		["quest"] = [Item.ICLASS_QUESTITEM],
 	}.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
 
+	/// <summary>The names of <see cref="Aliases"/>, in display order.</summary>
+	public static readonly IReadOnlyList<string> All =
+	[
+		"weapon", "sword", "axe", "mace", "spear", "bow", "thrown", "staff", "shield",
+		"armor", "head", "chest", "arms", "legs",
+		"jewelry", "ring", "amulet",
+		"relic", "charm", "artifact", "formula", "scroll", "mysticalpotion", "potion", "dye", "quest",
+	];
+
+	/// <summary>The name of <see cref="All"/> that stands for one class alone; the class itself when none does.</summary>
+	public static string NameOf(string itemClass)
+		=> All.FirstOrDefault(name => Aliases[name].Contains(itemClass, StringComparer.OrdinalIgnoreCase)) ?? itemClass;
+
 	/// <summary>The class patterns of a condition's value: its alias's, else the value itself.</summary>
 	public static IReadOnlyList<string> Patterns(string value)
 		=> Aliases.TryGetValue(value, out var patterns) ? patterns : [value];

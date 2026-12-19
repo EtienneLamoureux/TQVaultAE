@@ -20,7 +20,8 @@ public class VaultService(
 	IPathIO pathIO,
 	UserSettings userSettings,
 	IItemProvider itemProvider,
-	IItemTextFormatter itemText) : IVaultService
+	IItemTextFormatter itemText,
+	IVaultAffinityOrderService affinityOrder) : IVaultService
 {
 	private readonly ILogger Log = log;
 	private readonly SessionContext userContext = userContext;
@@ -33,6 +34,7 @@ public class VaultService(
 	private readonly UserSettings UserSettings = userSettings;
 	private readonly IItemProvider ItemProvider = itemProvider;
 	private readonly IItemTextFormatter ItemText = itemText;
+	private readonly IVaultAffinityOrderService AffinityOrder = affinityOrder;
 
 	/// <summary>
 	/// Creates a new empty vault file.
@@ -442,6 +444,7 @@ public class VaultService(
 		// The search finds the items again under the new name once the renamed vault is loaded.
 		this.ItemDatabaseService.RemoveContainerFromDatabase(oldFileName);
 		this.ItemDatabaseService.RemoveContainerFromDatabase(newFileName);
+		this.AffinityOrder.Rename(oldName, newName);
 		return true;
 	}
 

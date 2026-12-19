@@ -30,6 +30,7 @@ public enum KeyBindAction
 	MoveToPlayer,
 	MoveToVault,
 	MoveToStash,
+	DispatchClick,
 
 	// Window
 	Search,
@@ -200,6 +201,7 @@ public static class KeyBindRegistry
 		D(KeyBindAction.MoveToPlayer, KeyBindCategory.Moving, KeyBindKind.Key, K("Right")),
 		D(KeyBindAction.MoveToVault, KeyBindCategory.Moving, KeyBindKind.Key, K("Left")),
 		D(KeyBindAction.MoveToStash, KeyBindCategory.Moving, KeyBindKind.Key, K("Down")),
+		D(KeyBindAction.DispatchClick, KeyBindCategory.Moving, KeyBindKind.Click, K(KeyGesture.Click, Ctrl | Shift)),
 
 		D(KeyBindAction.Search, KeyBindCategory.Window, KeyBindKind.Key, K("F", Ctrl)),
 		D(KeyBindAction.CopyToClipboard, KeyBindCategory.Window, KeyBindKind.Key, K("C", Ctrl)),

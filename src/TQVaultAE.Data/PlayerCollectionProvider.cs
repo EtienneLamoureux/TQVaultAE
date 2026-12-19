@@ -9,6 +9,7 @@ using TQVaultAE.Application.Contracts.Services;
 using Microsoft.Extensions.Logging;
 using System.Text;
 using System.Text.Json;
+using TQVaultAE.Application.Affinity;
 using TQVaultAE.Application.Session;
 using TQVaultAE.Data.Dto;
 using TQVaultAE.Domain.Entities;
@@ -172,6 +173,7 @@ public class PlayerCollectionProvider(ILogger<PlayerCollectionProvider> log, IIt
 			// The mod's name, and apart where it is installed from.
 			mod = ModIdentity.NameOf(pc.Mod),
 			modSource = ModIdentity.SourceOf(pc.Mod),
+			affinity = pc.Affinity is { } affinity ? ItemAffinityJson.Write(affinity) : pc.UnreadAffinity,
 			sacks = pc.Select(sack => new SackDto()
 			{
 				iconinfo = sack.BagButtonIconInfo,
@@ -264,6 +266,9 @@ public class PlayerCollectionProvider(ILogger<PlayerCollectionProvider> log, IIt
 		pc.currentlyFocusedSackNumber = vaultDto.currentlyFocusedSackNumber;
 		pc.currentlySelectedSackNumber = vaultDto.currentlySelectedSackNumber;
 		pc.Mod = ModIdentity.Compose(vaultDto.mod, vaultDto.modSource);
+		pc.LoadAffinity(vaultDto.affinity);
+		if (pc.UnreadAffinity is not null)
+			Log.LogWarning("The affinity of the vault {Vault} could not be read: it attracts no item ({File})", pc.PlayerName, path);
 
 		pc.Sacks = vaultDto.sacks.Select(s => new SackCollection()
 		{

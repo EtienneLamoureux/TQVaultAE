@@ -138,6 +138,8 @@ public partial class VaultPanel
 
 				if (this.Vault is not null)
 				{
+					this.AddDispatchMenuItems();
+
 					this.contextMenu.Items.Add("-");
 					this.contextMenu.Items.Add(Resources.PlayerPanelChangeIcon).Tag = BagMenuAction.ChangeIcon;
 					this.contextMenu.Items.Add(Resources.PlayerPanelCopyIcon).Tag = BagMenuAction.CopyIcon;
@@ -253,7 +255,7 @@ public partial class VaultPanel
 		{
 			foreach (AutoSortButton autoSortButton in this.autoSortButtons)
 			{
-				autoSortButton.Visible = false;
+				this.ShowSortButton(autoSortButton.ButtonNumber, false);
 			}
 		}
 	}
@@ -265,11 +267,11 @@ public partial class VaultPanel
 	{
 		if (this.autoSortButtons is not null && this.autoSortButtons.Count > 0)
 		{
-			this.autoSortButtons[0].Visible = true;
+			this.ShowSortButton(0, true);
 
 			if (this.autoSortButtons.Count == 2)
 			{
-				this.autoSortButtons[1].Visible = this.ShownPlayer.NumberOfSacks - this.BagPanelOffset > 0;
+				this.ShowSortButton(1, this.ShownPlayer.NumberOfSacks - this.BagPanelOffset > 0);
 			}
 		}
 	}

@@ -13,12 +13,64 @@ public static class ItemStatFields
 	public static readonly IReadOnlyList<string> Damage =
 		["physical", "pierce", "fire", "cold", "lightning", "poison", "vitality", "elemental", "bleeding", "leech", "pet"];
 
-	/// <summary>The character stats, in display order.</summary>
+	/// <summary>Each attribute's record fields.</summary>
+	private static readonly Dictionary<string, string[]> Attributes = new()
+	{
+		["strength"] = ["characterStrength", "characterStrengthModifier"],
+		["intelligence"] = ["characterIntelligence", "characterIntelligenceModifier"],
+		["dexterity"] = ["characterDexterity", "characterDexterityModifier"],
+		["health"] = ["characterLife", "characterLifeModifier"],
+		["energy"] = ["characterMana", "characterManaModifier"],
+	};
+
+	private static readonly Dictionary<string, string[]> Regenerations = new()
+	{
+		["regenhealth"] = ["characterLifeRegen", "characterLifeRegenModifier"],
+		["regenenergy"] = ["characterManaRegen", "characterManaRegenModifier"],
+	};
+
+	/// <summary>Each speed's record fields. A bonus to the total speed is one to the three.</summary>
+	private static readonly Dictionary<string, string[]> Speeds = new()
+	{
+		["speedattack"] = ["characterAttackSpeedModifier", "characterTotalSpeedModifier"],
+		["speedcast"] = ["characterSpellCastSpeedModifier", "characterTotalSpeedModifier"],
+		["speedrun"] = ["characterRunSpeedModifier", "characterTotalSpeedModifier"],
+	};
+
+	/// <summary>Each resistance's record fields. An elemental resistance is one to fire, cold and lightning.</summary>
+	private static readonly Dictionary<string, string[]> Resistances = new()
+	{
+		["resistphysical"] = ["defensivePhysical"],
+		["resistpierce"] = ["defensivePierce"],
+		["resistfire"] = ["defensiveFire", "defensiveElementalResistance"],
+		["resistcold"] = ["defensiveCold", "defensiveElementalResistance"],
+		["resistlightning"] = ["defensiveLightning", "defensiveElementalResistance"],
+		["resistelemental"] = ["defensiveElementalResistance"],
+		["resistpoison"] = ["defensivePoison"],
+		["resistvitality"] = ["defensiveLife"],
+		["resistbleeding"] = ["defensiveBleeding"],
+		["resistleech"] = ["defensiveSlowLifeLeach", "defensiveSlowManaLeach"],
+		["resiststun"] = ["defensiveStun"],
+		["resistsleep"] = ["defensiveSleep"],
+		["resistfreeze"] = ["defensiveFreeze"],
+		["resistpetrify"] = ["defensivePetrify"],
+		["resisttrap"] = ["defensiveTrap"],
+		["resistslow"] = ["defensiveTotalSpeedResistance"],
+		["resistdisruption"] = ["defensiveDisruption"],
+	};
+
+	/// <summary>The resistances too few items have for a stat of their own.</summary>
+	private static readonly string[] RareResistances = ["defensiveConvert", "defensiveConfusion", "defensiveFear", "defensiveManaBurnRatio"];
+
+	/// <summary>The character stats, in display order: an attribute, a regeneration, a speed or a resistance of any kind, then each kind.</summary>
 	public static readonly IReadOnlyList<string> Character =
-		["attributes", "health", "speed", "recharge", "offense", "defense", "resist", "retaliation"];
+	[
+		"attributes", .. Attributes.Keys, "regeneration", .. Regenerations.Keys, "speed", .. Speeds.Keys, "recharge", "offense", "defense",
+		"resist", .. Resistances.Keys, "retaliation",
+	];
 
 	/// <summary>Each stat's record fields: one with a value gives the stat.</summary>
-	public static readonly FrozenDictionary<string, string[]> Fields = new Dictionary<string, string[]>
+	public static readonly FrozenDictionary<string, string[]> Fields = new Dictionary<string, string[]>([.. Attributes, .. Regenerations, .. Speeds, .. Resistances])
 	{
 		["physical"] = ["offensivePhysicalMin", "offensivePhysicalModifier", "offensiveBonusPhysicalMin", "offensiveSlowPhysicalMin"],
 		["pierce"] = ["offensivePierceMin", "offensivePierceModifier", "offensivePierceRatioMin", "offensivePierceRatioModifier"],
@@ -31,13 +83,13 @@ public static class ItemStatFields
 		["bleeding"] = ["offensiveSlowBleedingMin", "offensiveSlowBleedingModifier"],
 		["leech"] = ["offensiveLifeLeechMin", "offensiveSlowLifeLeachMin", "offensiveSlowLifeLeachModifier", "offensiveSlowManaLeachMin", "offensiveManaBurnDrainMin"],
 		["pet"] = ["petBonusName"],
-		["attributes"] = ["characterStrength", "characterStrengthModifier", "characterDexterity", "characterDexterityModifier", "characterIntelligence", "characterIntelligenceModifier"],
-		["health"] = ["characterLife", "characterLifeModifier", "characterLifeRegen", "characterLifeRegenModifier", "characterMana", "characterManaModifier", "characterManaRegen", "characterManaRegenModifier"],
-		["speed"] = ["characterAttackSpeedModifier", "characterSpellCastSpeedModifier", "characterRunSpeedModifier", "characterTotalSpeedModifier"],
+		["attributes"] = [.. Attributes.Values.SelectMany(fields => fields)],
+		["regeneration"] = [.. Regenerations.Values.SelectMany(fields => fields)],
+		["speed"] = [.. Speeds.Values.SelectMany(fields => fields).Distinct()],
 		["recharge"] = ["skillCooldownReduction", "skillCooldownReductionModifier"],
 		["offense"] = ["characterOffensiveAbility", "characterOffensiveAbilityModifier"],
 		["defense"] = ["characterDefensiveAbility", "characterDefensiveAbilityModifier"],
-		["resist"] = ["defensivePhysical", "defensivePierce", "defensiveFire", "defensiveCold", "defensiveLightning", "defensivePoison", "defensiveLife", "defensiveBleeding", "defensiveElementalResistance", "defensiveDisruption"],
+		["resist"] = [.. Resistances.Values.SelectMany(fields => fields).Distinct(), .. RareResistances],
 		["retaliation"] = ["retaliationPhysicalMin", "retaliationPierceMin", "retaliationFireMin", "retaliationColdMin", "retaliationLightningMin", "retaliationPoisonMin", "retaliationLifeMin", "retaliationElementalMin", "retaliationSlowBleedingMin", "retaliationSlowPoisonMin", "retaliationSlowLifeLeachMin", "retaliationSlowManaLeachMin", "retaliationStunMin", "retaliationPercentCurrentLifeMin"],
 	}.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
 

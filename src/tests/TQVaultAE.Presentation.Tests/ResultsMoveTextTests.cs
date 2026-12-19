@@ -44,6 +44,34 @@ public class ResultsMoveTextTests
 	}
 
 	[Fact]
+	public void DispatchReport_CountsWhatEachVaultTook_AndTheItemsThatStayedByReason()
+	{
+		var rings = new[] { Named("a"), Named("b") };
+		var stayed = Enumerable.Range(1, 7).Select(i => new ResultsMoveSkipped(Named($"i{i}"), ResultsMoveSkip.NoAffinity)).ToArray();
+		var taken = new VaultDispatchTaken[] { new("Rings", rings), new("Relics", [Named("c")]) };
+		string Report(ResultsMoveSkipped[] skipped) => In("en", () => ResultsMoveText.DispatchReport(new(taken, Outcome([.. rings, Named("c")], skipped), [])));
+
+		Report(stayed).Should().Be("3 item(s) moved: Rings (2), Relics (1). Not moved (7): no affinity.");
+		Report([new(Named("z"), ResultsMoveSkip.NoRoom), .. stayed]).Should()
+			.Be("3 item(s) moved: Rings (2), Relics (1). Not moved (8): no affinity (7); no room (1).");
+		In("fr", () => ResultsMoveText.DispatchReport(new([], Outcome([]), []))).Should().Be("Aucun objet déplacé.");
+	}
+
+	[Fact]
+	public void DispatchReport_ManyVaults_NamesTheFirstOnes()
+	{
+		var taken = Enumerable.Range(1, 5).Select(i => new VaultDispatchTaken($"V{i}", [Named($"i{i}")])).ToArray();
+
+		In("en", () => ResultsMoveText.DispatchReport(new(taken, Outcome([.. taken.SelectMany(t => t.Items)]), []))).Should()
+			.Be("5 item(s) moved: V1 (1), V2 (1), V3 (1) and 2 more.");
+	}
+
+	[Fact]
+	public void UndoReport_CountsTheItemsLeftByReason()
+		=> In("en", () => ResultsMoveText.UndoReport(Outcome([Named("a")], new ResultsMoveSkipped(Named("b"), ResultsMoveSkip.NoRoom)))).Should()
+			.Be("1 item(s) put back. Not put back (1): no room.");
+
+	[Fact]
 	public void Report_OfAnUndo_CountsTheItemsPutBack()
 	{
 		var outcome = Outcome([Named("ring"), Named("sword")]);

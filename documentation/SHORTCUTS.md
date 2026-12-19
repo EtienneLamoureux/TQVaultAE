@@ -38,6 +38,7 @@ Every shortcut below can be changed: see [Changing the shortcuts](#changing-the-
 | <kbd>&#8592;</kbd> | Moves currently highlighted item(s) to vault panel |
 | <kbd>&#8594;</kbd> | Moves currently highlighted item(s) to player/secondary vault panel |
 | <kbd>&#8595;</kbd> | Moves currently highlighted item(s) to stash panel |
+| <kbd>CTRL</kbd>+<kbd>SHIFT</kbd>+click | Sends the clicked item, or the selection holding it, to the vault whose [affinity](AFFINITIES.md) takes it |
 | <kbd>ALT</kbd>+<kbd>W</kbd>/<kbd>A</kbd>/<kbd>S</kbd>/<kbd>D</kbd> | Move selected items one square over |
 | <kbd>ESC</kbd> or right-click, while dragging | Cancels the drag: the item goes back where it was |
 | Left-click, after the item menu's **Compare** | Compares the item clicked, in any panel, with the first one (see [Item comparison](ITEMCOMPARE.md)) |
@@ -83,7 +84,7 @@ The character editor has its own mouse shortcuts ([Character editor](CHAREDIT.md
 **Configure** → **Key binds...** lists every key and mouse binding. Each action has a shortcut and an alternate:
 
 - Click a shortcut, then press the new key (with <kbd>CTRL</kbd>, <kbd>SHIFT</kbd> or <kbd>ALT</kbd> if you want).
-- For a click action (copy or duplicate by click, selection, "every point at once"), click the shortcut, then click it
+- For a click action (copy, duplicate or dispatch by click, selection, "every point at once"), click the shortcut, then click it
   again while holding the modifiers.
 - Right-click the shortcut to stop, **Clear** to remove it, **Defaults** to bring every shortcut back.
 - Two actions that share a shortcut are shown in red and **OK** stays disabled until one is changed.
@@ -93,6 +94,6 @@ The character editor has its own mouse shortcuts ([Character editor](CHAREDIT.md
   can still be changed and work once the setting is ticked.
 
 Changes apply on **OK** in the settings, without restart. `UserConfig.xml` keeps one element listing only the changed
-actions, e.g. `<KeyBinds ItemDuplicateClick="Ctrl+Shift+Click" />`.
+actions, e.g. `<KeyBinds ItemDuplicateClick="Ctrl+Shift+Alt+Click" />`.
 
 ![Key binds dialog](shortcuts/keybinds.png)

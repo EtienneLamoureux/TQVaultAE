@@ -29,8 +29,8 @@ public class ItemAffinityTests
 
 	[Theory]
 	[InlineData(AffinityField.Tier, "MI", true)]
-	[InlineData(AffinityField.Tier, "rare", false)]
-	[InlineData(AffinityField.GameTier, "rare", true)]
+	[InlineData(AffinityField.Tier, "rare", true)]
+	[InlineData(AffinityField.Tier, "epic", false)]
 	[InlineData(AffinityField.Kind, "sword", true)]
 	[InlineData(AffinityField.Kind, "weapon", true)]
 	[InlineData(AffinityField.Kind, "armor", false)]
@@ -107,7 +107,6 @@ public class ItemAffinityTests
 
 	[Theory]
 	[InlineData(AffinityField.Tier, "lgendary")]
-	[InlineData(AffinityField.GameTier, "mi")]
 	[InlineData(AffinityField.Stat, "fir")]
 	[InlineData(AffinityField.Origin, "XYZ")]
 	public void UnknownValue_NeverMatches_EvenWithNotEqual(AffinityField field, string value)
@@ -161,4 +160,16 @@ public class ItemAffinityTests
 	[Fact]
 	public void EveryDisplayedStat_HasItsFields()
 		=> ItemStatFields.Damage.Concat(ItemStatFields.Character).Should().BeEquivalentTo(ItemStatFields.Fields.Keys);
+
+	[Theory]
+	[InlineData(Op.Equal, true, false)]
+	[InlineData(Op.NotEqual, false, true)]
+	public void EpicAndSet_TellTheSetItemsFromTheOtherEpics(Op set, bool takesSet, bool takesPlain)
+	{
+		var rule = new AffinityRule([Text(AffinityField.Tier, Op.Equal, "epic"), Text(AffinityField.Tier, set, "set")]);
+
+		rule.Matches(new ItemFacts { GameTier = "epic", Tier = "set" }).Should().Be(takesSet);
+		rule.Matches(new ItemFacts { GameTier = "epic", Tier = "epic" }).Should().Be(takesPlain);
+		rule.Matches(new ItemFacts { GameTier = "legendary", Tier = "set" }).Should().BeFalse();
+	}
 }

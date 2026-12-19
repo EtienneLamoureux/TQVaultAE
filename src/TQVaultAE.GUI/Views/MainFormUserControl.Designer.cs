@@ -80,6 +80,7 @@ public partial class MainFormUserControl
         // 
         // NotificationText
         // 
+        this.NotificationText.AutoEllipsis = true;
         this.NotificationText.BackColor = System.Drawing.Color.Transparent;
         this.NotificationText.Dock = System.Windows.Forms.DockStyle.Fill;
         this.NotificationText.Font = new System.Drawing.Font("Arial Black", 8.25F);

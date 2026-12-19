@@ -58,9 +58,10 @@ public partial class MainFormUserControl
 
 		var window = new CharacterWindow(owner, save, player, this.DragInfo, this.stashPanel.SlotsGeometry, this);
 
-		// Tool tips and Move to (the vault shown or the transfer stash) as in the main window's panels.
+		// Tool tips, Move to (the vault shown or the transfer stash) and the dispatch click as in the main window's panels.
 		window.EquipmentPanel.OnNewItemHighlighted += this.NewItemHighlightedCallback;
 		window.EquipmentPanel.OnAutoMoveItem += this.AutoMoveItemCallback;
+		window.EquipmentPanel.DispatchRequested += this.DispatchToVaults;
 		window.EquipmentChanged += this.CharacterWindowEquipmentChanged;
 		window.PlaceChanged += (_, _) => this.RememberCharacterWindow(window);
 		window.FormClosed += (_, e) =>
@@ -84,11 +85,16 @@ public partial class MainFormUserControl
 	private Point CharacterWindowPlace(MainForm owner, CharacterWindow window)
 	{
 		var area = Screen.FromControl(owner).WorkingArea;
-		var centred = WindowLayout.KeepOnScreen(
-			new Point(owner.Left + ((owner.Width - window.Width) / 2), owner.Top + ((owner.Height - window.Height) / 2)), window.Size, [area]);
+		var centred = CentredOn(owner, window);
 		var taken = this.CharacterWindows.Where(w => w != window).Select(w => w.Location).ToList();
 		return WindowLayout.Cascade(centred, window.Size, area, taken, (int)Math.Round(CharacterWindowStep * owner.DpiScale()));
 	}
+
+	/// <summary>Where a floating window is centred on the main window, inside its screen.</summary>
+	private static Point CentredOn(Form owner, Form window)
+		=> WindowLayout.KeepOnScreen(
+			new Point(owner.Left + ((owner.Width - window.Width) / 2), owner.Top + ((owner.Height - window.Height) / 2))
+			, window.Size, [Screen.FromControl(owner).WorkingArea]);
 
 	/// <summary>Records a window's place in the settings, saved with them at exit.</summary>
 	private void RememberCharacterWindow(CharacterWindow window)

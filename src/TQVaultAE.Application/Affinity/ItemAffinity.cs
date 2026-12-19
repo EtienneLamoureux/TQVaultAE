@@ -8,8 +8,8 @@ namespace TQVaultAE.Application.Affinity;
 public enum AffinityField
 {
 	// Texts: compared with AffinityCondition.Values (* and ? are wildcards, case ignored)
+	/// <summary>The quality the item has in the game; <c>set</c> and <c>mi</c> also name the set items and the Monster Infrequents.</summary>
 	Tier,
-	GameTier,
 	/// <summary>The record class, or one of the names of <see cref="ItemKinds"/>.</summary>
 	Kind,
 	Record,
@@ -61,7 +61,6 @@ public sealed record AffinityCondition(AffinityField Field, AffinityOperator Ope
 	private static readonly FrozenDictionary<AffinityField, FrozenSet<string>> KnownValues = new Dictionary<AffinityField, IEnumerable<string>>
 	{
 		[AffinityField.Tier] = ItemTiers.All,
-		[AffinityField.GameTier] = ItemTiers.Game,
 		[AffinityField.Stat] = ItemStatFields.Fields.Keys,
 		[AffinityField.Origin] = Enum.GetValues<GameDlc>().Select(dlc => dlc.GetCode()),
 		[AffinityField.Complete] = ["yes", "no"],
@@ -70,8 +69,7 @@ public sealed record AffinityCondition(AffinityField Field, AffinityOperator Ope
 	/// <summary>The item passes the test.</summary>
 	public bool Matches(ItemFacts facts) => this.Field switch
 	{
-		AffinityField.Tier => this.TextMatches(facts.Tier),
-		AffinityField.GameTier => this.TextMatches(facts.GameTier),
+		AffinityField.Tier => this.TextMatches(facts.GameTier, facts.Tier),
 		AffinityField.Kind => this.TextMatches(facts.ItemClass),
 		AffinityField.Record => this.TextMatches(facts.Record),
 		AffinityField.Prefix => this.TextMatches(facts.Prefix),

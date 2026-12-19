@@ -323,6 +323,9 @@ public partial class SackPanel : Panel, IScalingControl, IFontRebasing
 	/// </summary>
 	public EventHandler<SackPanelEventArgs>? OnAutoMoveItem { get; set; }
 
+	/// <summary>Raised with the items to dispatch to the vaults by affinity (<see cref="KeyBindAction.DispatchClick"/>).</summary>
+	internal event Action<IReadOnlyList<Item>>? DispatchRequested;
+
 	/// <summary>
 	/// Gets or sets the new item highlighted event handler
 	/// </summary>

@@ -223,6 +223,55 @@ public partial class MainFormUserControl
 			this.vaultListComboBox.SelectedItem = this.vaultPanel.Player.PlayerName;
 	}
 
+	/// <summary>The vault affinities window, null when it is not open.</summary>
+	private VaultAffinitiesDialog? VaultAffinitiesWindow
+		=> this.FindForm()?.OwnedForms.OfType<VaultAffinitiesDialog>().FirstOrDefault(f => !f.IsDisposed);
+
+	/// <summary>
+	/// Edits the items each vault attracts (the vault tools menu), starting with the vault shown, in a window floating over
+	/// the main one; only one, brought to the front when it is open. The vaults changed are saved with the other changes.
+	/// </summary>
+	private void EditVaultAffinities()
+	{
+		var vault = this.vaultPanel.Player?.PlayerName;
+		if (this.VaultAffinitiesWindow is { } open)
+		{
+			open.Select(vault);
+			open.Activate();
+			return;
+		}
+
+		if (this.FindForm() is not { } owner)
+			return;
+
+		using (new WaitCursor(this))
+		{
+			var dialog = this.Services.Forms.Create<VaultAffinitiesDialog>();
+			dialog.SelectedVault = vault;
+			dialog.ShowItems = (items, title) => this.ShowResults(null, items, title);
+			dialog.OrderNotSaved += (_, _) => this.Services.UIService.NotifyUser(Resources.VaultAffinitiesOrderNotSaved, TQColor.Red);
+			// On the main window's screen, then centred on it once laid out (its size known)
+			dialog.StartPosition = FormStartPosition.Manual;
+			dialog.Location = owner.Location;
+			dialog.Show(owner);
+			dialog.Location = CentredOn(owner, dialog);
+		}
+	}
+
+	/// <summary>Asks before the vault affinities window goes with edits not applied.</summary>
+	/// <returns>False when the user chose to keep them.</returns>
+	internal bool ConfirmDropVaultAffinities()
+	{
+		if (this.VaultAffinitiesWindow is not { HasChanges: true } open)
+			return true;
+
+		open.Activate();
+		return this.Services.MessageBoxes.Confirm(Resources.VaultAffinitiesDiscardChanges, open.Text, MessageBoxIcon.Warning, defaultNo: true);
+	}
+
+	/// <summary>Closes the vault affinities window, its edits dropped.</summary>
+	internal void CloseVaultAffinities() => this.VaultAffinitiesWindow?.Close();
+
 	/// <summary>
 	/// Method for the maintain vault files dialog
 	/// </summary>
@@ -287,6 +336,8 @@ public partial class MainFormUserControl
 				{
 					if (vaultService.RenameVault(oldName, newName))
 					{
+						this.VaultAffinitiesWindow?.RefreshVaults((oldName, newName));
+
 						// Get rid of the old name from the list
 						this.vaultListComboBox.Items.Remove(oldName);
 
@@ -302,6 +353,9 @@ public partial class MainFormUserControl
 
 				if ((newName is null && oldName is null) || !handled)
 					this.RestoreVaultSelection();
+
+				// The vaults made and deleted
+				this.VaultAffinitiesWindow?.RefreshVaults();
 			}
 			else
 				this.RestoreVaultSelection();

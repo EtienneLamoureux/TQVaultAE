@@ -27,8 +27,10 @@ public partial class MainForm
 		if (e.CloseReason == CloseReason.ApplicationExitCall)
 			return;
 
-		// Settings or character editor shown: their edits are dropped, after a question when the user closes the window.
-		if (!this.LeaveShownView(confirm: e.CloseReason == CloseReason.UserClosing))
+		// Settings, character editor or vault affinities shown: their edits are dropped, after a question when the user
+		// closes the window.
+		bool confirm = e.CloseReason == CloseReason.UserClosing;
+		if (!this.LeaveShownView(confirm) || (confirm && !this.mainView.ConfirmDropVaultAffinities()))
 		{
 			e.Cancel = true;
 			return;

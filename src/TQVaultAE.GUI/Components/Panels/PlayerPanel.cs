@@ -66,6 +66,8 @@ public class PlayerPanel : VaultPanel
 		this.mainSackPanel.IsMainPlayerPanel = true;
 
 		this.BagSackPanel.IsPlayerBagPanel = true;
+		foreach (var sort in this.AutoSortButtons)
+			this.AddDispatchButton(sort.ButtonNumber, false);
 		this.LayOut();
 
 		this.BagSackPanel.SackType = SackType.Player;
@@ -120,7 +122,7 @@ public class PlayerPanel : VaultPanel
 	/// <summary>
 	/// Sizes the panel from the game's rooms (main inventory 12 x 5, bags 8 x 5, whatever the character's grids) and places
 	/// in them the viewports of its two grids side by side, the bag buttons above the bags on the left half of the bags'
-	/// width (the sort button keeps the right end), a sort button above the right end of each grid. Without a main
+	/// width (the sort button keeps the right end), a sort button above an end of each grid with its dispatch button inwards. Without a main
 	/// inventory (a mod moving it into the bags), the bags take both rooms.
 	/// </summary>
 	protected internal override void LayOut() => this.LayOut(toTopLeft: false);
@@ -159,10 +161,12 @@ public class PlayerPanel : VaultPanel
 
 		this.PlaceBagButtons(bagRoom.Location, bagSize.Width, this.BagButtons.Count * 2);
 
-		foreach (var button in this.AutoSortButtons)
+		foreach (var button in this.AutoSortButtons.Concat(this.DispatchButtons))
 			button.FollowScale();
 		this.AutoSortButtons[0].Location = new Point(mainRoom.Left, mainRoom.Top - this.AutoSortButtons[0].Height);
 		this.AutoSortButtons[1].Location = new Point(bagRoom.Right - this.AutoSortButtons[1].Width, bagRoom.Top - this.AutoSortButtons[1].Height);
+		this.DispatchButtons[0].Location = new Point(this.AutoSortButtons[0].Right, mainRoom.Top - this.DispatchButtons[0].Height);
+		this.DispatchButtons[1].Location = new Point(this.AutoSortButtons[1].Left - this.DispatchButtons[1].Width, bagRoom.Top - this.DispatchButtons[1].Height);
 	}
 
 	/// <summary>
@@ -200,7 +204,7 @@ public class PlayerPanel : VaultPanel
 
 		// No sorting of a main inventory the character does not have.
 		if (this.AutoSortButtons.Count > 0 && !HasCells(this.mainSackPanel))
-			this.AutoSortButtons[0].Visible = false;
+			this.ShowSortButton(0, false);
 	}
 
 	/// <summary>The sizes in cells of the character's main inventory and bags (see <see cref="AssignSacks"/>).</summary>

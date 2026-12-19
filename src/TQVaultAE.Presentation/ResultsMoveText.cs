@@ -27,6 +27,10 @@ public static class ResultsMoveText
 		ResultsMoveSkip.AlreadyThere => Resources.ResultsSkipAlreadyThere,
 		ResultsMoveSkip.TargetReadOnly => Resources.ResultsSkipTargetReadOnly,
 		ResultsMoveSkip.LoadoutNotWritten => Resources.ResultsSkipLoadoutNotWritten,
+		ResultsMoveSkip.NoAffinity => Resources.ResultsSkipNoAffinity,
+		ResultsMoveSkip.OtherMap => Resources.ResultsSkipOtherMap,
+		ResultsMoveSkip.UnknownRecord => Resources.ResultsSkipUnknownRecord,
+		ResultsMoveSkip.Worn => Resources.ResultsSkipWorn,
 		_ => throw new ArgumentOutOfRangeException(nameof(reason), reason, null),
 	};
 
@@ -43,13 +47,54 @@ public static class ResultsMoveText
 		string done = target is null
 			? string.Format(culture, Resources.ResultsUndone, outcome.Done.Count)
 			: string.Format(culture, Resources.ResultsMoved, outcome.Done.Count, target);
-		if (outcome.Skipped.Count == 0)
+		return WithStayed(done, outcome.Skipped, target is null ? Resources.ResultsNotPutBack : Resources.ResultsNotMoved, nameOf);
+	}
+
+	/// <summary>
+	/// The report of a dispatch to the vaults, on one line ("3 item(s) moved: Rings (2), Relics (1). Not moved (7): no
+	/// affinity (6); no room (1)."): what each vault took, the first ones only, then how many items stayed and
+	/// why. Their names would not fit: they are still in the bag shown.
+	/// </summary>
+	public static string DispatchReport(VaultDispatchOutcome outcome)
+		=> WithCounts(outcome.Taken.Count == 0
+			? Resources.VaultDispatchedNone
+			: string.Format(CultureInfo.CurrentCulture, Resources.VaultDispatched, outcome.Moves.Done.Count, TakenBy(outcome.Taken))
+			, outcome.Moves.Skipped, Resources.ResultsNotMoved);
+
+	/// <summary>The report of the undo of a dispatch, on one line, like <see cref="DispatchReport"/>.</summary>
+	public static string UndoReport(ResultsMoveOutcome outcome)
+		=> WithCounts(string.Format(CultureInfo.CurrentCulture, Resources.ResultsUndone, outcome.Done.Count), outcome.Skipped, Resources.ResultsNotPutBack);
+
+	/// <summary>The vaults a dispatch report names.</summary>
+	private const int DispatchVaults = 3;
+
+	private static string TakenBy(IReadOnlyList<VaultDispatchTaken> taken)
+	{
+		string names = string.Join(", ", taken.Take(DispatchVaults).Select(t => $"{t.Vault} ({t.Items.Count})"));
+		return taken.Count > DispatchVaults ? string.Format(CultureInfo.CurrentCulture, Resources.VaultDispatchMore, names, taken.Count - DispatchVaults) : names;
+	}
+
+	private static string WithCounts(string done, IReadOnlyList<ResultsMoveSkipped> skipped, string stayedFormat)
+	{
+		if (skipped.Count == 0)
 			return done;
 
-		string reasons = string.Join("; ", outcome.Skipped
+		var reasons = skipped.GroupBy(s => s.Reason).ToList();
+		string texts = reasons.Count == 1
+			? Reason(reasons[0].Key)
+			: string.Join("; ", reasons.OrderByDescending(g => g.Count()).Select(g => $"{Reason(g.Key)} ({g.Count()})"));
+		return $"{done} {string.Format(CultureInfo.CurrentCulture, stayedFormat, skipped.Count, texts)}";
+	}
+
+	private static string WithStayed(string done, IReadOnlyList<ResultsMoveSkipped> skipped, string stayedFormat, Func<Item, string> nameOf)
+	{
+		if (skipped.Count == 0)
+			return done;
+
+		var culture = CultureInfo.CurrentCulture;
+		string reasons = string.Join("; ", skipped
 			.GroupBy(s => s.Reason)
 			.Select(g => string.Format(culture, Resources.ResultsSkipReason, Reason(g.Key), string.Join(", ", g.Select(s => nameOf(s.Item))))));
-		string stayed = string.Format(culture, target is null ? Resources.ResultsNotPutBack : Resources.ResultsNotMoved, outcome.Skipped.Count, reasons);
-		return $"{done} {stayed}";
+		return $"{done} {string.Format(culture, stayedFormat, skipped.Count, reasons)}";
 	}
 }
