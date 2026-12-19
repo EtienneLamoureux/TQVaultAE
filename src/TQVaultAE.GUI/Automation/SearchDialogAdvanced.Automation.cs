@@ -29,6 +29,7 @@ public partial class SearchDialogAdvanced
 			searchText = this.scalingTextBoxSearchTerm.Text,
 			appliedSearchText = (this.scalingTextBoxSearchTerm.Tag as BoxItem)?.DisplayValue,
 			categoryFilter = this.scalingTextBoxFilterCategories.Text,
+			savedQueries = this.scalingComboBoxQueryList.Items.Cast<object>().Select(q => q.ToString()).ToList(),
 			queryText = this.scalingComboBoxQueryList.Text,
 			selectedQuery = this.scalingComboBoxQueryList.SelectedItem?.ToString(),
 			operatorIndex = this.scalingComboBoxOperator.SelectedIndex,
