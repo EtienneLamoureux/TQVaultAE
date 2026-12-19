@@ -351,6 +351,39 @@ public class TagServiceTests
 	}
 
 	[Fact]
+	public void VaultFolderChanged_UsesTheTagsOfTheNewFolder_AndKeepsTheFileOfTheOldOne()
+	{
+		// Arrange - two vault folders, each with its tag on the same character
+		string Config(string tag) => JsonSerializer.Serialize(new TagConfig
+		{
+			tags = [new TagInfo { name = tag }],
+			mapping = [new TagMapItem { player = "TestPlayer", tags = [tag] }],
+		}, _jsonOptions);
+		string oldConfig = Config("Old");
+		var files = new Dictionary<string, string> { ["old/TagConfig.json"] = oldConfig, ["new/TagConfig.json"] = Config("New") };
+		string folder = "old";
+		_mockGamePathService.Setup(x => x.TQVaultConfigFolder).Returns(() => folder);
+		_mockPathIO.Setup(x => x.Combine(It.IsAny<string[]>())).Returns<string[]>(parts => string.Join('/', parts));
+		_mockFileIO.Setup(x => x.Exists(It.IsAny<string>())).Returns<string>(files.ContainsKey);
+		_mockFileIO.Setup(x => x.ReadAllText(It.IsAny<string>())).Returns<string>(file => files[file]);
+		_mockFileIO.Setup(x => x.WriteAllText(It.IsAny<string>(), It.IsAny<string>())).Callback<string, string>((file, text) => files[file] = text);
+		var service = new TagService(_mockLogger.Object, _mockGamePathService.Object, _mockFileIO.Object, _mockPathIO.Object, _jsonOptions);
+		var playerSave = CreateTestPlayerSave();
+		service.LoadTags(playerSave);
+		playerSave.Tags.Keys.Should().Equal("Old");
+
+		// Act
+		folder = "new";
+		service.LoadTags(playerSave);
+		service.AddTag("Added");
+
+		// Assert
+		playerSave.Tags.Keys.Should().Equal("New");
+		JsonSerializer.Deserialize<TagConfig>(files["new/TagConfig.json"], _jsonOptions)!.tags.Select(t => t.name).Should().Equal("New", "Added");
+		files["old/TagConfig.json"].Should().Be(oldConfig);
+	}
+
+	[Fact]
 	public void LoadTags_WithPlayerHavingTags_LoadsTagsToPlayer()
 	{
 		// Arrange

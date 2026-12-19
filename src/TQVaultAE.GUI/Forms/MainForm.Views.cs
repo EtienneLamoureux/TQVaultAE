@@ -291,6 +291,7 @@ public partial class MainForm
 			this.mainView.CloseVaultAffinities();
 			this.vaultService.ReindexVaultFolder();
 			this.mainView.GetVaultList(true);
+			this.mainView.ReloadCharacterTags();
 
 			// The search finds every vault of the folder, as after a start: the files already loaded are not read again.
 			if (this.USettings.LoadAllFiles)
