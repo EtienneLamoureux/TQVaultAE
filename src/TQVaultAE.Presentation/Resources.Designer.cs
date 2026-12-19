@@ -8569,6 +8569,15 @@ namespace TQVaultAE.Presentation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Bonus to mastery (all).
+        /// </summary>
+        public static string AffinityValuemastery {
+            get {
+                return ResourceManager.GetString("AffinityValuemastery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Movement speed.
         /// </summary>
         public static string AffinityValuespeedrun {

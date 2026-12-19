@@ -21,6 +21,8 @@ gives the vaults their affinities, which dispatching follows from then on; **OK*
 - **Attributes (all)** takes any of strength, intelligence, dexterity, health and energy, **Regeneration (all)** that of
   health or energy, **Speed (all)** attack, casting or movement speed, **Resistances (all)** any resistance. A bonus to
   the total speed counts as the three speeds. An elemental resistance counts as fire, cold and lightning.
+- A **mastery** takes the bonuses to all its skills or to one of them, **Bonus to mastery (all)** those of any mastery, and
+  the bonuses to all skills, which no single mastery takes.
 - **Advanced**: rules made of conditions (type, quality, affixes, stats, mod...). An item is taken when it passes every
   condition of one rule.
   To tell the epic set items from the other epics, use two conditions: *Quality is Epic* with *Quality is Set item*, or

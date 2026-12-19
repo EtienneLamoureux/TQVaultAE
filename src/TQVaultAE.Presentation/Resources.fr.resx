@@ -3069,4 +3069,7 @@ Clic droit : annuler et options</value>
   <data name="RecordPickerUntickShown" xml:space="preserve">
     <value>Décocher les affichés</value>
   </data>
+  <data name="AffinityValuemastery" xml:space="preserve">
+    <value>Bonus maîtrise (tous)</value>
+  </data>
 </root>

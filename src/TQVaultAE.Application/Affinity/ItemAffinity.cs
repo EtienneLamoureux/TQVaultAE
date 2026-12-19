@@ -61,7 +61,7 @@ public sealed record AffinityCondition(AffinityField Field, AffinityOperator Ope
 	private static readonly FrozenDictionary<AffinityField, FrozenSet<string>> KnownValues = new Dictionary<AffinityField, IEnumerable<string>>
 	{
 		[AffinityField.Tier] = ItemTiers.All,
-		[AffinityField.Stat] = ItemStatFields.Fields.Keys,
+		[AffinityField.Stat] = ItemStatFields.All,
 		[AffinityField.Origin] = Enum.GetValues<GameDlc>().Select(dlc => dlc.GetCode()),
 		[AffinityField.Complete] = ["yes", "no"],
 	}.ToFrozenDictionary(known => known.Key, known => known.Value.ToFrozenSet(StringComparer.OrdinalIgnoreCase));

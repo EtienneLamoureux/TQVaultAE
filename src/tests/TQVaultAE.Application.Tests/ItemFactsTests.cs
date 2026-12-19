@@ -149,4 +149,19 @@ public class ItemFactsTests
 		ItemFacts.From(Create(Item.ICLASS_SWORD), new RequirementInfo { Lvl = 42 })!.Level.Should().Be(42);
 		Facts(Create(Item.ICLASS_SWORD)).Level.Should().Be(0);
 	}
+
+	[Fact]
+	public void Stats_ABonusToAMastery_IsOneToAnyMastery()
+	{
+		var facts = ItemFacts.From(Create(Item.ICLASS_HEAD), NoRequirement, Masteries.Storm | Masteries.Rune)!;
+
+		facts.Stats.Should().BeEquivalentTo("mastery", "masterystorm", "masteryrune");
+		SimpleAffinity.From(new SimpleAffinity { Character = ["masterystorm"] }.ToAffinity())!.Character.Should().Equal("masterystorm");
+		new SimpleAffinity { Character = ["masteryearth"] }.ToAffinity()!.Matches(facts).Should().BeFalse();
+		new SimpleAffinity { Character = ["masterystorm"] }.ToAffinity()!.Matches(facts).Should().BeTrue();
+	}
+
+	[Fact]
+	public void Stats_ABonusToAllSkills_CountsForNoMasteryOfItsOwn()
+		=> ItemFacts.From(Create(Item.ICLASS_HEAD), NoRequirement, allSkills: true)!.Stats.Should().BeEquivalentTo("mastery");
 }

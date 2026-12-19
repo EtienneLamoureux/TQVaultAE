@@ -159,7 +159,7 @@ public class ItemAffinityTests
 
 	[Fact]
 	public void EveryDisplayedStat_HasItsFields()
-		=> ItemStatFields.Damage.Concat(ItemStatFields.Character).Should().BeEquivalentTo(ItemStatFields.Fields.Keys);
+		=> ItemStatFields.All.Where(stat => !stat.StartsWith("mastery", StringComparison.Ordinal)).Should().BeEquivalentTo(ItemStatFields.Fields.Keys);
 
 	[Theory]
 	[InlineData(Op.Equal, true, false)]

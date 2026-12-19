@@ -22,6 +22,7 @@ public class VaultAffinityServiceTests
 	private readonly Mock<IItemDatabaseService> _items = new();
 	private readonly Dictionary<string, PlayerCollection> _loaded = [];
 	private readonly SessionContext _session = new();
+	private readonly Mock<IItemProvider> _itemProvider = new();
 	private readonly VaultAffinityService _service;
 
 	public VaultAffinityServiceTests()
@@ -34,7 +35,8 @@ public class VaultAffinityServiceTests
 		_order.Setup(o => o.Sort(It.IsAny<IEnumerable<string>>())).Returns<IEnumerable<string>>(names => [.. names]);
 		_order.Setup(o => o.Order).Returns([]);
 		_order.Setup(o => o.SetOrder(It.IsAny<IEnumerable<string>>())).Returns(true);
-		_service = new(_vaults.Object, _order.Object, _items.Object, new Mock<IItemProvider>().Object, _session);
+		_itemProvider.Setup(i => i.GetSkillAugments(It.IsAny<Item>())).Returns([]);
+		_service = new(_vaults.Object, _order.Object, _items.Object, _itemProvider.Object, new Mock<ISkillTreeProvider>().Object, new Mock<IItemModService>().Object, _session);
 	}
 
 	private PlayerCollection Vault(string name, string? affinity = null)

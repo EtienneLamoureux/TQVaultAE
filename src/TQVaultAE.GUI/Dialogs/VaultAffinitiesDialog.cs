@@ -179,7 +179,7 @@ internal sealed partial class VaultAffinitiesDialog : VaultForm
 				Tag = values,
 			};
 			foreach (var value in values)
-				list.Items.Add(AffinityText.Value(value, this.TranslationService));
+				list.Items.Add(this.TextOf(value));
 			list.ItemCheck += (_, e) =>
 			{
 				if (this.filling)

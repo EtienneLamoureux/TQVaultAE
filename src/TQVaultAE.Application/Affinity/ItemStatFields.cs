@@ -62,12 +62,26 @@ public static class ItemStatFields
 	/// <summary>The resistances too few items have for a stat of their own.</summary>
 	private static readonly string[] RareResistances = ["defensiveConvert", "defensiveConfusion", "defensiveFear", "defensiveManaBurnRatio"];
 
-	/// <summary>The character stats, in display order: an attribute, a regeneration, a speed or a resistance of any kind, then each kind.</summary>
+	/// <summary>The stat of a bonus to any mastery, or to all skills.</summary>
+	private const string AnyMastery = "mastery";
+
+	/// <summary>Each mastery's stat: a bonus to the mastery or to one of its skills (<see cref="Of"/>).</summary>
+	private static readonly FrozenDictionary<string, Masteries> MasteryBonuses =
+		Enum.GetValues<Masteries>().ToFrozenDictionary(mastery => AnyMastery + mastery.ToString().ToLowerInvariant(), StringComparer.OrdinalIgnoreCase);
+
+	/// <summary>The character stats, in display order: an attribute, a regeneration, a speed, a resistance or a mastery of any kind, then each kind.</summary>
 	public static readonly IReadOnlyList<string> Character =
 	[
 		"attributes", .. Attributes.Keys, "regeneration", .. Regenerations.Keys, "speed", .. Speeds.Keys, "recharge", "offense", "defense",
 		"resist", .. Resistances.Keys, "retaliation",
+		AnyMastery, .. Enum.GetValues<Masteries>().Select(mastery => MasteryBonuses.First(bonus => bonus.Value == mastery).Key),
 	];
+
+	/// <summary>Every stat a condition can name.</summary>
+	public static readonly IReadOnlyList<string> All = [.. Damage, .. Character];
+
+	/// <summary>The mastery a stat is about; null for another stat.</summary>
+	public static Masteries? MasteryOf(string stat) => MasteryBonuses.TryGetValue(stat, out var mastery) ? mastery : null;
 
 	/// <summary>Each stat's record fields: one with a value gives the stat.</summary>
 	public static readonly FrozenDictionary<string, string[]> Fields = new Dictionary<string, string[]>([.. Attributes, .. Regenerations, .. Speeds, .. Resistances])
@@ -100,14 +114,22 @@ public static class ItemStatFields
 	private static readonly FrozenSet<string> NotFromBaseItem =
 		new[] { "offensivePhysicalMin", "offensivePierceRatioMin" }.ToFrozenSet(StringComparer.OrdinalIgnoreCase);
 
-	/// <summary>The stats an item has: those of its base record, its affixes and its socketed relics or charms.</summary>
-	public static IReadOnlySet<string> Of(Item item)
+	/// <summary>
+	/// The stats an item has: those of its base record, its affixes and its socketed relics or charms, and the masteries it
+	/// improves.
+	/// </summary>
+	/// <param name="item">The item, with its records read.</param>
+	/// <param name="masteries">The masteries its skill bonuses name (<see cref="MasteryTree.NamedBy"/>).</param>
+	/// <param name="allSkills">It has a bonus to all skills.</param>
+	public static IReadOnlySet<string> Of(Item item, Masteries masteries = default, bool allSkills = false)
 	{
 		Info?[] added = [item.prefixInfo, item.suffixInfo, item.RelicInfo, item.Relic2Info];
 		return Fields
 			.Where(stat => stat.Value.Any(field =>
 				(!NotFromBaseItem.Contains(field) && HasValue(item.baseItemInfo, field)) || added.Any(info => HasValue(info, field))))
 			.Select(stat => stat.Key)
+			.Concat(MasteryBonuses.Where(bonus => masteries.HasFlag(bonus.Value)).Select(bonus => bonus.Key))
+			.Concat(allSkills || masteries != default ? [AnyMastery] : [])
 			.ToHashSet(StringComparer.OrdinalIgnoreCase);
 	}
 

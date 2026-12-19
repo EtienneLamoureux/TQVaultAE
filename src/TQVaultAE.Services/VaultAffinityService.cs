@@ -7,7 +7,8 @@ using TQVaultAE.Domain.Entities;
 namespace TQVaultAE.Services;
 
 /// <inheritdoc cref="IVaultAffinityService"/>
-public class VaultAffinityService(IVaultService vaults, IVaultAffinityOrderService order, IItemDatabaseService items, IItemProvider itemProvider, SessionContext session)
+public class VaultAffinityService(IVaultService vaults, IVaultAffinityOrderService order, IItemDatabaseService items, IItemProvider itemProvider
+	, ISkillTreeProvider skillTrees, IItemModService itemMods, SessionContext session)
 	: IVaultAffinityService
 {
 	/// <inheritdoc/>
@@ -68,7 +69,25 @@ public class VaultAffinityService(IVaultService vaults, IVaultAffinityOrderServi
 	}
 
 	/// <inheritdoc/>
-	public ItemFacts? FactsOf(Item item) => ItemFacts.From(item, itemProvider.GetRequirementInfo(item));
+	public ItemFacts? FactsOf(Item item)
+	{
+		var augments = itemProvider.GetSkillAugments(item);
+		return ItemFacts.From(item, itemProvider.GetRequirementInfo(item), this.MasteriesNamedBy(augments, item)
+			, allSkills: augments.Any(augment => augment is { Kind: SkillAugmentKind.All, Levels: > 0 }));
+	}
+
+	private Masteries MasteriesNamedBy(IReadOnlyList<SkillAugment> augments, Item item)
+	{
+		if (augments.All(augment => augment.Kind == SkillAugmentKind.All))
+			return default;
+
+		// A mod can have its own masteries
+		using var modScope = itemMods.ScopeOrNone(item);
+		return MasteryTree.NamedBy(augments, MasteryTree.AllOf(skillTrees.GetMasteryTree));
+	}
+
+	/// <inheritdoc/>
+	public string? MasteryNameTag(Masteries mastery) => skillTrees.GetMasteryTree(mastery)?.NameTag;
 
 	/// <inheritdoc/>
 	public IReadOnlyList<AffinityItem> LoadedItems()

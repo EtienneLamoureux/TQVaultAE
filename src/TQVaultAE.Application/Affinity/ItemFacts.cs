@@ -66,9 +66,11 @@ public sealed record ItemFacts
 	/// </summary>
 	/// <param name="item">The item, with its records read.</param>
 	/// <param name="requirements">The item's requirements.</param>
+	/// <param name="masteries">The masteries the item's skill bonuses name (<see cref="MasteryTree.NamedBy"/>).</param>
+	/// <param name="allSkills">The item has a bonus to all skills.</param>
 	/// <returns>Null when one of the item's records is not in the loaded game data (<see cref="Item.IsIncomplete"/>): its
 	/// tier and stats cannot be trusted, so no affinity may take it.</returns>
-	public static ItemFacts? From(Item item, RequirementInfo requirements)
+	public static ItemFacts? From(Item item, RequirementInfo requirements, Masteries masteries = default, bool allSkills = false)
 	{
 		if (item.baseItemInfo is not { } info || item.IsIncomplete)
 			return null;
@@ -87,7 +89,7 @@ public sealed record ItemFacts
 			Set = set,
 			Mod = item.Mod ?? string.Empty,
 			Origin = item.GameDlc.GetCode(),
-			Stats = ItemStatFields.Of(item),
+			Stats = ItemStatFields.Of(item, masteries, allSkills),
 			Affixes = (item.HasPrefix ? 1 : 0) + (item.HasSuffix ? 1 : 0),
 			Rares = (IsRare(item.prefixInfo) ? 1 : 0) + (IsRare(item.suffixInfo) ? 1 : 0),
 			Level = requirements.Lvl ?? 0,

@@ -31,6 +31,9 @@ public interface IVaultAffinityService
 	/// <summary>The facts of an item (<see cref="ItemFacts.From"/>).</summary>
 	ItemFacts? FactsOf(Item item);
 
+	/// <summary>The tag of a mastery's name in the game data in use; null without that mastery.</summary>
+	string? MasteryNameTag(Masteries mastery);
+
 	/// <summary>The loaded items with their facts, without the empty equipment slots and the copies held by the loadouts.</summary>
 	IReadOnlyList<AffinityItem> LoadedItems();
 }

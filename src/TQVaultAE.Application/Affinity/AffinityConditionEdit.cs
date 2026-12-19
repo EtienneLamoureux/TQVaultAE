@@ -49,7 +49,7 @@ public sealed class AffinityConditionEdit
 	{
 		AffinityField.Kind => ItemKinds.All,
 		AffinityField.Tier => ItemTiers.All,
-		AffinityField.Stat => [.. ItemStatFields.Damage, .. ItemStatFields.Character],
+		AffinityField.Stat => ItemStatFields.All,
 		AffinityField.Origin => [.. Enum.GetValues<GameDlc>().Select(dlc => dlc.GetCode())],
 		AffinityField.Complete => ["yes", "no"],
 		_ => [],

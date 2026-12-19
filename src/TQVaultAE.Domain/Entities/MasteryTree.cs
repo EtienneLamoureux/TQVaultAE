@@ -30,6 +30,26 @@ public sealed record MasteryTree(
 	/// <param name="getTree">Gives the tree of a mastery slot, or <see langword="null"/> when the database has none.</param>
 	public static IReadOnlyList<MasteryTree> AllOf(Func<Masteries, MasteryTree?> getTree)
 		=> [.. Enum.GetValues<Masteries>().Select(getTree).OfType<MasteryTree>()];
+
+	/// <summary>
+	/// The masteries an item's skill bonuses name, by themselves or by one of their skills. A bonus to all skills names none.
+	/// </summary>
+	/// <param name="augments">The item's skill bonuses.</param>
+	/// <param name="trees">The masteries of the item's game data.</param>
+	public static Masteries NamedBy(IEnumerable<SkillAugment> augments, IReadOnlyList<MasteryTree> trees)
+		=> augments
+			.Where(augment => augment.Levels > 0)
+			.Select(augment => augment.Target is { } target ? OwnerOf(target, trees) : null)
+			.Aggregate(default(Masteries), (named, tree) => named | (tree?.Mastery ?? default));
+
+	/// <summary>
+	/// The mastery of a skill: the one whose pane shows it, else, for a skill of a pet, the one whose folder holds it.
+	/// </summary>
+	private static MasteryTree? OwnerOf(RecordId skill, IReadOnlyList<MasteryTree> trees)
+		=> trees.FirstOrDefault(tree => tree.Contains(skill))
+			?? (trees.Where(tree => skill.Normalized.StartsWith(FolderOf(tree.Id), StringComparison.Ordinal)).ToList() is [var only] ? only : null);
+
+	private static string FolderOf(RecordId id) => id.Normalized[..(id.Normalized.LastIndexOfAny(['\\', '/']) + 1)];
 }
 
 /// <summary>

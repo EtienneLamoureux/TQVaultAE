@@ -1,5 +1,6 @@
 using System.Globalization;
 using TQVaultAE.Application.Affinity;
+using TQVaultAE.Application.Contracts.Services;
 using TQVaultAE.Domain.Entities;
 using TQVaultAE.GUI.Components.Character;
 using TQVaultAE.GUI.Components.Menus;
@@ -212,7 +213,7 @@ internal sealed partial class VaultAffinitiesDialog
 	private IReadOnlyList<string> PickedNames(AffinityConditionEdit condition)
 		=> condition.PicksRecords
 			? [.. condition.Values.Select(this.Services.RecordChoices.NameOf).GroupBy(name => name).Select(same => same.Count() > 1 ? $"{same.Key} ×{same.Count()}" : same.Key)]
-			: [.. condition.Values.Select(value => AffinityText.Value(value, this.TranslationService))];
+			: [.. condition.Values.Select(value => this.TextOf(value))];
 
 	/// <summary>One name a line, the first ones of a long list.</summary>
 	private static string ToolTipOf(IReadOnlyList<string> names)
@@ -245,7 +246,7 @@ internal sealed partial class VaultAffinitiesDialog
 		string[] others = [.. condition.Values.Except(choices, StringComparer.OrdinalIgnoreCase)];
 		foreach (var value in choices.Concat(others))
 		{
-			var entry = new ToolStripMenuItem(AffinityText.Value(value, this.TranslationService).Replace("&", "&&"))
+			var entry = new ToolStripMenuItem(this.TextOf(value).Replace("&", "&&"))
 			{
 				Checked = condition.Values.Contains(value, StringComparer.OrdinalIgnoreCase),
 				CheckOnClick = true,
@@ -290,4 +291,10 @@ internal sealed partial class VaultAffinitiesDialog
 			this.ShowRules();
 			this.AffinityChanged();
 		});
+
+	/// <summary>The text of a value to tick: a mastery has its name in the game.</summary>
+	private string TextOf(string value)
+		=> ItemStatFields.MasteryOf(value) is { } mastery
+			? this.TranslationService.TranslateOr(this.Services.VaultAffinities.MasteryNameTag(mastery) ?? string.Empty, mastery.ToString())
+			: AffinityText.Value(value, this.TranslationService);
 }

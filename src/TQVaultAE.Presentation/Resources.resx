@@ -3158,4 +3158,7 @@ Right-click: undo and options</value>
   <data name="RecordPickerUntickShown" xml:space="preserve">
     <value>Untick all shown</value>
   </data>
+  <data name="AffinityValuemastery" xml:space="preserve">
+    <value>Bonus to mastery (all)</value>
+  </data>
 </root>
