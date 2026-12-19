@@ -9,7 +9,7 @@ using TQVaultAE.Presentation;
 namespace TQVaultAE.GUI.Views;
 
 /// <summary>
-/// The dispatch of items to the vaults by affinity, asked by a dispatch button, a vault bag's menu or the click shortcut.
+/// The dispatch of items to the vaults by affinity, asked by a dispatch button, the menu of a vault or of its bag, or the click shortcut.
 /// </summary>
 public partial class MainFormUserControl : IVaultDispatchHost
 {
@@ -40,6 +40,13 @@ public partial class MainFormUserControl : IVaultDispatchHost
 			this.dispatchHistory.Push(outcome.Batches);
 
 		this.AfterDispatch(outcome.Moves, ResultsMoveText.DispatchReport(outcome), warn: outcome.Moves.Skipped.Any(s => s.Reason == ResultsMoveSkip.NoRoom));
+	}
+
+	/// <summary>Dispatches the items of every bag of the vault shown, as one dispatch to undo.</summary>
+	private void DispatchVaultShown()
+	{
+		if (this.vaultPanel.Vault is { } vault)
+			this.DispatchToVaults([.. vault.SelectMany(this.Services.VaultDispatch.ToDispatch)]);
 	}
 
 	/// <inheritdoc/>

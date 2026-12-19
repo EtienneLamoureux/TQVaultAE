@@ -3161,4 +3161,7 @@ Right-click: undo and options</value>
   <data name="AffinityValuemastery" xml:space="preserve">
     <value>Bonus to mastery (all)</value>
   </data>
+  <data name="VaultDispatchVault" xml:space="preserve">
+    <value>Dispatch Whole Vault by Affinity</value>
+  </data>
 </root>

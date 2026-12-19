@@ -32,16 +32,24 @@ public partial class MainFormUserControl
 	/// <summary>The "Modded vault" submenu shown now; null before the menu first opens.</summary>
 	private ToolStripMenuItem? vaultModMenu;
 
+	/// <summary>The dispatch entries of <see cref="vaultExportContextMenu"/>: the whole vault, and the undo.</summary>
+	private ToolStripItem? vaultDispatchItem, vaultDispatchUndoItem;
+
 	/// <summary>The "Share to PasteBin" entry of <see cref="vaultExportContextMenu"/>.</summary>
 	private ToolStripItem? vaultPasteBinItem;
 
 	/// <summary>
-	/// Prepares the vault tools menu as it opens: the "Modded vault" submenu for the vault shown, and "Share to PasteBin"
-	/// enabled when an API key is set (it may be set in the settings after startup).
+	/// Prepares the vault tools menu as it opens: the "Modded vault" submenu for the vault shown, the dispatch entries
+	/// enabled when they have something to do, and "Share to PasteBin" when an API key is set (it may be set in the
+	/// settings after startup).
 	/// </summary>
 	internal void PrepareVaultMenu()
 	{
 		this.RefreshVaultModMenu();
+		if (this.vaultDispatchItem is not null)
+			this.vaultDispatchItem.Enabled = this.vaultPanel.Vault?.Any(sack => !sack.IsEmpty) == true;
+		if (this.vaultDispatchUndoItem is not null)
+			this.vaultDispatchUndoItem.Enabled = this.CanUndoDispatch;
 		if (this.vaultPasteBinItem is not null)
 			this.vaultPasteBinItem.Enabled = this.Services.ItemExchangeService.HasPasteBinApiKey == true;
 	}
@@ -125,6 +133,10 @@ public partial class MainFormUserControl
 
 		vaultExportContextMenu.Items.Add(Resources.MainFormMaintainVault, null, (s, e) => this.MaintainVaultFilesDialog());
 		vaultExportContextMenu.Items.Add(Resources.VaultAffinitiesMenu, null, (s, e) => this.EditVaultAffinities());
+
+		// Enabled when the menu opens (PrepareVaultMenu).
+		this.vaultDispatchItem = vaultExportContextMenu.Items.Add(Resources.VaultDispatchVault, null, (s, e) => this.DispatchVaultShown());
+		this.vaultDispatchUndoItem = vaultExportContextMenu.Items.Add(Resources.VaultDispatchUndo, null, (s, e) => this.UndoDispatch());
 
 		// The vault's mod: built when the menu opens, for the vault shown then.
 		vaultExportContextMenu.Items.Add("-");

@@ -465,9 +465,9 @@ General rules:
   - A condition on records opens the record picker, a form titled with the field's name: `set_control` for `textSearch`
     and `checkOwned`, `grid_values(form, "grid")` for its rows (search first: up to 7500), `mouse_click` on `grid` to tick
     one (`grid_click` does not).
-- **`vault_dispatch(panel?, x?, y?, undo?, menu?, hover?)`** *(Debug)*: left-clicks a panel's dispatch button (`player`,
+- **`vault_dispatch(panel?, x?, y?, undo?, menu?, hover?, wholeVault?)`** *(Debug)*: left-clicks a panel's dispatch button (`player`,
   `playerBag`, `stash`), which sends the bag's items to the vaults whose affinity takes them; on a vault panel, clicks
-  *Dispatch by Affinity* in its bag's menu.
+  *Dispatch by Affinity* in its bag's menu, or with `wholeVault` *Dispatch Whole Vault by Affinity* in the vault tools menu.
   - `x`, `y`: the click shortcut on that item, with the selection holding it. `undo`: *Undo Last Dispatch*.
   - `menu`: reads the button's right-click menu (`?`) or clicks an entry, e.g. `Items No Affinity Takes: To the Vault
     Shown`, which changes the saved setting.

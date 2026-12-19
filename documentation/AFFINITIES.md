@@ -48,11 +48,13 @@ leaves without its affinity.
 |---|---|
 | A bag of the character, or a tab of the stash | The button with the chest, beside the sort button |
 | A bag of a vault | Right-click its button → **Dispatch by Affinity** |
+| The whole vault shown on the left | Vault tools button → **Dispatch Whole Vault by Affinity** |
 | One item, in any panel | <kbd>CTRL</kbd>+<kbd>SHIFT</kbd>+click it; on a selected item, the whole selection goes |
 
 The line at the bottom tells how many items each vault took, and why the others stayed.
 
-- **Undo Last Dispatch**: right-click the button with the chest or a vault bag's button. Again for the dispatch before.
+- **Undo Last Dispatch**: right-click the button with the chest or a vault bag's button, or click the vault tools
+  button. Again for the dispatch before.
 - An item no affinity takes stays where it is. To send it to the vault shown instead, tick **Items No Affinity Takes: To
   the Vault Shown** in the button's right-click menu.
 - A full vault passes its items to the next vault that takes them; without one, they stay.

@@ -3072,4 +3072,7 @@ Clic droit : annuler et options</value>
   <data name="AffinityValuemastery" xml:space="preserve">
     <value>Bonus maîtrise (tous)</value>
   </data>
+  <data name="VaultDispatchVault" xml:space="preserve">
+    <value>Ranger tout le coffre par affinité</value>
+  </data>
 </root>

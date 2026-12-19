@@ -6878,6 +6878,15 @@ namespace TQVaultAE.Presentation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Dispatch Whole Vault by Affinity.
+        /// </summary>
+        public static string VaultDispatchVault {
+            get {
+                return ResourceManager.GetString("VaultDispatchVault", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Dispatch by Affinity.
         /// </summary>
         public static string VaultDispatchBag {
