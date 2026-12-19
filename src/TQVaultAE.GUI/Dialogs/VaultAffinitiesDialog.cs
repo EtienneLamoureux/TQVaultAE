@@ -626,13 +626,15 @@ internal sealed partial class VaultAffinitiesDialog : VaultForm
 
 	protected override void Dispose(bool disposing)
 	{
+		// The controls first: on a monitor of another DPI than the system's, Windows Forms makes the handles of the rules'
+		// controls again while the window closes, and they call the tool tip.
+		base.Dispose(disposing);
+
 		if (disposing)
 		{
 			this.toolTip.Dispose();
 			this.copyMenu.Dispose();
 			this.valuesMenu.Dispose();
 		}
-
-		base.Dispose(disposing);
 	}
 }

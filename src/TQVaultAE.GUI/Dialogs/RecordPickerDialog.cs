@@ -324,9 +324,10 @@ internal sealed class RecordPickerDialog : VaultForm
 
 	protected override void Dispose(bool disposing)
 	{
+		// The controls first: see VaultAffinitiesDialog
+		base.Dispose(disposing);
+
 		if (disposing)
 			this.toolTip.Dispose();
-
-		base.Dispose(disposing);
 	}
 }
