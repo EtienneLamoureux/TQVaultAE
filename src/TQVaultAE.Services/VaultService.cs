@@ -465,6 +465,17 @@ public class VaultService(
 		=> this.UserSettings.VaultPath = vaultPath;
 
 	/// <inheritdoc/>
+	public void ReindexVaultFolder()
+	{
+		foreach (var (file, _) in this.userContext.Vaults.LoadedEntries())
+			this.ItemDatabaseService.RemoveContainerFromDatabase(file);
+
+		// Back to a folder used before: its vaults are still loaded, so reading them again would not index them.
+		foreach (var vault in this.GetLoadedVaults())
+			this.ItemDatabaseService.IndexVault(vault, vault.PlayerFile, vault.PlayerName);
+	}
+
+	/// <inheritdoc/>
 	public IReadOnlyList<PlayerCollection> GetLoadedVaults()
 		=> [.. this.userContext.Vaults.LoadedEntries()
 			.Where(entry => entry.Value is { } vault

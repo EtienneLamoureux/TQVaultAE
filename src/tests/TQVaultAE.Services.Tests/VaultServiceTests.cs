@@ -362,6 +362,25 @@ public class VaultServiceTests
 	}
 
 	[Fact]
+	public void ReindexVaultFolder_SearchHoldsOnlyTheFolderInUse_AndTheOldFoldersChangesAreStillSaved()
+	{
+		_mockGamePathService.Setup(p => p.GetVaultFile(It.IsAny<string>())).Returns<string>(name => $"new/{name}.vault.json");
+		var used = new PlayerCollection("Rings", "new/Rings.vault.json") { IsVault = true };
+		var before = new PlayerCollection("Rings", "old/Rings.vault.json") { IsVault = true };
+		before.CreateEmptySacks(1);
+		before.Sacks![0].IsModified = true;
+		foreach (var vault in new[] { used, before })
+			_sessionContext.Vaults.GetOrAddAtomic(vault.PlayerFile, _ => vault);
+
+		_vaultService.ReindexVaultFolder();
+
+		_mockItemDatabaseService.Verify(x => x.RemoveContainerFromDatabase(before.PlayerFile), Times.Once);
+		_mockItemDatabaseService.Verify(x => x.IndexVault(used, used.PlayerFile, "Rings"), Times.Once);
+		_mockItemDatabaseService.Verify(x => x.IndexVault(before, It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+		_vaultService.GetModifiedVaults().Should().ContainSingle().Which.Vault.Should().BeSameAs(before);
+	}
+
+	[Fact]
 	public void GetLoadedVaults_LeavesOutTheFolderUsedBefore()
 	{
 		_mockGamePathService.Setup(p => p.GetVaultFile(It.IsAny<string>())).Returns<string>(name => $"new/{name}.vault.json");

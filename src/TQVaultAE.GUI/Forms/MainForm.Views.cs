@@ -289,7 +289,15 @@ public partial class MainForm
 			this.vaultService.UpdateVaultPath(settings.VaultPath);
 			// Its affinities are those of the other folder's vaults
 			this.mainView.CloseVaultAffinities();
+			this.vaultService.ReindexVaultFolder();
 			this.mainView.GetVaultList(true);
+
+			// The search finds every vault of the folder, as after a start: the files already loaded are not read again.
+			if (this.USettings.LoadAllFiles)
+			{
+				using (new WaitCursor(this))
+					this.LoadAllFiles(new Progress<int>());
+			}
 		}
 
 		if (settings.EnableTQVaultSoundsChanged)

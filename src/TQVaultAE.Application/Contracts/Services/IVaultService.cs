@@ -197,6 +197,12 @@ public interface IVaultService
 	void UpdateVaultPath(string vaultPath);
 
 	/// <summary>
+	/// Keeps in the search, of the loaded vaults, only those of the vault folder in use. To call once that folder changed:
+	/// the others stay loaded, for their changes to be saved.
+	/// </summary>
+	void ReindexVaultFolder();
+
+	/// <summary>
 	/// The vaults loaded from the vault folder in use; those of a folder used before in the session stay loaded, for their
 	/// changes to be saved, but are left out.
 	/// </summary>
