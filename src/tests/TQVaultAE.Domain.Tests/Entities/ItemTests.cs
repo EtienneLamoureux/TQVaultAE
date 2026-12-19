@@ -160,6 +160,19 @@ public class ItemTests
 		return new Info(record);
 	}
 
+	[Theory]
+	[InlineData(Item.ICLASS_POTIONHEALTH, true, false)]
+	[InlineData(Item.ICLASS_POTIONMANA, true, false)]
+	[InlineData(Item.ICLASS_SCROLL_ETERNAL, true, true)]
+	[InlineData(Item.ICLASS_SCROLL, false, false)]
+	public void IsMysticalPotion_TellsThemFromTheLifeAndManaPotions(string itemClass, bool isPotion, bool isMystical)
+	{
+		var item = new Item { baseItemInfo = RecordOfClass("records/test/item.dbr", itemClass) };
+
+		item.IsPotion.Should().Be(isPotion);
+		item.IsMysticalPotion.Should().Be(isMystical);
+	}
+
 	[Fact]
 	public void SocketedGoldenScarab_LoadedRecord_IsARelicAsItsClassSays()
 	{
