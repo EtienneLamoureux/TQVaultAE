@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Globalization;
 using Microsoft.Extensions.Logging;
 using TQVaultAE.Application.Affinity;
@@ -93,15 +94,7 @@ internal sealed partial class VaultAffinitiesDialog : VaultForm
 		int Zoomed(int value) => (int)Math.Round(value * zoom);
 		var font = this.FontService.GetFontLight(CaravanLook.TextSize, zoom);
 
-		ScalingLabel NewLabel(string name, string text) => new()
-		{
-			Name = name,
-			Text = text,
-			AutoSize = true,
-			Font = font,
-			Margin = new Padding(0, 0, 0, Zoomed(2)),
-			UseMnemonic = false,
-		};
+		ScalingLabel NewLabel(string name, string text) => CaravanDialog.Label(name, text, font, new Padding(0, 0, 0, Zoomed(2)));
 
 		ScalingButton NewButton(string name, string text, int width, EventHandler? click)
 		{
@@ -349,11 +342,15 @@ internal sealed partial class VaultAffinitiesDialog : VaultForm
 		{
 			while (this.readAgain)
 			{
+				// The window asks several times while it opens or comes back: read once after them
+				await Task.Yield();
 				this.readAgain = false;
+				var watch = Stopwatch.StartNew();
 				var read = await Task.Run(this.Services.VaultAffinities.LoadedItems);
 				if (this.IsDisposed)
 					return;
 
+				this.Services.Logger<VaultAffinitiesDialog>().LogDebug("{Count} items read for the vault affinities in {Elapsed} ms", read.Count, watch.ElapsedMilliseconds);
 				this.items = read;
 				this.ShowCount();
 			}

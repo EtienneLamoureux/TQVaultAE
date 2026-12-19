@@ -75,17 +75,6 @@ internal sealed class RecordPickerDialog : VaultForm
 		int Zoomed(int value) => (int)Math.Round(value * zoom);
 		var font = this.FontService.GetFontLight(CaravanLook.TextSize, zoom);
 
-		ScalingLabel NewLabel(string name, string text) => new()
-		{
-			Name = name,
-			Text = text,
-			Anchor = AnchorStyles.Left,
-			AutoSize = true,
-			Font = font,
-			Margin = new Padding(0, 0, Zoomed(6), 0),
-			UseMnemonic = false,
-		};
-
 		this.textSearch = new ScalingTextBox() { Name = nameof(this.textSearch), Anchor = AnchorStyles.Left, Font = font, Margin = new Padding(0, 0, Zoomed(16), 0), Width = Zoomed(360) };
 		this.textSearch.TextChanged += (_, _) => this.ShowRows();
 		this.toolTip.SetToolTip(this.textSearch, Resources.RecordPickerSearchTT);
@@ -101,7 +90,9 @@ internal sealed class RecordPickerDialog : VaultForm
 			Text = Resources.RecordPickerOwnedOnly,
 		};
 		this.checkOwned.CheckedChanged += (_, _) => this.ShowRows();
-		var search = CaravanDialog.Row(0, NewLabel("labelSearch", Resources.RecordPickerSearch), this.textSearch, this.checkOwned);
+		var labelSearch = CaravanDialog.Label("labelSearch", Resources.RecordPickerSearch, font, new Padding(0, 0, Zoomed(6), 0));
+		labelSearch.Anchor = AnchorStyles.Left;
+		var search = CaravanDialog.Row(0, labelSearch, this.textSearch, this.checkOwned);
 		search.Anchor = AnchorStyles.Left;
 		search.Margin = new Padding(0, 0, 0, Zoomed(8));
 
@@ -162,8 +153,8 @@ internal sealed class RecordPickerDialog : VaultForm
 			}
 		};
 
-		this.labelCount = NewLabel(nameof(this.labelCount), Resources.RecordPickerReading);
-		this.labelCount.Margin = new Padding(0, Zoomed(6), 0, 0);
+		this.labelCount = CaravanDialog.Label(nameof(this.labelCount), Resources.RecordPickerReading, font, new Padding(0, Zoomed(6), 0, 0));
+		this.labelCount.Anchor = AnchorStyles.Left;
 
 		this.buttonTickShown = CaravanDialog.Button(this.FontService, zoom, nameof(this.buttonTickShown), Resources.RecordPickerTickShown);
 		this.buttonTickShown.Width = Zoomed(220);

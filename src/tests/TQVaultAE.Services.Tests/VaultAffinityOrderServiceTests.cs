@@ -66,6 +66,33 @@ public class VaultAffinityOrderServiceTests
 	}
 
 	[Fact]
+	public void VaultFolderChanged_ReadsAndWritesTheOrderOfTheNewFolder()
+	{
+		var files = new Dictionary<string, string>
+		{
+			["old/VaultAffinityOrder.json"] = """{"vaults":["A","B"]}""",
+			["new/VaultAffinityOrder.json"] = """{"vaults":["B","A"]}""",
+		};
+		string folder = "old";
+		var paths = new Mock<IGamePathService>();
+		paths.Setup(p => p.TQVaultConfigFolder).Returns(() => folder);
+		var pathIO = new Mock<IPathIO>();
+		pathIO.Setup(p => p.Combine(It.IsAny<string[]>())).Returns<string[]>(parts => string.Join('/', parts));
+		_fileIO.Setup(f => f.Exists(It.IsAny<string>())).Returns<string>(files.ContainsKey);
+		_fileIO.Setup(f => f.ReadAllText(It.IsAny<string>())).Returns<string>(file => files[file]);
+		_fileIO.Setup(f => f.WriteAllText(It.IsAny<string>(), It.IsAny<string>())).Callback<string, string>((file, text) => files[file] = text);
+		var order = new VaultAffinityOrderService(NullLogger<VaultAffinityOrderService>.Instance, paths.Object, _fileIO.Object, pathIO.Object, new JsonSerializerOptions());
+		order.Sort(["A", "B"]).Should().Equal("A", "B");
+
+		folder = "new";
+		order.Sort(["A", "B"]).Should().Equal("B", "A");
+		order.SetOrder(["B"]).Should().BeTrue();
+
+		files["old/VaultAffinityOrder.json"].Should().Be("""{"vaults":["A","B"]}""");
+		JsonSerializer.Deserialize<VaultAffinityOrderService.OrderFile>(files["new/VaultAffinityOrder.json"])!.vaults.Should().Equal("B");
+	}
+
+	[Fact]
 	public void SetOrder_WriteFails_ReportsItAndKeepsTheOrderForTheSession()
 	{
 		var order = Create();

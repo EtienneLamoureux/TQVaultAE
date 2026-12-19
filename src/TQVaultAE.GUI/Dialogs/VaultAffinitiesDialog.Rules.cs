@@ -146,7 +146,7 @@ internal sealed partial class VaultAffinitiesDialog
 	{
 		int width = this.Scaled(255);
 		Control control;
-		var choices = AffinityConditionEdit.Choices(condition.Field);
+		var choices = AffinityCondition.Choices(condition.Field);
 		if (choices.Count > 0 || condition.PicksRecords)
 		{
 			var pick = new Button()

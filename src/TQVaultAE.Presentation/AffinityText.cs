@@ -22,7 +22,7 @@ public static class AffinityText
 		_ => Find($"AffinityTest{test}") ?? test.ToString(),
 	};
 
-	/// <summary>The name of a value to pick (<see cref="AffinityConditionEdit.Choices"/>); the value itself when it has none (a pattern).</summary>
+	/// <summary>The name of a value to pick (<see cref="AffinityCondition.Choices"/>); the value itself when it has none (a pattern).</summary>
 	/// <param name="value">The value.</param>
 	/// <param name="translation">For the names of the game and its expansions.</param>
 	public static string Value(string value, ITranslationService translation)

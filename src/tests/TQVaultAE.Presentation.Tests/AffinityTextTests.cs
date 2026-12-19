@@ -19,7 +19,7 @@ public class AffinityTextTests
 		[
 			.. fields.Select(field => $"AffinityField{field}"),
 			.. fields.Where(field => !AffinityConditionEdit.IsNumber(field)).SelectMany(AffinityConditionEdit.Tests).Distinct().Select(test => $"AffinityTest{test}"),
-			.. fields.Where(field => field != AffinityField.Origin).SelectMany(AffinityConditionEdit.Choices).Distinct()
+			.. fields.Where(field => field != AffinityField.Origin).SelectMany(AffinityCondition.Choices).Distinct()
 				// Named by the game
 				.Where(value => ItemStatFields.MasteryOf(value) is null).Select(value => $"AffinityValue{value}"),
 		];

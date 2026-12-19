@@ -68,6 +68,17 @@ internal static class CaravanDialog
 		return button;
 	}
 
+	/// <summary>A label sized to its text, shown as it is (no mnemonic).</summary>
+	public static ScalingLabel Label(string name, string text, Font font, Padding margin) => new()
+	{
+		Name = name,
+		Text = text,
+		AutoSize = true,
+		Font = font,
+		Margin = margin,
+		UseMnemonic = false,
+	};
+
 	/// <summary>
 	/// A Cancel button: the dialog's result Cancel, and a click closes it, also when it is shown modeless (automation).
 	/// </summary>

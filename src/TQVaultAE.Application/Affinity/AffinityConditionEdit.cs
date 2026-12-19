@@ -44,20 +44,9 @@ public sealed class AffinityConditionEdit
 	/// <summary>The values are whole records, to pick; the other text tests take a part of a path, to type.</summary>
 	public bool PicksRecords => IsRecord(this.Field) && this.Test is (AffinityTest.Is or AffinityTest.IsNot);
 
-	/// <summary>The values to pick from, in display order; empty for a free text or a number.</summary>
-	public static IReadOnlyList<string> Choices(AffinityField field) => field switch
-	{
-		AffinityField.Kind => ItemKinds.All,
-		AffinityField.Tier => ItemTiers.All,
-		AffinityField.Stat => ItemStatFields.All,
-		AffinityField.Origin => [.. Enum.GetValues<GameDlc>().Select(dlc => dlc.GetCode())],
-		AffinityField.Complete => ["yes", "no"],
-		_ => [],
-	};
-
 	/// <summary>The tests a field takes.</summary>
 	public static IReadOnlyList<AffinityTest> Tests(AffinityField field)
-		=> IsNumber(field) ? NumberTests : Choices(field).Count > 0 ? ChoiceTests : TextTests;
+		=> IsNumber(field) ? NumberTests : AffinityCondition.Choices(field).Count > 0 ? ChoiceTests : TextTests;
 
 	/// <summary>Reads another field: the value of the one before is dropped, and its test when the new one has no such test.</summary>
 	public void ChangeField(AffinityField field)

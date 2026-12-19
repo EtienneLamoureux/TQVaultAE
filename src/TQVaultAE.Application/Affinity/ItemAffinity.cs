@@ -57,14 +57,21 @@ public enum AffinityOperator
 /// <param name="Number">The value of a number field.</param>
 public sealed record AffinityCondition(AffinityField Field, AffinityOperator Operator, IReadOnlyList<string> Values, int? Number = null)
 {
-	/// <summary>The values of the fields that only take known ones.</summary>
-	private static readonly FrozenDictionary<AffinityField, FrozenSet<string>> KnownValues = new Dictionary<AffinityField, IEnumerable<string>>
+	/// <summary>The values to pick from, in display order; empty for a free text or a number.</summary>
+	public static IReadOnlyList<string> Choices(AffinityField field) => field switch
 	{
-		[AffinityField.Tier] = ItemTiers.All,
-		[AffinityField.Stat] = ItemStatFields.All,
-		[AffinityField.Origin] = Enum.GetValues<GameDlc>().Select(dlc => dlc.GetCode()),
-		[AffinityField.Complete] = ["yes", "no"],
-	}.ToFrozenDictionary(known => known.Key, known => known.Value.ToFrozenSet(StringComparer.OrdinalIgnoreCase));
+		AffinityField.Kind => ItemKinds.All,
+		AffinityField.Tier => ItemTiers.All,
+		AffinityField.Stat => ItemStatFields.All,
+		AffinityField.Origin => [.. Enum.GetValues<GameDlc>().Select(dlc => dlc.GetCode())],
+		AffinityField.Complete => ["yes", "no"],
+		_ => [],
+	};
+
+	/// <summary>The values of the fields that only take known ones; a kind can also be any record class.</summary>
+	private static readonly FrozenDictionary<AffinityField, FrozenSet<string>> KnownValues =
+		new[] { AffinityField.Tier, AffinityField.Stat, AffinityField.Origin, AffinityField.Complete }
+			.ToFrozenDictionary(field => field, field => Choices(field).ToFrozenSet(StringComparer.OrdinalIgnoreCase));
 
 	/// <summary>The item passes the test.</summary>
 	public bool Matches(ItemFacts facts) => this.Field switch
