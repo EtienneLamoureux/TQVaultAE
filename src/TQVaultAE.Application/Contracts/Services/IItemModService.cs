@@ -28,6 +28,12 @@ public interface IItemModService
 	IDisposable Scope(Item? item);
 
 	/// <summary>
+	/// <see cref="Scope"/> for the items of a container (a vault): the database of its mod, the base game's for none or a
+	/// mod that is not installed.
+	/// </summary>
+	IDisposable ContainerScope(string? modName);
+
+	/// <summary>
 	/// Loads the database of a mod's map on a background thread when it is not loaded yet (about a second for a large
 	/// mod), so that a choice of that mod does not wait for it on the UI thread. A failed load is left to the first use,
 	/// which tries again and reports it.

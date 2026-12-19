@@ -254,6 +254,8 @@ public partial class MainForm
 			// Windows Forms scaled it to the DPI: only the zoom is left.
 			view.ApplyUserZoom(zoom);
 			view.Applied += this.SettingsView_Applied;
+			// The vault affinities window is that of the folder left: closed with it
+			view.ConfirmVaultPathChange = this.mainView.ConfirmDropVaultAffinities;
 			view.Cancelled += this.SettingsView_Cancelled;
 			return view;
 		}, out bool built, dpi: this.DeviceDpi);

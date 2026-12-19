@@ -292,9 +292,31 @@ internal sealed partial class VaultAffinitiesDialog
 			this.AffinityChanged();
 		});
 
-	/// <summary>The text of a value to tick: a mastery has its name in the game.</summary>
+	/// <summary>The mod of the vault shown, whose items the affinity takes; null for the base game.</summary>
+	private string? VaultMod => this.SelectedVault is { } vault ? this.Services.VaultAffinities.ModOf(vault) : null;
+
+	/// <summary>The text of a value to tick: a mastery has its name in the game, or in the mod of the vault shown.</summary>
 	private string TextOf(string value)
-		=> ItemStatFields.MasteryOf(value) is { } mastery
-			? this.TranslationService.TranslateOr(this.Services.VaultAffinities.MasteryNameTag(mastery) ?? string.Empty, mastery.ToString())
-			: AffinityText.Value(value, this.TranslationService);
+	{
+		if (ItemStatFields.MasteryOf(value) is not { } mastery)
+			return AffinityText.Value(value, this.TranslationService);
+
+		using var scope = this.Services.ItemModService.ContainerScope(this.VaultMod);
+		return this.TranslationService.TranslateOr(this.Services.VaultAffinities.MasteryNameTag(mastery) ?? string.Empty, mastery.ToString());
+	}
+
+	/// <summary>Names the masteries to tick after the mod of the vault shown.</summary>
+	private void NameMasteries()
+	{
+		if (this.masteriesMod == this.VaultMod)
+			return;
+
+		this.masteriesMod = this.VaultMod;
+		var values = (IReadOnlyList<string>)this.listCharacter.Tag!;
+		for (int i = 0; i < values.Count; i++)
+		{
+			if (ItemStatFields.MasteryOf(values[i]) is not null)
+				this.listCharacter.Items[i] = this.TextOf(values[i]);
+		}
+	}
 }

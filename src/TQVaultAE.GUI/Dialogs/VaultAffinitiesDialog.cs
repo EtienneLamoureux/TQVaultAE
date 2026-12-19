@@ -64,6 +64,9 @@ internal sealed partial class VaultAffinitiesDialog : VaultForm
 	/// <summary>The items the affinity shown would take.</summary>
 	private IReadOnlyList<SearchResult> taken = [];
 
+	/// <summary>The mod whose masteries <see cref="listCharacter"/> names; null for the base game.</summary>
+	private string? masteriesMod;
+
 	/// <summary>Set while the items are read in the background, and when they may have changed since that read started.</summary>
 	private bool reading, readAgain;
 
@@ -189,6 +192,7 @@ internal sealed partial class VaultAffinitiesDialog : VaultForm
 				ticked([.. values.Where((_, i) => i == e.Index ? e.NewValue == CheckState.Checked : list.GetItemChecked(i))]);
 				this.AffinityChanged();
 			};
+			list.MouseMove += (_, e) => this.ShowCutText(list, list.IndexFromPoint(e.Location));
 			return list;
 		}
 
@@ -328,6 +332,8 @@ internal sealed partial class VaultAffinitiesDialog : VaultForm
 	{
 		base.OnActivated(e);
 		this.RefreshVaults();
+		if (this.masteriesMod != this.VaultMod)
+			this.ShowAffinity();
 		this.ReadItems();
 	}
 
@@ -524,6 +530,7 @@ internal sealed partial class VaultAffinitiesDialog : VaultForm
 		try
 		{
 			this.labelVault.Text = this.SelectedVault;
+			this.NameMasteries();
 			this.radioSimple.Checked = !draft.IsAdvanced;
 			this.radioAdvanced.Checked = draft.IsAdvanced;
 			this.simplePanel.Visible = !draft.IsAdvanced;
@@ -551,6 +558,17 @@ internal sealed partial class VaultAffinitiesDialog : VaultForm
 			for (int i = 0; i < values.Count; i++)
 				list.SetItemChecked(i, ticks.Contains(values[i]));
 		}
+	}
+
+	/// <summary>Gives a list the tool tip of the entry under the mouse: its text when the list cuts it.</summary>
+	private void ShowCutText(ListBox list, int index)
+	{
+		string text = index < 0 ? string.Empty : list.GetItemText(list.Items[index]) ?? string.Empty;
+		// The check box is about as wide as the row is high
+		bool cut = TextRenderer.MeasureText(text, list.Font).Width + list.ItemHeight > list.ClientSize.Width;
+		string shown = cut ? text : string.Empty;
+		if (this.toolTip.GetToolTip(list) != shown)
+			this.toolTip.SetToolTip(list, shown);
 	}
 
 	private void ChangeTicks(Func<SimpleAffinity, SimpleAffinity> change)

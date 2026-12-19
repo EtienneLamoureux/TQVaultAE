@@ -465,6 +465,13 @@ public class VaultService(
 		=> this.UserSettings.VaultPath = vaultPath;
 
 	/// <inheritdoc/>
+	public IReadOnlyList<PlayerCollection> GetLoadedVaults()
+		=> [.. this.userContext.Vaults.LoadedEntries()
+			.Where(entry => entry.Value is { } vault
+				&& string.Equals(entry.Key, this.GamePathResolver.GetVaultFile(vault.PlayerName), StringComparison.OrdinalIgnoreCase))
+			.Select(entry => entry.Value!)];
+
+	/// <inheritdoc/>
 	public string[] GetVaultList()
 	{
 		var vaults = this.GamePathResolver.GetVaultList();

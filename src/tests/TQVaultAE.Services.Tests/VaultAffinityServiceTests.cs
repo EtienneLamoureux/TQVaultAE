@@ -28,6 +28,7 @@ public class VaultAffinityServiceTests
 	public VaultAffinityServiceTests()
 	{
 		_vaults.Setup(v => v.GetVaultList()).Returns(() => [.. _loaded.Keys.Where(name => name != "New"), "Broken"]);
+		_vaults.Setup(v => v.GetLoadedVaults()).Returns(() => [.. _session.Vaults.LoadedEntries().Select(entry => entry.Value).OfType<PlayerCollection>()]);
 		_vaults.Setup(v => v.LoadVault(It.IsAny<string>())).Returns<string>(name => _loaded.TryGetValue(name, out var vault)
 			? new VaultLoadResult { Vault = vault, VaultLoaded = true }
 			: new VaultLoadResult { Error = new IOException("unreadable") });
@@ -36,7 +37,7 @@ public class VaultAffinityServiceTests
 		_order.Setup(o => o.Order).Returns([]);
 		_order.Setup(o => o.SetOrder(It.IsAny<IEnumerable<string>>())).Returns(true);
 		_itemProvider.Setup(i => i.GetSkillAugments(It.IsAny<Item>())).Returns([]);
-		_service = new(_vaults.Object, _order.Object, _items.Object, _itemProvider.Object, new Mock<ISkillTreeProvider>().Object, new Mock<IItemModService>().Object, _session);
+		_service = new(_vaults.Object, _order.Object, _items.Object, _itemProvider.Object, new Mock<ISkillTreeProvider>().Object, new Mock<IItemModService>().Object);
 	}
 
 	private PlayerCollection Vault(string name, string? affinity = null)
@@ -167,12 +168,13 @@ public class VaultAffinityServiceTests
 	}
 
 	[Fact]
-	public void LoadedItems_LeavesOutTheCopiesOfTheLoadouts_AndTheEmptySlots()
+	public void LoadedItems_LeavesOutLoadoutCopies_EmptySlots_AndOtherFoldersVaults()
 	{
-		static SearchResult Result(SackType type, string record = "records/item.dbr")
-			=> new(new Item { BaseItemId = RecordId.Create(record), Place = new ContainerPlace { SackType = type } }, new Lazy<ToFriendlyNameResult>(() => throw new InvalidOperationException()));
+		static SearchResult Result(SackType type, string record = "records/item.dbr", string file = "Rings")
+			=> new(new Item { BaseItemId = RecordId.Create(record), Place = new ContainerPlace { SackType = type, Path = file } }, new Lazy<ToFriendlyNameResult>(() => throw new InvalidOperationException()));
+		_session.Vaults.GetOrAddAtomic("Rings", _ => Vault("Rings"));
 		var owned = Result(SackType.Vault);
-		_items.Setup(i => i.ItemDatabase).Returns(new ConcurrentBag<SearchResult> { owned, Result(SackType.Loadout), Result(SackType.Equipment, string.Empty) });
+		_items.Setup(i => i.ItemDatabase).Returns(new ConcurrentBag<SearchResult> { owned, Result(SackType.Loadout), Result(SackType.Equipment, string.Empty), Result(SackType.Vault, file: "Other folder") });
 
 		_service.LoadedItems().Should().ContainSingle().Which.Should().Be(new AffinityItem(owned, null));
 	}

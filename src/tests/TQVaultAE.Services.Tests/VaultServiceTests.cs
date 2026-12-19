@@ -361,6 +361,16 @@ public class VaultServiceTests
 		}
 	}
 
+	[Fact]
+	public void GetLoadedVaults_LeavesOutTheFolderUsedBefore()
+	{
+		_mockGamePathService.Setup(p => p.GetVaultFile(It.IsAny<string>())).Returns<string>(name => $"new/{name}.vault.json");
+		foreach (var file in new[] { "old/Rings.vault.json", "new/Rings.vault.json", "old/Relics.vault.json" })
+			_sessionContext.Vaults.GetOrAddAtomic(file, key => new PlayerCollection(Path.GetFileName(key).Split('.')[0], key) { IsVault = true });
+
+		_vaultService.GetLoadedVaults().Select(vault => vault.PlayerFile).Should().Equal("new/Rings.vault.json");
+	}
+
 	/// <summary>
 	/// Test UpdateVaultPath with null path handles gracefully
 	/// </summary>

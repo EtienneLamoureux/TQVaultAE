@@ -12,6 +12,7 @@ internal sealed partial class VaultAffinitiesDialog
 		selected = this.SelectedVault,
 		mode = this.radioAdvanced.Checked ? "advanced" : "simple",
 		canBeSimple = this.radioSimple.Enabled,
+		listToolTip = this.toolTip.GetToolTip(this.listCharacter),
 		hint = this.labelHint.Text,
 		rules = this.rulesPanel.Visible
 			? this.rulesPanel.Controls.Cast<Control>().SelectMany(table => table.Controls.Cast<Control>()).Select(c => new { c.Name, text = c.Text })

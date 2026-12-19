@@ -31,6 +31,9 @@ public interface IVaultAffinityService
 	/// <summary>The facts of an item (<see cref="ItemFacts.From"/>).</summary>
 	ItemFacts? FactsOf(Item item);
 
+	/// <summary>The mod of a loaded vault; null for the base game.</summary>
+	string? ModOf(string vault);
+
 	/// <summary>The tag of a mastery's name in the game data in use; null without that mastery.</summary>
 	string? MasteryNameTag(Masteries mastery);
 

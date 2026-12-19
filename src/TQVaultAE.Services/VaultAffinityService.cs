@@ -8,7 +8,7 @@ namespace TQVaultAE.Services;
 
 /// <inheritdoc cref="IVaultAffinityService"/>
 public class VaultAffinityService(IVaultService vaults, IVaultAffinityOrderService order, IItemDatabaseService items, IItemProvider itemProvider
-	, ISkillTreeProvider skillTrees, IItemModService itemMods, SessionContext session)
+	, ISkillTreeProvider skillTrees, IItemModService itemMods)
 	: IVaultAffinityService
 {
 	/// <inheritdoc/>
@@ -28,7 +28,7 @@ public class VaultAffinityService(IVaultService vaults, IVaultAffinityOrderServi
 	private IEnumerable<(string Name, PlayerCollection Vault)> Vaults()
 		=> order.Sort(vaults.BuildVaultChoices(
 				// A new vault has no file before it is saved
-				vaults.GetVaultList().Union(session.Vaults.LoadedEntries().Select(vault => vault.Value?.PlayerName).OfType<string>(), StringComparer.OrdinalIgnoreCase)
+				vaults.GetVaultList().Union(vaults.GetLoadedVaults().Select(vault => vault.PlayerName), StringComparer.OrdinalIgnoreCase)
 				, alwaysIncludeMainVault: false))
 			.Select(name => (Name: name, Vault: this.Load(name)))
 			.Where(vault => vault.Vault is not null)
@@ -87,13 +87,21 @@ public class VaultAffinityService(IVaultService vaults, IVaultAffinityOrderServi
 	}
 
 	/// <inheritdoc/>
+	public string? ModOf(string vault)
+		=> vaults.GetLoadedVaults().FirstOrDefault(loaded => string.Equals(loaded.PlayerName, vault, StringComparison.OrdinalIgnoreCase))?.Mod;
+
+	/// <inheritdoc/>
 	public string? MasteryNameTag(Masteries mastery) => skillTrees.GetMasteryTree(mastery)?.NameTag;
 
 	/// <inheritdoc/>
 	public IReadOnlyList<AffinityItem> LoadedItems()
-		=> [.. items.ItemDatabase
-			.Where(result => result.SackType != SackType.Loadout && !string.IsNullOrEmpty(result.Item.BaseItemId?.Raw))
+	{
+		var files = vaults.GetLoadedVaults().Select(vault => vault.PlayerFile).ToHashSet(StringComparer.OrdinalIgnoreCase);
+		return [.. items.ItemDatabase
+			.Where(result => result.SackType != SackType.Loadout && !string.IsNullOrEmpty(result.Item.BaseItemId?.Raw)
+				&& (result.SackType != SackType.Vault || files.Contains(result.Container)))
 			.Select(result => new AffinityItem(result, this.FactsOf(result.Item)))];
+	}
 
 	/// <summary>The vault, null when its file cannot be read.</summary>
 	private PlayerCollection? Load(string name)
