@@ -22,7 +22,8 @@ gives the vaults their affinities, which dispatching follows from then on; **OK*
   health or energy, **Speed (all)** attack, casting or movement speed, **Resistances (all)** any resistance. A bonus to
   the total speed counts as the three speeds. An elemental resistance counts as fire, cold and lightning.
 - A **mastery** takes the bonuses to all its skills or to one of them, **Bonus to mastery (all)** those of any mastery, and
-  the bonuses to all skills, which no single mastery takes.
+  the bonuses to all skills, which no single mastery takes. In a vault of a [mod](MODS.md), the masteries have the mod's
+  names.
 - **Advanced**: rules made of conditions (type, quality, affixes, stats, mod...). An item is taken when it passes every
   condition of one rule.
   To tell the epic set items from the other epics, use two conditions: *Quality is Epic* with *Quality is Set item*, or
@@ -53,10 +54,16 @@ leaves without its affinity.
 
 The line at the bottom tells how many items each vault took, and why the others stayed.
 
-- **Undo Last Dispatch**: right-click the button with the chest or a vault bag's button, or click the vault tools
-  button. Again for the dispatch before.
-- An item no affinity takes stays where it is. To send it to the vault shown instead, tick **Items No Affinity Takes: To
-  the Vault Shown** in the button's right-click menu.
+Right-click the button with the chest for its menu:
+
+- **Undo Last Dispatch** puts the items back; again for the dispatch before. A vault bag's menu and the vault tools button
+  have it too.
+- **Items No Affinity Takes: To the Vault Shown**: when ticked, every dispatch sends these items to the vault shown;
+  otherwise they stay where they are.
+- **Vault Affinities...** opens the window above.
+
+What goes where:
+
 - A full vault passes its items to the next vault that takes them; without one, they stay.
 - An item goes only to a vault of the same map or [mod](MODS.md).
 - The button leaves the character's quest items and its health and energy potions; scrolls and mystical potions go.
