@@ -176,6 +176,7 @@ public partial class MainFormUserControl
 		panel.OnAutoMoveItem += this.AutoMoveItemCallback;
 		panel.OnItemSelected += this.ItemSelectedCallback;
 		panel.OnClearAllItemsSelected += this.ClearAllItemsSelectedCallback;
+		panel.DispatchHost = this;
 
 		place(panel);
 		panel.Anchor = AnchorStyles.Left | AnchorStyles.Top;

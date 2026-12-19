@@ -30,4 +30,7 @@ public partial class MainForm
 
 	/// <summary>The window's zoom step.</summary>
 	internal int AutomationZoomStep => this.ZoomStep;
+
+	/// <summary>The main view, with its panels and what it does after a move.</summary>
+	internal Views.MainFormUserControl AutomationMainView => this.mainView;
 }

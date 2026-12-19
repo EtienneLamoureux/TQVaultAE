@@ -69,7 +69,7 @@ public partial class SackPanel
 
 		// The copy and duplicate clicks act like their keys, by the context menu's rules: a copy changes nothing in a
 		// read-only sack.
-		if (e.Button == MouseButtons.Left && !this.DragInfo.IsActive && this.RunItemClickShortcut())
+		if (e.Button == MouseButtons.Left && !this.DragInfo.IsActive && (this.RunItemClickShortcut() || this.RunDispatchClick()))
 			return;
 
 		// A read-only character's sack: nothing is picked up and the user is told; a drop there is refused by the drop
@@ -308,6 +308,24 @@ public partial class SackPanel
 		};
 
 		return requested != ItemActions.None && this.RunItemShortcut(requested);
+	}
+
+	/// <summary>
+	/// Asks to dispatch the clicked item to the vaults by affinity (<see cref="KeyBindAction.DispatchClick"/>), with the
+	/// whole selection when it belongs to it. Another click action the user gave the same gesture comes first.
+	/// </summary>
+	/// <returns>true when the click asked for a dispatch; false lets the click do its usual work.</returns>
+	private bool RunDispatchClick()
+	{
+		var action = this.Services.KeyBinds.Find(KeyBindInput.Click(ModifierKeys)
+			, KeyBindAction.SelectItemClick, KeyBindAction.SelectRectangle, KeyBindAction.DispatchClick);
+		if (action != KeyBindAction.DispatchClick || this.FindItem(this.LastCellWithFocus) is not { } item)
+			return false;
+
+		var items = AutoMovePlanner.Clicked(this.selectedItems, item);
+		this.ClearSelectedItems();
+		this.DispatchRequested?.Invoke(items);
+		return true;
 	}
 
 	/// <summary>

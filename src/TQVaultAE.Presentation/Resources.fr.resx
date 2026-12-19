@@ -1107,7 +1107,7 @@ Le bouton « Sauvegarder » de la barre d'outils enregistre vos modifications sa
     <value>Objet Eternal Embers</value>
   </data>
 	<data name="MainFormHighlightLabelText" xml:space="preserve">
-    <value>Mettre en évidence les objets ayants :</value>
+    <value>Surligner les objets ayant :</value>
   </data>
 	<data name="DuplicateCharacter_SourceRequired" xml:space="preserve">
     <value>Un personnage source doit être sélectionné.</value>
@@ -1996,6 +1996,9 @@ Une relique complétée reçoit son bonus, comme quand vous l'empilez à la main
 	<data name="KeyBindActionMoveToStash" xml:space="preserve">
     <value>Déplacer vers la caravane</value>
   </data>
+	<data name="KeyBindActionDispatchClick" xml:space="preserve">
+    <value>Ranger l'objet cliqué par affinité</value>
+  </data>
 	<data name="KeyBindActionSearch" xml:space="preserve">
     <value>Rechercher</value>
   </data>
@@ -2306,6 +2309,40 @@ Lisez d'abord documentation/mcp.md : l'agent doit demander avant chaque modifica
 	<data name="ResultsSkipNotFound" xml:space="preserve">
     <value>n'est plus là</value>
   </data>
+	<data name="ResultsSkipNoAffinity" xml:space="preserve">
+    <value>sans affinité</value>
+  </data>
+	<data name="ResultsSkipOtherMap" xml:space="preserve">
+    <value>coffres d'une autre carte</value>
+  </data>
+	<data name="ResultsSkipUnknownRecord" xml:space="preserve">
+    <value>enregistrement inconnu</value>
+  </data>
+	<data name="ResultsSkipWorn" xml:space="preserve">
+    <value>portés ou dans une tenue</value>
+  </data>
+	<data name="VaultDispatched" xml:space="preserve">
+    <value>{0} objet(s) déplacé(s) : {1}.</value>
+  </data>
+	<data name="VaultDispatchedNone" xml:space="preserve">
+    <value>Aucun objet déplacé.</value>
+  </data>
+	<data name="VaultDispatchMore" xml:space="preserve">
+    <value>{0} et {1} de plus</value>
+  </data>
+	<data name="VaultDispatchUnclaimed" xml:space="preserve">
+    <value>Objets sans affinité : vers le coffre affiché</value>
+  </data>
+	<data name="VaultDispatchUndo" xml:space="preserve">
+    <value>Annuler le dernier rangement</value>
+  </data>
+	<data name="VaultDispatchBag" xml:space="preserve">
+    <value>Ranger par affinité</value>
+  </data>
+	<data name="VaultDispatchButtonToolTip" xml:space="preserve">
+    <value>Ranger ces objets dans les coffres dont l'affinité les prend
+Clic droit : annuler et options</value>
+  </data>
 	<data name="ResultsSkipAlreadyThere" xml:space="preserve">
     <value>déjà sur place</value>
   </data>
@@ -2575,5 +2612,467 @@ Lisez d'abord documentation/mcp.md : l'agent doit demander avant chaque modifica
   </data>
   <data name="SettingsGitRepositoryUrlInvalid" xml:space="preserve">
     <value>Vous devez saisir une URL Git valide.</value>
+  </data>
+  <data name="VaultAffinitiesMenu" xml:space="preserve">
+    <value>Affinités des coffres...</value>
+  </data>
+  <data name="VaultAffinitiesTitle" xml:space="preserve">
+    <value>Affinités des coffres</value>
+  </data>
+  <data name="VaultAffinitiesOrder" xml:space="preserve">
+    <value>Ordre d'essai</value>
+  </data>
+  <data name="VaultAffinitiesOrderTT" xml:space="preserve">
+    <value>Le premier coffre qui prend un objet le reçoit.</value>
+  </data>
+  <data name="VaultAffinitiesUp" xml:space="preserve">
+    <value>Monter</value>
+  </data>
+  <data name="VaultAffinitiesDown" xml:space="preserve">
+    <value>Descendre</value>
+  </data>
+  <data name="VaultAffinitiesSimple" xml:space="preserve">
+    <value>Simple</value>
+  </data>
+  <data name="VaultAffinitiesAdvanced" xml:space="preserve">
+    <value>Avancé</value>
+  </data>
+  <data name="VaultAffinitiesSimpleHint" xml:space="preserve">
+    <value>Un objet est pris s'il a une valeur cochée dans chaque colonne utilisée.</value>
+  </data>
+  <data name="VaultAffinitiesAdvancedHint" xml:space="preserve">
+    <value>Un objet est pris s'il remplit toutes les conditions d'une règle.</value>
+  </data>
+  <data name="VaultAffinitiesTooRichTT" xml:space="preserve">
+    <value>Ces règles ne peuvent pas être montrées par des cases.</value>
+  </data>
+  <data name="VaultAffinitiesQuality" xml:space="preserve">
+    <value>Qualité</value>
+  </data>
+  <data name="VaultAffinitiesQualityTT" xml:space="preserve">
+    <value>Un objet de set ou Monster Infrequent compte comme tel, quelle que soit son autre qualité.</value>
+  </data>
+  <data name="VaultAffinitiesDamage" xml:space="preserve">
+    <value>Dégâts</value>
+  </data>
+  <data name="VaultAffinitiesCharacter" xml:space="preserve">
+    <value>Personnage</value>
+  </data>
+  <data name="VaultAffinitiesLevelFrom" xml:space="preserve">
+    <value>Niveau requis de</value>
+  </data>
+  <data name="VaultAffinitiesLevelTo" xml:space="preserve">
+    <value>à</value>
+  </data>
+  <data name="VaultAffinitiesOr" xml:space="preserve">
+    <value>ou</value>
+  </data>
+  <data name="VaultAffinitiesAddCondition" xml:space="preserve">
+    <value>Ajouter une condition</value>
+  </data>
+  <data name="VaultAffinitiesAddRule" xml:space="preserve">
+    <value>Ajouter une règle</value>
+  </data>
+  <data name="VaultAffinitiesRemoveCondition" xml:space="preserve">
+    <value>Retirer la condition</value>
+  </data>
+  <data name="VaultAffinitiesChoose" xml:space="preserve">
+    <value>Choisir...</value>
+  </data>
+  <data name="VaultAffinitiesValuesTT" xml:space="preserve">
+    <value>Une partie du chemin d'un enregistrement dans les données du jeu, ou du nom d'un mod. Plusieurs valeurs se séparent par un point-virgule ; * remplace n'importe quel texte.</value>
+  </data>
+  <data name="VaultAffinitiesReading" xml:space="preserve">
+    <value>Lecture des objets...</value>
+  </data>
+  <data name="VaultAffinitiesCount" xml:space="preserve">
+    <value>Prendrait {0} des {1} objets chargés</value>
+  </data>
+  <data name="VaultAffinitiesSee" xml:space="preserve">
+    <value>Les voir</value>
+  </data>
+  <data name="VaultAffinitiesSeeTitle" xml:space="preserve">
+    <value>Objets que « {0} » prendrait ({1})</value>
+  </data>
+  <data name="VaultAffinitiesToComplete" xml:space="preserve">
+    <value>Une condition n'a pas de valeur : {0}</value>
+  </data>
+  <data name="VaultAffinitiesUnread" xml:space="preserve">
+    <value>L'affinité de ce coffre n'a pas pu être lue. Elle est gardée tant que vous ne la remplacez ou ne la videz pas.</value>
+  </data>
+  <data name="VaultAffinitiesClear" xml:space="preserve">
+    <value>Vider</value>
+  </data>
+  <data name="VaultAffinitiesCopy" xml:space="preserve">
+    <value>Copier d'un coffre</value>
+  </data>
+  <data name="VaultAffinitiesDiscardChanges" xml:space="preserve">
+    <value>Les affinités de coffres modifiées ne sont pas appliquées. Fermer et abandonner les modifications ?</value>
+  </data>
+  <data name="VaultAffinitiesApply" xml:space="preserve">
+    <value>Appliquer</value>
+  </data>
+  <data name="VaultAffinitiesApplyTT" xml:space="preserve">
+    <value>Donne aux coffres leurs affinités sans fermer la fenêtre</value>
+  </data>
+  <data name="VaultAffinitiesOrderNotSaved" xml:space="preserve">
+    <value>L'ordre des affinités des coffres n'a pas pu être enregistré.</value>
+  </data>
+  <data name="AffinityFieldTier" xml:space="preserve">
+    <value>Qualité</value>
+  </data>
+  <data name="AffinityFieldKind" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="AffinityFieldRecord" xml:space="preserve">
+    <value>Objet</value>
+  </data>
+  <data name="AffinityFieldPrefix" xml:space="preserve">
+    <value>Préfixe</value>
+  </data>
+  <data name="AffinityFieldSuffix" xml:space="preserve">
+    <value>Suffixe</value>
+  </data>
+  <data name="AffinityFieldAffix" xml:space="preserve">
+    <value>Un des affixes</value>
+  </data>
+  <data name="AffinityFieldRelic" xml:space="preserve">
+    <value>Relique sertie</value>
+  </data>
+  <data name="AffinityFieldSet" xml:space="preserve">
+    <value>Set</value>
+  </data>
+  <data name="AffinityFieldMod" xml:space="preserve">
+    <value>Mod</value>
+  </data>
+  <data name="AffinityFieldOrigin" xml:space="preserve">
+    <value>Origine</value>
+  </data>
+  <data name="AffinityFieldStat" xml:space="preserve">
+    <value>Statistique</value>
+  </data>
+  <data name="AffinityFieldComplete" xml:space="preserve">
+    <value>Relique ou charme complet</value>
+  </data>
+  <data name="AffinityFieldAffixes" xml:space="preserve">
+    <value>Nombre d'affixes</value>
+  </data>
+  <data name="AffinityFieldRares" xml:space="preserve">
+    <value>Nombre d'affixes rares</value>
+  </data>
+  <data name="AffinityFieldLevel" xml:space="preserve">
+    <value>Niveau requis</value>
+  </data>
+  <data name="AffinityFieldShards" xml:space="preserve">
+    <value>Fragments de relique ou charme</value>
+  </data>
+  <data name="AffinityTestIs" xml:space="preserve">
+    <value>est</value>
+  </data>
+  <data name="AffinityTestIsNot" xml:space="preserve">
+    <value>n'est pas</value>
+  </data>
+  <data name="AffinityTestContains" xml:space="preserve">
+    <value>contient</value>
+  </data>
+  <data name="AffinityTestDoesNotContain" xml:space="preserve">
+    <value>ne contient pas</value>
+  </data>
+  <data name="AffinityValueweapon" xml:space="preserve">
+    <value>Armes (toutes)</value>
+  </data>
+  <data name="AffinityValuesword" xml:space="preserve">
+    <value>Épée</value>
+  </data>
+  <data name="AffinityValueaxe" xml:space="preserve">
+    <value>Hache</value>
+  </data>
+  <data name="AffinityValuemace" xml:space="preserve">
+    <value>Masse</value>
+  </data>
+  <data name="AffinityValuespear" xml:space="preserve">
+    <value>Lance</value>
+  </data>
+  <data name="AffinityValuebow" xml:space="preserve">
+    <value>Arc</value>
+  </data>
+  <data name="AffinityValuethrown" xml:space="preserve">
+    <value>Arme de jet</value>
+  </data>
+  <data name="AffinityValuestaff" xml:space="preserve">
+    <value>Bâton</value>
+  </data>
+  <data name="AffinityValueshield" xml:space="preserve">
+    <value>Bouclier</value>
+  </data>
+  <data name="AffinityValuearmor" xml:space="preserve">
+    <value>Armures (toutes)</value>
+  </data>
+  <data name="AffinityValuehead" xml:space="preserve">
+    <value>Tête</value>
+  </data>
+  <data name="AffinityValuechest" xml:space="preserve">
+    <value>Torse</value>
+  </data>
+  <data name="AffinityValuearms" xml:space="preserve">
+    <value>Bras</value>
+  </data>
+  <data name="AffinityValuelegs" xml:space="preserve">
+    <value>Jambes</value>
+  </data>
+  <data name="AffinityValuejewelry" xml:space="preserve">
+    <value>Bijoux (tous)</value>
+  </data>
+  <data name="AffinityValuering" xml:space="preserve">
+    <value>Bague</value>
+  </data>
+  <data name="AffinityValueamulet" xml:space="preserve">
+    <value>Amulette</value>
+  </data>
+  <data name="AffinityValuerelic" xml:space="preserve">
+    <value>Relique</value>
+  </data>
+  <data name="AffinityValuecharm" xml:space="preserve">
+    <value>Charme</value>
+  </data>
+  <data name="AffinityValueartifact" xml:space="preserve">
+    <value>Artefact</value>
+  </data>
+  <data name="AffinityValueformula" xml:space="preserve">
+    <value>Formule</value>
+  </data>
+  <data name="AffinityValuescroll" xml:space="preserve">
+    <value>Parchemin</value>
+  </data>
+  <data name="AffinityValuemysticalpotion" xml:space="preserve">
+    <value>Potion mystique</value>
+  </data>
+  <data name="AffinityValuepotion" xml:space="preserve">
+    <value>Potion de vie ou d'énergie</value>
+  </data>
+  <data name="AffinityValuedye" xml:space="preserve">
+    <value>Teinture</value>
+  </data>
+  <data name="AffinityValuequest" xml:space="preserve">
+    <value>Objet de quête</value>
+  </data>
+  <data name="AffinityValuebroken" xml:space="preserve">
+    <value>Brisé</value>
+  </data>
+  <data name="AffinityValuecommon" xml:space="preserve">
+    <value>Commun</value>
+  </data>
+  <data name="AffinityValuemagical" xml:space="preserve">
+    <value>Commun avec affixe</value>
+  </data>
+  <data name="AffinityValuerare" xml:space="preserve">
+    <value>Rare</value>
+  </data>
+  <data name="AffinityValuemi" xml:space="preserve">
+    <value>Monster Infrequent</value>
+  </data>
+  <data name="AffinityValueepic" xml:space="preserve">
+    <value>Épique</value>
+  </data>
+  <data name="AffinityValuelegendary" xml:space="preserve">
+    <value>Légendaire</value>
+  </data>
+  <data name="AffinityValueset" xml:space="preserve">
+    <value>Objet de set</value>
+  </data>
+  <data name="AffinityValueparchment" xml:space="preserve">
+    <value>Lettre</value>
+  </data>
+  <data name="AffinityValueoneshot" xml:space="preserve">
+    <value>Objet à usage unique</value>
+  </data>
+  <data name="AffinityValuephysical" xml:space="preserve">
+    <value>Physique</value>
+  </data>
+  <data name="AffinityValuepierce" xml:space="preserve">
+    <value>Perforant</value>
+  </data>
+  <data name="AffinityValuefire" xml:space="preserve">
+    <value>Feu</value>
+  </data>
+  <data name="AffinityValuecold" xml:space="preserve">
+    <value>Froid</value>
+  </data>
+  <data name="AffinityValuelightning" xml:space="preserve">
+    <value>Foudre</value>
+  </data>
+  <data name="AffinityValuepoison" xml:space="preserve">
+    <value>Poison</value>
+  </data>
+  <data name="AffinityValuevitality" xml:space="preserve">
+    <value>Vitalité</value>
+  </data>
+  <data name="AffinityValueelemental" xml:space="preserve">
+    <value>Élémentaire</value>
+  </data>
+  <data name="AffinityValuebleeding" xml:space="preserve">
+    <value>Saignement</value>
+  </data>
+  <data name="AffinityValueleech" xml:space="preserve">
+    <value>Vol de vie / énergie</value>
+  </data>
+  <data name="AffinityValuepet" xml:space="preserve">
+    <value>Bonus aux familiers</value>
+  </data>
+  <data name="AffinityValueattributes" xml:space="preserve">
+    <value>Attributs (tous)</value>
+  </data>
+  <data name="AffinityValuehealth" xml:space="preserve">
+    <value>Vie</value>
+  </data>
+  <data name="AffinityValuespeed" xml:space="preserve">
+    <value>Vitesse (toute)</value>
+  </data>
+  <data name="AffinityValuerecharge" xml:space="preserve">
+    <value>Recharge</value>
+  </data>
+  <data name="AffinityValueoffense" xml:space="preserve">
+    <value>Capacité offensive</value>
+  </data>
+  <data name="AffinityValuedefense" xml:space="preserve">
+    <value>Capacité défensive</value>
+  </data>
+  <data name="AffinityValueresist" xml:space="preserve">
+    <value>Résistances (toutes)</value>
+  </data>
+  <data name="AffinityValueretaliation" xml:space="preserve">
+    <value>Représailles</value>
+  </data>
+  <data name="AffinityValuestrength" xml:space="preserve">
+    <value>Force</value>
+  </data>
+  <data name="AffinityValueintelligence" xml:space="preserve">
+    <value>Intelligence</value>
+  </data>
+  <data name="AffinityValuedexterity" xml:space="preserve">
+    <value>Dextérité</value>
+  </data>
+  <data name="AffinityValueenergy" xml:space="preserve">
+    <value>Énergie</value>
+  </data>
+  <data name="AffinityValueregeneration" xml:space="preserve">
+    <value>Régénération (toute)</value>
+  </data>
+  <data name="AffinityValueregenhealth" xml:space="preserve">
+    <value>Régén. de vie</value>
+  </data>
+  <data name="AffinityValueregenenergy" xml:space="preserve">
+    <value>Régén. d'énergie</value>
+  </data>
+  <data name="AffinityValuespeedattack" xml:space="preserve">
+    <value>Vit. d'attaque</value>
+  </data>
+  <data name="AffinityValuespeedcast" xml:space="preserve">
+    <value>Vit. d'incantation</value>
+  </data>
+  <data name="AffinityValuespeedrun" xml:space="preserve">
+    <value>Vit. de déplacement</value>
+  </data>
+  <data name="AffinityValueresistphysical" xml:space="preserve">
+    <value>Rés. physique</value>
+  </data>
+  <data name="AffinityValueresistpierce" xml:space="preserve">
+    <value>Rés. au perforant</value>
+  </data>
+  <data name="AffinityValueresistfire" xml:space="preserve">
+    <value>Rés. au feu</value>
+  </data>
+  <data name="AffinityValueresistcold" xml:space="preserve">
+    <value>Rés. au froid</value>
+  </data>
+  <data name="AffinityValueresistlightning" xml:space="preserve">
+    <value>Rés. à la foudre</value>
+  </data>
+  <data name="AffinityValueresistelemental" xml:space="preserve">
+    <value>Rés. élémentaire</value>
+  </data>
+  <data name="AffinityValueresistpoison" xml:space="preserve">
+    <value>Rés. au poison</value>
+  </data>
+  <data name="AffinityValueresistvitality" xml:space="preserve">
+    <value>Rés. à la vitalité</value>
+  </data>
+  <data name="AffinityValueresistbleeding" xml:space="preserve">
+    <value>Rés. au saignement</value>
+  </data>
+  <data name="AffinityValueresistleech" xml:space="preserve">
+    <value>Rés. au drain</value>
+  </data>
+  <data name="AffinityValueresiststun" xml:space="preserve">
+    <value>Rés. à l'étourdissement</value>
+  </data>
+  <data name="AffinityValueresistsleep" xml:space="preserve">
+    <value>Rés. au sommeil</value>
+  </data>
+  <data name="AffinityValueresistfreeze" xml:space="preserve">
+    <value>Rés. au gel</value>
+  </data>
+  <data name="AffinityValueresistpetrify" xml:space="preserve">
+    <value>Rés. à la pétrification</value>
+  </data>
+  <data name="AffinityValueresisttrap" xml:space="preserve">
+    <value>Rés. au piège</value>
+  </data>
+  <data name="AffinityValueresistslow" xml:space="preserve">
+    <value>Rés. au ralentissement</value>
+  </data>
+  <data name="AffinityValueresistdisruption" xml:space="preserve">
+    <value>Rés. à la perturbation</value>
+  </data>
+  <data name="AffinityValueyes" xml:space="preserve">
+    <value>Oui</value>
+  </data>
+  <data name="AffinityValueno" xml:space="preserve">
+    <value>Non</value>
+  </data>
+  <data name="RecordPickerFailed" xml:space="preserve">
+    <value>Les enregistrements n'ont pas pu être lus.</value>
+  </data>
+  <data name="RecordPickerItemLevel" xml:space="preserve">
+    <value>Niveau</value>
+  </data>
+  <data name="RecordPickerSearch" xml:space="preserve">
+    <value>Chercher</value>
+  </data>
+  <data name="RecordPickerSearchTT" xml:space="preserve">
+    <value>Des mots du nom, du type, de la qualité ou du chemin.</value>
+  </data>
+  <data name="RecordPickerOwnedOnly" xml:space="preserve">
+    <value>Possédés seulement</value>
+  </data>
+  <data name="RecordPickerName" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="RecordPickerEffect" xml:space="preserve">
+    <value>Effet</value>
+  </data>
+  <data name="RecordPickerOwned" xml:space="preserve">
+    <value>Possédés</value>
+  </data>
+  <data name="RecordPickerPath" xml:space="preserve">
+    <value>Enregistrement</value>
+  </data>
+  <data name="RecordPickerReading" xml:space="preserve">
+    <value>Lecture des enregistrements...</value>
+  </data>
+  <data name="RecordPickerCount" xml:space="preserve">
+    <value>{0} coché(s), {1} affiché(s) sur {2}</value>
+  </data>
+  <data name="RecordPickerTickShown" xml:space="preserve">
+    <value>Cocher les affichés</value>
+  </data>
+  <data name="RecordPickerUntickShown" xml:space="preserve">
+    <value>Décocher les affichés</value>
+  </data>
+  <data name="AffinityValuemastery" xml:space="preserve">
+    <value>Bonus maîtrise (tous)</value>
+  </data>
+  <data name="VaultDispatchVault" xml:space="preserve">
+    <value>Ranger tout le coffre par affinité</value>
   </data>
 </root>

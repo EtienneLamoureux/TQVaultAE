@@ -303,6 +303,66 @@ namespace TQVaultAE.Presentation.Win32 {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        public static System.Drawing.Bitmap dispatchdown01 {
+            get {
+                object obj = ResourceManager.GetObject("dispatchdown01", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap dispatchover01 {
+            get {
+                object obj = ResourceManager.GetObject("dispatchover01", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap dispatchup01 {
+            get {
+                object obj = ResourceManager.GetObject("dispatchup01", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rotateddispatchdown01 {
+            get {
+                object obj = ResourceManager.GetObject("rotateddispatchdown01", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rotateddispatchover01 {
+            get {
+                object obj = ResourceManager.GetObject("rotateddispatchover01", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rotateddispatchup01 {
+            get {
+                object obj = ResourceManager.GetObject("rotateddispatchup01", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         public static System.Drawing.Bitmap StashPanel {
             get {
                 object obj = ResourceManager.GetObject("StashPanel", resourceCulture);

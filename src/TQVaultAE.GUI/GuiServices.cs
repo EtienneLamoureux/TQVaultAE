@@ -68,6 +68,9 @@ public sealed class GuiServices
 		, IClassSetService classSets
 		, IGameProcessService gameProcess
 		, IResultsMoveService resultsMove
+		, IVaultAffinityService vaultAffinities
+		, IVaultDispatchService vaultDispatch
+		, IRecordChoiceService recordChoices
 	)
 	{
 		this.CharacterReadOnlyService = characterReadOnlyService;
@@ -114,6 +117,9 @@ public sealed class GuiServices
 		this.ClassSets = classSets;
 		this.GameProcess = gameProcess;
 		this.ResultsMove = resultsMove;
+		this.VaultAffinities = vaultAffinities;
+		this.VaultDispatch = vaultDispatch;
+		this.RecordChoices = recordChoices;
 	}
 
 	/// <summary>Creates dialogs and gives access to the main form.</summary>
@@ -222,6 +228,15 @@ public sealed class GuiServices
 
 	/// <summary>Moves the items of search results to a stash or a vault bag, and puts them back.</summary>
 	public IResultsMoveService ResultsMove { get; }
+
+	/// <summary>The items each vault attracts.</summary>
+	public IVaultAffinityService VaultAffinities { get; }
+
+	/// <summary>Sends items to the vaults whose affinity takes them, and puts them back.</summary>
+	public IVaultDispatchService VaultDispatch { get; }
+
+	/// <summary>The game records to pick in an affinity's conditions.</summary>
+	public IRecordChoiceService RecordChoices { get; }
 
 	/// <summary>Logger for <typeparamref name="T"/>.</summary>
 	public ILogger<T> Logger<T>() => this._loggerFactory.CreateLogger<T>();

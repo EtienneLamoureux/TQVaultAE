@@ -38,4 +38,11 @@ public class VaultDto
 	/// </summary>
 	[System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
 	public string? modSource { get; set; }
+
+	/// <summary>
+	/// The items the vault attracts (<c>ItemAffinityJson</c>); absent for none. Kept as raw JSON: an affinity that cannot
+	/// be read does not keep the vault from loading.
+	/// </summary>
+	[System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+	public System.Text.Json.JsonElement? affinity { get; set; }
 }

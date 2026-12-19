@@ -6,6 +6,8 @@
 
 using System.Collections;
 using System.Diagnostics.CodeAnalysis;
+using System.Text.Json;
+using TQVaultAE.Application.Affinity;
 using TQVaultAE.Domain.Entities;
 
 namespace TQVaultAE.Application.Session;
@@ -92,6 +94,33 @@ public class PlayerCollection : IEnumerable<SackCollection>
 	/// </summary>
 	public string? Mod { get; set; }
 
+	/// <summary>For a vault, the items it attracts; null for none. Changed with <see cref="ChangeAffinity"/>.</summary>
+	public ItemAffinity? Affinity { get; private set; }
+
+	/// <summary>
+	/// The affinity of the vault's file when it could not be read (<see cref="ItemAffinityJson.Read"/>): saved back as it
+	/// is until the user sets another. The vault attracts nothing meanwhile.
+	/// </summary>
+	public JsonElement? UnreadAffinity { get; private set; }
+
+	private bool affinityModified;
+
+	/// <summary>Gives a vault its affinity, to save with its file; null takes it away.</summary>
+	public void ChangeAffinity(ItemAffinity? affinity)
+	{
+		this.Affinity = affinity;
+		this.UnreadAffinity = null;
+		this.affinityModified = true;
+	}
+
+	/// <summary>Takes the affinity read from the vault's file, null when it has none.</summary>
+	public void LoadAffinity(JsonElement? json)
+	{
+		this.Affinity = json is { } element ? ItemAffinityJson.Read(element) : null;
+		this.UnreadAffinity = this.Affinity is null ? json : null;
+		this.affinityModified = false;
+	}
+
 	/// <summary>
 	/// Gets or sets a value indicating whether this file is an immortal throne file
 	/// </summary>
@@ -141,7 +170,7 @@ public class PlayerCollection : IEnumerable<SackCollection>
 			if (this.PlayerInfo is not null && this.PlayerInfo.Modified)
 				return true;
 
-			return false;
+			return this.affinityModified;
 		}
 	}
 
@@ -171,6 +200,8 @@ public class PlayerCollection : IEnumerable<SackCollection>
 	/// </summary>
 	public void Saved()
 	{
+		this.affinityModified = false;
+
 		if (this.Sacks is not null)
 		{
 			foreach (SackCollection sack in this.Sacks)

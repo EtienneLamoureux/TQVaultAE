@@ -57,6 +57,11 @@ internal sealed partial class SettingsUserControl : MainWindowView, IMainWindowV
 	public bool VaultPathChanged => this.editor.VaultPathChanged;
 
 	/// <summary>
+	/// Asked by OK before another vault folder is applied; false keeps the settings open.
+	/// </summary>
+	public Func<bool>? ConfirmVaultPathChange { get; set; }
+
+	/// <summary>
 	/// Indicates that any configuration item has been changed
 	/// </summary>
 	public bool ConfigurationChanged => this.editor.ConfigurationChanged;

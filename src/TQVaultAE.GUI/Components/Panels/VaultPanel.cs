@@ -477,7 +477,7 @@ public partial class VaultPanel : Panel, INotifyPropertyChanged, IScalingControl
 	protected override bool ScaleChildren => false;
 
 	/// <summary>
-	/// Passes on the highlight, auto move and selection events of a sack panel this panel holds.
+	/// Passes on the highlight, auto move, selection and dispatch events of a sack panel this panel holds.
 	/// </summary>
 	protected void ForwardEvents(SackPanel sackPanel)
 	{
@@ -485,6 +485,7 @@ public partial class VaultPanel : Panel, INotifyPropertyChanged, IScalingControl
 		sackPanel.OnAutoMoveItem += new EventHandler<SackPanelEventArgs>(this.AutoMoveItemCallback);
 		sackPanel.OnItemSelected += new EventHandler<SackPanelEventArgs>(this.ItemSelectedCallback);
 		sackPanel.OnClearAllItemsSelected += new EventHandler<SackPanelEventArgs>(this.ClearAllItemsSelectedCallback);
+		sackPanel.DispatchRequested += items => this.DispatchHost?.DispatchToVaults(items);
 	}
 
 	/// <summary>

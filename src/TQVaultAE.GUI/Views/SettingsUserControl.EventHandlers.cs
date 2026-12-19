@@ -97,6 +97,9 @@ internal partial class SettingsUserControl
 			return;
 		}
 
+		if (this.VaultPathChanged && this.ConfirmVaultPathChange?.Invoke() == false)
+			return;
+
 		if (this.ConfigurationChanged)
 		{
 			this.editor.ApplyTo(USettings);

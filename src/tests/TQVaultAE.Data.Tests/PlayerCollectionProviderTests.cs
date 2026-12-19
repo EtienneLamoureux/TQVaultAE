@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging;
 using Moq;
 using TQVaultAE.Application.Contracts.Providers;
 using TQVaultAE.Application.Contracts.Services;
+using TQVaultAE.Application.Affinity;
 using TQVaultAE.Application.Session;
 using TQVaultAE.Data;
 using TQVaultAE.Domain.Entities;
@@ -260,6 +261,62 @@ public class PlayerCollectionProviderTests
 		doc.RootElement.GetProperty("modSource").GetString().Should().Be("workshop:1949340853");
 		loaded.Mod.Should().Be("shadowchampions|workshop:1949340853");
 		loaded.Sacks![0].Single().ContainerMod.Should().Be("shadowchampions|workshop:1949340853");
+	}
+
+	/// <summary>Saves the vault, then loads the file it wrote.</summary>
+	private (string Written, PlayerCollection Loaded) SaveThenLoad(PlayerCollection vault)
+	{
+		string? written = null;
+		_mockFileIO.Setup(x => x.WriteAllText("vault.json", It.IsAny<string>(), It.IsAny<Encoding>()))
+			.Callback<string, string, Encoding>((_, text, _) => written = text);
+		_provider.Save(vault, "vault.json");
+		return (written!, this.Load(written!));
+	}
+
+	private PlayerCollection Load(string json)
+	{
+		_mockFileIO.Setup(x => x.ReadAllText("vault.json", It.IsAny<Encoding>())).Returns(json);
+		var loaded = new PlayerCollection("test", "vault.json") { IsVault = true };
+		_provider.LoadFile(loaded, "vault.json");
+		return loaded;
+	}
+
+	[Fact]
+	public void SaveThenLoad_VaultAffinity_IsKept_AndOnlyAChangeNeedsASave()
+	{
+		var affinity = new ItemAffinity([new([new(AffinityField.Kind, AffinityOperator.Equal, ["ring"])])]);
+		var vault = new PlayerCollection("test", "vault.json") { IsVault = true, Sacks = [new SackCollection()] };
+		vault.IsModified.Should().BeFalse();
+
+		vault.ChangeAffinity(affinity);
+		vault.IsModified.Should().BeTrue("no item changed, but the file must be saved");
+
+		var (_, loaded) = this.SaveThenLoad(vault);
+		loaded.Affinity.Should().BeEquivalentTo(affinity);
+		loaded.IsModified.Should().BeFalse();
+
+		loaded.ChangeAffinity(null);
+		loaded.IsModified.Should().BeTrue();
+		this.SaveThenLoad(loaded).Written.Should().NotContain("affinity");
+		loaded.Saved();
+		loaded.IsModified.Should().BeFalse();
+	}
+
+	[Fact]
+	public void LoadFile_AffinityNotUnderstood_LoadsTheVault_AndSavesTheAffinityBack()
+	{
+		var vault = this.Load("""{ "sacks": [{ "items": [] }], "affinity": { "rules": [], "future": 7 } }""");
+
+		vault.Sacks.Should().HaveCount(1);
+		vault.Affinity.Should().BeNull();
+		vault.IsModified.Should().BeFalse();
+
+		var (written, _) = this.SaveThenLoad(vault);
+		using var document = JsonDocument.Parse(written);
+		document.RootElement.GetProperty("affinity").GetProperty("future").GetInt32().Should().Be(7);
+
+		vault.ChangeAffinity(null);
+		this.SaveThenLoad(vault).Written.Should().NotContain("affinity", "the user replaced it");
 	}
 
 	[Fact]

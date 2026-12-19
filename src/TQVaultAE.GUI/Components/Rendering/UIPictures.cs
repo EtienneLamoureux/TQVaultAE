@@ -58,15 +58,27 @@ internal static class UIPictures
 
 	/// <summary>The sort buttons' pictures: off, on and over; rotated for a vault, upright otherwise, mirrored or not.</summary>
 	public static (Bitmap Off, Bitmap On, Bitmap Over) AutoSort(bool vault, bool mirrored)
+		=> SideButton(autoSort, vault, mirrored
+			, () => vault
+				? (Images.rotatedautosortup01, Images.rotatedautosortdown01, Images.rotatedautosortover01)
+				: (Images.autosortup01, Images.autosortdown01, Images.autosortover01));
+
+	/// <summary>The dispatch buttons' pictures, like <see cref="AutoSort"/>.</summary>
+	public static (Bitmap Off, Bitmap On, Bitmap Over) Dispatch(bool vault, bool mirrored)
+		=> SideButton(dispatch, vault, mirrored
+			, () => vault
+				? (Images.rotateddispatchup01, Images.rotateddispatchdown01, Images.rotateddispatchover01)
+				: (Images.dispatchup01, Images.dispatchdown01, Images.dispatchover01));
+
+	/// <summary>The pictures of a button beside a grid, kept in <paramref name="kept"/> for each shape.</summary>
+	private static (Bitmap Off, Bitmap On, Bitmap Over) SideButton((Bitmap, Bitmap, Bitmap)?[] kept, bool vault, bool mirrored, Func<(Bitmap, Bitmap, Bitmap)> read)
 	{
 		int index = (vault ? 2 : 0) + (mirrored ? 1 : 0);
-		return autoSort[index] ??= Make();
+		return kept[index] ??= Make();
 
 		(Bitmap, Bitmap, Bitmap) Make()
 		{
-			var set = vault
-				? (Images.rotatedautosortup01, Images.rotatedautosortdown01, Images.rotatedautosortover01)
-				: (Images.autosortup01, Images.autosortdown01, Images.autosortover01);
+			var set = read();
 			if (mirrored)
 			{
 				set.Item1.RotateFlip(RotateFlipType.RotateNoneFlipX);
@@ -79,4 +91,6 @@ internal static class UIPictures
 	}
 
 	private static readonly (Bitmap, Bitmap, Bitmap)?[] autoSort = new (Bitmap, Bitmap, Bitmap)?[4];
+
+	private static readonly (Bitmap, Bitmap, Bitmap)?[] dispatch = new (Bitmap, Bitmap, Bitmap)?[4];
 }

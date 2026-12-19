@@ -53,6 +53,14 @@ public static class AutoMovePlanner
 	}
 
 	/// <summary>
+	/// The items a click on an item acts on: the selection when it holds the item, else that item alone.
+	/// </summary>
+	/// <param name="selection">The selected items, or <see langword="null"/> when there is no selection.</param>
+	/// <param name="clicked">The item clicked.</param>
+	public static IReadOnlyList<Item> Clicked(IEnumerable<Item>? selection, Item clicked)
+		=> selection?.ToList() is { } items && items.Exists(item => ReferenceEquals(item, clicked)) ? items : [clicked];
+
+	/// <summary>
 	/// Where an auto-move to the stash panel puts the item: the stash shown, or the transfer stash when the equipment
 	/// is shown (an item cannot be auto-equipped) or asked for.
 	/// </summary>

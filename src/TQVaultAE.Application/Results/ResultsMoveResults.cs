@@ -40,6 +40,18 @@ public enum ResultsMoveSkip
 
 	/// <summary>Its loadouts file could not be written.</summary>
 	LoadoutNotWritten,
+
+	/// <summary>Dispatch: no vault's affinity takes it.</summary>
+	NoAffinity,
+
+	/// <summary>Dispatch: the vaults that take it are of another map.</summary>
+	OtherMap,
+
+	/// <summary>Dispatch: one of its records is not in the game data, so no affinity can tell.</summary>
+	UnknownRecord,
+
+	/// <summary>Dispatch: it is worn or belongs to a loadout.</summary>
+	Worn,
 }
 
 /// <summary>An item the results window did not move or put back, and why.</summary>

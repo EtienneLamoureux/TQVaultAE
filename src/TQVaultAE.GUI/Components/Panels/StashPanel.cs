@@ -184,6 +184,7 @@ public partial class StashPanel : VaultPanel, IScalingControl
 		var sortButton = this.NewSortButton(0, true, mirrored: true);
 		this.AutoSortButtons.Add(sortButton);
 		this.Controls.Add(sortButton);
+		this.AddDispatchButton(0, true, mirrored: true);
 
 		this.ShowBagSack(false);
 
@@ -215,7 +216,7 @@ public partial class StashPanel : VaultPanel, IScalingControl
 	/// <summary>
 	/// Sizes the panel and places, from the current scale: the tabs in a row at the top, the bag shown centered under
 	/// them (<see cref="sackMargin"/>), the equipment, the sort button against the right edge of the golden frame, level
-	/// with its top, and the statistics panel once made.
+	/// with its top, the dispatch button under it, and the statistics panel once made.
 	/// </summary>
 	protected internal override void LayOut()
 	{
@@ -247,6 +248,9 @@ public partial class StashPanel : VaultPanel, IScalingControl
 		sortButton.FollowScale();
 		var frame = this.GetBackgroundRect();
 		sortButton.Location = new Point(frame.Right, frame.Top);
+		var dispatchButton = this.DispatchButtons[0];
+		dispatchButton.FollowScale();
+		dispatchButton.Location = new Point(frame.Right, sortButton.Bottom);
 
 		if (this._statsPanel is { } stats)
 			this.LayoutStatsPanel(stats);
@@ -539,14 +543,14 @@ public partial class StashPanel : VaultPanel, IScalingControl
 	}
 
 	/// <summary>
-	/// Shows the sort button while a tab with a bag is shown (transfer area, storage area, relic vault), hides it on the
+	/// Shows the sort and dispatch buttons while a tab with a bag is shown (transfer area, storage area, relic vault), hides it on the
 	/// equipment.
 	/// </summary>
 	private void UpdateSortButton()
 	{
 		if (this.AutoSortButtons.Count > 0)
-			this.AutoSortButtons[0].Visible = this.currentBag != BagIdConstants.BAGID_EQUIPMENTPANEL
-				&& this.GetBagSack(this.currentBag) is not null;
+			this.ShowSortButton(0, this.currentBag != BagIdConstants.BAGID_EQUIPMENTPANEL
+				&& this.GetBagSack(this.currentBag) is not null);
 	}
 
 	/// <summary>

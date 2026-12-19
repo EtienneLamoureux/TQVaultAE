@@ -365,6 +365,22 @@ public sealed class ResultsMoveServiceTests : IDisposable
 	}
 
 	[Fact]
+	public void Undo_TheTargetReadAgainSince_PutsNothingBack()
+	{
+		var source = this.Vault("Source");
+		var ring = Put(source.GetSack(0)!, NewItem(), 0, 0, VaultPlace(source, 0));
+		var vault = this.Vault("Target");
+		var batch = this._service.Move([ring], this._service.VaultTarget(vault, 0, VaultBag)!).Batch!;
+		this._session.Vaults.TryRemove(vault.PlayerFile, out _);
+		this.Vault("Target");
+
+		var outcome = this._service.Undo(batch);
+
+		outcome.Skipped.Should().Equal(new ResultsMoveSkipped(ring, ResultsMoveSkip.NotFound));
+		source.GetSack(0)!.Should().BeEmpty("the vault read again holds its own copy: the item would be there twice");
+	}
+
+	[Fact]
 	public void Undo_AWornPiece_GoesBackInItsSlot()
 	{
 		var player = this.Character();

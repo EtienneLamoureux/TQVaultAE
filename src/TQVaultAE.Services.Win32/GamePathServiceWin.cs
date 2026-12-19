@@ -81,18 +81,31 @@ public partial class GamePathServiceWin(ILogger<GamePathServiceWin> log, IFileIO
 	public bool GamePathAreDifferent => GamePathTQIT != GamePathTQ;
 
 	/// <summary>
+	/// The folder that holds the games' save folders. Debug builds take the one of <c>TQVAULT_MY_GAMES</c> when it is set:
+	/// a copy of the saves, to check changes to the shared stashes without touching the real ones.
+	/// </summary>
+	private string MyGamesFolder
+#if DEBUG
+		=> Environment.GetEnvironmentVariable("TQVAULT_MY_GAMES") is { Length: > 0 } copy
+			? copy
+			: this.PathIO.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Personal), "My Games");
+#else
+		=> this.PathIO.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Personal), "My Games");
+#endif
+
+	/// <summary>
 	/// Gets the Immortal Throne Character save folder.
 	/// Resolve as "%USERPROFILE%\Documents\My Games\Titan Quest - Immortal Throne".
 	/// </summary>
 	public string SaveFolderTQIT
-		=> this.PathIO.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Personal), "My Games", SAVE_DIRNAME_TQIT);
+		=> this.PathIO.Combine(this.MyGamesFolder, SAVE_DIRNAME_TQIT);
 
 	/// <summary>
 	/// Gets the Titan Quest Character save folder.
 	/// Resolve as "%USERPROFILE%\Documents\My Games\Titan Quest".
 	/// </summary>
 	public string SaveFolderTQ
-		=> this.PathIO.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Personal), "My Games", SAVE_DIRNAME_TQ);
+		=> this.PathIO.Combine(this.MyGamesFolder, SAVE_DIRNAME_TQ);
 
 	/// <summary>
 	/// Gets the name of the game settings file.

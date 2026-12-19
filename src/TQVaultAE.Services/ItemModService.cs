@@ -26,7 +26,10 @@ public class ItemModService(IDatabaseMaps maps, IModLinkService modLinks) : IIte
 		// container yet (being read, or a placeholder) uses the data in use at that moment.
 		=> item is null || !item.HasContainerMod
 			? NoScope.Instance
-			: this.Maps.Use(this.Find(item.ContainerMod)?.Folder ?? string.Empty);
+			: this.ContainerScope(item.ContainerMod);
+
+	/// <inheritdoc/>
+	public IDisposable ContainerScope(string? modName) => this.Maps.Use(this.Find(modName)?.Folder ?? string.Empty);
 
 	/// <inheritdoc/>
 	public Task LoadDataAsync(string? modName)

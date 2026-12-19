@@ -427,7 +427,7 @@ public partial class ComboBoxCharacter : UserControl, IFontRebasing, IZoomFit
 	}
 
 	/// <summary>
-	/// Reloads the tags of every listed character after a tag was renamed, recolored or deleted, then refreshes the list.
+	/// Reloads the tags of every listed character after a tag or the vault folder changed, then refreshes the list.
 	/// </summary>
 	private void ReloadTagsAndRefreshItems()
 	{
@@ -435,6 +435,16 @@ public partial class ComboBoxCharacter : UserControl, IFontRebasing, IZoomFit
 			this.TagService.LoadTags(ps);
 
 		RefreshItems();
+	}
+
+	/// <summary>
+	/// Shows the tags of another vault folder: in the list, in the tags menu and for the character selected.
+	/// </summary>
+	internal void ReloadTags()
+	{
+		this.ReloadTagsAndRefreshItems();
+		this.RefreshMenuTagList();
+		this.RefreshContent();
 	}
 
 	internal void RefreshItem(PlayerSave selectedSave)
@@ -647,9 +657,7 @@ public partial class ComboBoxCharacter : UserControl, IFontRebasing, IZoomFit
 
 				this.TagService.UpdateTag(tagName, tagName, col.R, col.G, col.B);
 
-				this.RefreshMenuTagList();
-				this.ReloadTagsAndRefreshItems();
-				this.RefreshContent();
+				this.ReloadTags();
 			}
 		}
 	}
@@ -768,9 +776,7 @@ public partial class ComboBoxCharacter : UserControl, IFontRebasing, IZoomFit
 		{
 			this.TagService.DeleteTag(tagName);
 
-			this.ReloadTagsAndRefreshItems();
-			RefreshMenuTagList();
-			RefreshContent();
+			this.ReloadTags();
 		}
 	}
 

@@ -72,8 +72,9 @@ public partial class MainFormUserControl : IItemCopySearchHost
 			// Switch to the selected vault
 			this.vaultListComboBox.SelectedItem = selectedResult.ContainerName;
 
-			// A vault no longer listed (deleted, or open in the secondary panel): do not select a cell of another vault.
-			if (!string.Equals(this.vaultPanel.Player?.PlayerName, selectedResult.ContainerName, StringComparison.OrdinalIgnoreCase))
+			// A vault no longer listed (deleted, or open in the secondary panel), or of the vault folder used before: do not
+			// select a cell of another vault.
+			if (!string.Equals(this.vaultPanel.Player?.PlayerFile, selectedResult.Container, StringComparison.OrdinalIgnoreCase))
 				return;
 
 			this.vaultPanel.CurrentBag = location.Bag;

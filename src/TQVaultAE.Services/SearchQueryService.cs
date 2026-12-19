@@ -24,7 +24,10 @@ public class SearchQueryService(
 	private readonly IGamePathService _gamePathService = gamePathService;
 	private readonly IFileIO _fileIO = fileIO;
 	private readonly IPathIO _pathIO = pathIO;
+
+	/// <summary>The queries read last, and their file.</summary>
 	private List<SearchQuery>? _queries;
+	private string _file = string.Empty;
 
 	private string FilePath => this._pathIO.Combine(this._gamePathService.TQVaultConfigFolder, FileName);
 
@@ -32,8 +35,9 @@ public class SearchQueryService(
 	public IReadOnlyList<SearchQuery> Queries => this.Loaded ?? [];
 
 	// Null while the file cannot be read: nothing is kept, the next operation reads it again (a lock may be over), and
-	// nothing is written meanwhile. Each operation reads it once.
-	private List<SearchQuery>? Loaded => this._queries ?? this.Read();
+	// nothing is written meanwhile. Each operation reads it once. Another vault folder in use: its file is read.
+	private List<SearchQuery>? Loaded
+		=> this._queries is { } queries && string.Equals(this.FilePath, this._file, StringComparison.OrdinalIgnoreCase) ? queries : this.Read();
 
 	/// <inheritdoc/>
 	public SearchQuerySaveCheck CheckSave(string name, SearchQuery draft)
@@ -104,7 +108,8 @@ public class SearchQueryService(
 	private List<SearchQuery>? Read()
 	{
 		// A file that cannot be read is left as it is: saving now would replace every query it holds.
-		var (queries, failed) = JsonFile.Read<List<SearchQuery>>(this._fileIO, this.FilePath, JsonOptions, this._log, "saved search queries");
+		string file = this.FilePath;
+		var (queries, failed) = JsonFile.Read<List<SearchQuery>>(this._fileIO, file, JsonOptions, this._log, "saved search queries");
 		if (failed)
 			return null;
 
@@ -119,6 +124,7 @@ public class SearchQueryService(
 			query.CheckedItems = query.CheckedItems?.Where(f => f is not null).ToList() ?? [];
 			query.Visible = query.Visible?.Where(v => v is not null).ToList() ?? [];
 		}
+		this._file = file;
 		return this._queries = queries;
 	}
 

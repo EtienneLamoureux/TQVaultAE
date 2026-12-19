@@ -18,8 +18,24 @@ public class TagService : ITagService
 	protected readonly IFileIO FileIO;
 	protected readonly IPathIO PathIO;
 	protected readonly JsonSerializerOptions JsonOptions;
-	protected TagConfig TagConfig = new();
+
+	/// <summary>The file read last, its content, and whether it could not be read.</summary>
+	private string _file = string.Empty;
+	private TagConfig _config = new();
 	private bool _readFailed;
+
+	/// <summary>The tags of the vault folder in use: their file is read again when the user changes the folder.</summary>
+	private TagConfig TagConfig
+	{
+		get
+		{
+			if (!string.Equals(this.ResolveConfigFilePath(), this._file, StringComparison.OrdinalIgnoreCase))
+				this.ReadConfig();
+
+			return this._config;
+		}
+	}
+
 	public Dictionary<string, Color> Tags => this.TagConfig.tags.OrderBy(t => t.name).ToDictionary(
 		t => t.name,
 		t => Color.FromArgb(t.color.R, t.color.G, t.color.B)
@@ -164,8 +180,9 @@ public class TagService : ITagService
 
 	public void ReadConfig()
 	{
-		var (config, failed) = JsonFile.Read<TagConfig>(this.FileIO, this.ResolveConfigFilePath(), JsonOptions, this.Log, "tags");
-		this.TagConfig = config ?? new TagConfig();
+		this._file = this.ResolveConfigFilePath();
+		var (config, failed) = JsonFile.Read<TagConfig>(this.FileIO, this._file, JsonOptions, this.Log, "tags");
+		this._config = config ?? new TagConfig();
 		// A file that cannot be read is kept for the user to repair: tags changed meanwhile are not saved over it.
 		this._readFailed = failed;
 	}
@@ -174,13 +191,15 @@ public class TagService : ITagService
 
 	public void SaveConfig()
 	{
-		if (this.TagConfig is null || this._readFailed)
+		// Finds the file of the folder in use first
+		var config = this.TagConfig;
+		if (this._readFailed)
 			return;
 
 		// A character left without tags (last tag unassigned or deleted) keeps no entry.
-		this.TagConfig.mapping.RemoveAll(m => m.tags is null || m.tags.Count == 0);
+		config.mapping.RemoveAll(m => m.tags is null || m.tags.Count == 0);
 
-		JsonFile.Write(this.FileIO, this.ResolveConfigFilePath(), this.TagConfig, JsonOptions);
+		JsonFile.Write(this.FileIO, this._file, config, JsonOptions);
 	}
 
 

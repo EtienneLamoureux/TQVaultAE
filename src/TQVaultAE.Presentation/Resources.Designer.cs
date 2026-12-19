@@ -5904,6 +5904,15 @@ namespace TQVaultAE.Presentation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Dispatch the clicked item by affinity.
+        /// </summary>
+        public static string KeyBindActionDispatchClick {
+            get {
+                return ResourceManager.GetString("KeyBindActionDispatchClick", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Search.
         /// </summary>
         public static string KeyBindActionSearch {
@@ -6788,6 +6797,114 @@ namespace TQVaultAE.Presentation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to no affinity.
+        /// </summary>
+        public static string ResultsSkipNoAffinity {
+            get {
+                return ResourceManager.GetString("ResultsSkipNoAffinity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to vaults of another map.
+        /// </summary>
+        public static string ResultsSkipOtherMap {
+            get {
+                return ResourceManager.GetString("ResultsSkipOtherMap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to unknown record.
+        /// </summary>
+        public static string ResultsSkipUnknownRecord {
+            get {
+                return ResourceManager.GetString("ResultsSkipUnknownRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to worn or in a loadout.
+        /// </summary>
+        public static string ResultsSkipWorn {
+            get {
+                return ResourceManager.GetString("ResultsSkipWorn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} item(s) moved: {1}.
+        /// </summary>
+        public static string VaultDispatched {
+            get {
+                return ResourceManager.GetString("VaultDispatched", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No item moved.
+        /// </summary>
+        public static string VaultDispatchedNone {
+            get {
+                return ResourceManager.GetString("VaultDispatchedNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} and {1} more.
+        /// </summary>
+        public static string VaultDispatchMore {
+            get {
+                return ResourceManager.GetString("VaultDispatchMore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Items No Affinity Takes: To the Vault Shown.
+        /// </summary>
+        public static string VaultDispatchUnclaimed {
+            get {
+                return ResourceManager.GetString("VaultDispatchUnclaimed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Undo Last Dispatch.
+        /// </summary>
+        public static string VaultDispatchUndo {
+            get {
+                return ResourceManager.GetString("VaultDispatchUndo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dispatch Whole Vault by Affinity.
+        /// </summary>
+        public static string VaultDispatchVault {
+            get {
+                return ResourceManager.GetString("VaultDispatchVault", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dispatch by Affinity.
+        /// </summary>
+        public static string VaultDispatchBag {
+            get {
+                return ResourceManager.GetString("VaultDispatchBag", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send these items to the vaults whose affinity takes them.
+        /// </summary>
+        public static string VaultDispatchButtonToolTip {
+            get {
+                return ResourceManager.GetString("VaultDispatchButtonToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to already there.
         /// </summary>
         public static string ResultsSkipAlreadyThere {
@@ -7386,6 +7503,1383 @@ namespace TQVaultAE.Presentation {
         public static string ImportErrorPasteBin {
             get {
                 return ResourceManager.GetString("ImportErrorPasteBin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vault Affinities....
+        /// </summary>
+        public static string VaultAffinitiesMenu {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesMenu", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vault Affinities.
+        /// </summary>
+        public static string VaultAffinitiesTitle {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Order tried.
+        /// </summary>
+        public static string VaultAffinitiesOrder {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesOrder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The first vault that takes an item gets it..
+        /// </summary>
+        public static string VaultAffinitiesOrderTT {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesOrderTT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Up.
+        /// </summary>
+        public static string VaultAffinitiesUp {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesUp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Down.
+        /// </summary>
+        public static string VaultAffinitiesDown {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesDown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Simple.
+        /// </summary>
+        public static string VaultAffinitiesSimple {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesSimple", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Advanced.
+        /// </summary>
+        public static string VaultAffinitiesAdvanced {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesAdvanced", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An item is taken when it has a value ticked in every column used..
+        /// </summary>
+        public static string VaultAffinitiesSimpleHint {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesSimpleHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An item is taken when it passes every condition of one rule..
+        /// </summary>
+        public static string VaultAffinitiesAdvancedHint {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesAdvancedHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These rules cannot be shown as ticks..
+        /// </summary>
+        public static string VaultAffinitiesTooRichTT {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesTooRichTT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quality.
+        /// </summary>
+        public static string VaultAffinitiesQuality {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesQuality", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A set's item or a Monster Infrequent counts as such, whatever its other quality..
+        /// </summary>
+        public static string VaultAffinitiesQualityTT {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesQualityTT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damage.
+        /// </summary>
+        public static string VaultAffinitiesDamage {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesDamage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Character.
+        /// </summary>
+        public static string VaultAffinitiesCharacter {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesCharacter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Required level from.
+        /// </summary>
+        public static string VaultAffinitiesLevelFrom {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesLevelFrom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to to.
+        /// </summary>
+        public static string VaultAffinitiesLevelTo {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesLevelTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to or.
+        /// </summary>
+        public static string VaultAffinitiesOr {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesOr", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add a condition.
+        /// </summary>
+        public static string VaultAffinitiesAddCondition {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesAddCondition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add a rule.
+        /// </summary>
+        public static string VaultAffinitiesAddRule {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesAddRule", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove the condition.
+        /// </summary>
+        public static string VaultAffinitiesRemoveCondition {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesRemoveCondition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose....
+        /// </summary>
+        public static string VaultAffinitiesChoose {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesChoose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Part of a record's path in the game data, or of a mod's name. Several values are separated by a semicolon; * stands for any text..
+        /// </summary>
+        public static string VaultAffinitiesValuesTT {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesValuesTT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reading the items....
+        /// </summary>
+        public static string VaultAffinitiesReading {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesReading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Would take {0} of the {1} loaded items.
+        /// </summary>
+        public static string VaultAffinitiesCount {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to See them.
+        /// </summary>
+        public static string VaultAffinitiesSee {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesSee", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Items "{0}" would take ({1}).
+        /// </summary>
+        public static string VaultAffinitiesSeeTitle {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesSeeTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A condition has no value: {0}.
+        /// </summary>
+        public static string VaultAffinitiesToComplete {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesToComplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This vault's affinity could not be read. It is kept until you replace or clear it..
+        /// </summary>
+        public static string VaultAffinitiesUnread {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesUnread", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear.
+        /// </summary>
+        public static string VaultAffinitiesClear {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesClear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy from a vault.
+        /// </summary>
+        public static string VaultAffinitiesCopy {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesCopy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The vault affinities you changed are not applied. Close and drop the changes?.
+        /// </summary>
+        public static string VaultAffinitiesDiscardChanges {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesDiscardChanges", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Apply.
+        /// </summary>
+        public static string VaultAffinitiesApply {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesApply", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gives the vaults their affinities and keeps this window open.
+        /// </summary>
+        public static string VaultAffinitiesApplyTT {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesApplyTT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The order of the vault affinities could not be saved..
+        /// </summary>
+        public static string VaultAffinitiesOrderNotSaved {
+            get {
+                return ResourceManager.GetString("VaultAffinitiesOrderNotSaved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quality.
+        /// </summary>
+        public static string AffinityFieldTier {
+            get {
+                return ResourceManager.GetString("AffinityFieldTier", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Type.
+        /// </summary>
+        public static string AffinityFieldKind {
+            get {
+                return ResourceManager.GetString("AffinityFieldKind", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Item.
+        /// </summary>
+        public static string AffinityFieldRecord {
+            get {
+                return ResourceManager.GetString("AffinityFieldRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prefix.
+        /// </summary>
+        public static string AffinityFieldPrefix {
+            get {
+                return ResourceManager.GetString("AffinityFieldPrefix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Suffix.
+        /// </summary>
+        public static string AffinityFieldSuffix {
+            get {
+                return ResourceManager.GetString("AffinityFieldSuffix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Any affix.
+        /// </summary>
+        public static string AffinityFieldAffix {
+            get {
+                return ResourceManager.GetString("AffinityFieldAffix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Socketed relic.
+        /// </summary>
+        public static string AffinityFieldRelic {
+            get {
+                return ResourceManager.GetString("AffinityFieldRelic", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set.
+        /// </summary>
+        public static string AffinityFieldSet {
+            get {
+                return ResourceManager.GetString("AffinityFieldSet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mod.
+        /// </summary>
+        public static string AffinityFieldMod {
+            get {
+                return ResourceManager.GetString("AffinityFieldMod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Origin.
+        /// </summary>
+        public static string AffinityFieldOrigin {
+            get {
+                return ResourceManager.GetString("AffinityFieldOrigin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stat.
+        /// </summary>
+        public static string AffinityFieldStat {
+            get {
+                return ResourceManager.GetString("AffinityFieldStat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Relic or charm complete.
+        /// </summary>
+        public static string AffinityFieldComplete {
+            get {
+                return ResourceManager.GetString("AffinityFieldComplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Number of affixes.
+        /// </summary>
+        public static string AffinityFieldAffixes {
+            get {
+                return ResourceManager.GetString("AffinityFieldAffixes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Number of rare affixes.
+        /// </summary>
+        public static string AffinityFieldRares {
+            get {
+                return ResourceManager.GetString("AffinityFieldRares", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Required level.
+        /// </summary>
+        public static string AffinityFieldLevel {
+            get {
+                return ResourceManager.GetString("AffinityFieldLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Relic or charm shards.
+        /// </summary>
+        public static string AffinityFieldShards {
+            get {
+                return ResourceManager.GetString("AffinityFieldShards", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to is.
+        /// </summary>
+        public static string AffinityTestIs {
+            get {
+                return ResourceManager.GetString("AffinityTestIs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to is not.
+        /// </summary>
+        public static string AffinityTestIsNot {
+            get {
+                return ResourceManager.GetString("AffinityTestIsNot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to contains.
+        /// </summary>
+        public static string AffinityTestContains {
+            get {
+                return ResourceManager.GetString("AffinityTestContains", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to does not contain.
+        /// </summary>
+        public static string AffinityTestDoesNotContain {
+            get {
+                return ResourceManager.GetString("AffinityTestDoesNotContain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Weapons (all).
+        /// </summary>
+        public static string AffinityValueweapon {
+            get {
+                return ResourceManager.GetString("AffinityValueweapon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sword.
+        /// </summary>
+        public static string AffinityValuesword {
+            get {
+                return ResourceManager.GetString("AffinityValuesword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Axe.
+        /// </summary>
+        public static string AffinityValueaxe {
+            get {
+                return ResourceManager.GetString("AffinityValueaxe", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mace.
+        /// </summary>
+        public static string AffinityValuemace {
+            get {
+                return ResourceManager.GetString("AffinityValuemace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spear.
+        /// </summary>
+        public static string AffinityValuespear {
+            get {
+                return ResourceManager.GetString("AffinityValuespear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bow.
+        /// </summary>
+        public static string AffinityValuebow {
+            get {
+                return ResourceManager.GetString("AffinityValuebow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Thrown weapon.
+        /// </summary>
+        public static string AffinityValuethrown {
+            get {
+                return ResourceManager.GetString("AffinityValuethrown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Staff.
+        /// </summary>
+        public static string AffinityValuestaff {
+            get {
+                return ResourceManager.GetString("AffinityValuestaff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shield.
+        /// </summary>
+        public static string AffinityValueshield {
+            get {
+                return ResourceManager.GetString("AffinityValueshield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Armor (all).
+        /// </summary>
+        public static string AffinityValuearmor {
+            get {
+                return ResourceManager.GetString("AffinityValuearmor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Head.
+        /// </summary>
+        public static string AffinityValuehead {
+            get {
+                return ResourceManager.GetString("AffinityValuehead", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Torso.
+        /// </summary>
+        public static string AffinityValuechest {
+            get {
+                return ResourceManager.GetString("AffinityValuechest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Arms.
+        /// </summary>
+        public static string AffinityValuearms {
+            get {
+                return ResourceManager.GetString("AffinityValuearms", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Legs.
+        /// </summary>
+        public static string AffinityValuelegs {
+            get {
+                return ResourceManager.GetString("AffinityValuelegs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jewellery (all).
+        /// </summary>
+        public static string AffinityValuejewelry {
+            get {
+                return ResourceManager.GetString("AffinityValuejewelry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ring.
+        /// </summary>
+        public static string AffinityValuering {
+            get {
+                return ResourceManager.GetString("AffinityValuering", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Amulet.
+        /// </summary>
+        public static string AffinityValueamulet {
+            get {
+                return ResourceManager.GetString("AffinityValueamulet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Relic.
+        /// </summary>
+        public static string AffinityValuerelic {
+            get {
+                return ResourceManager.GetString("AffinityValuerelic", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Charm.
+        /// </summary>
+        public static string AffinityValuecharm {
+            get {
+                return ResourceManager.GetString("AffinityValuecharm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Artifact.
+        /// </summary>
+        public static string AffinityValueartifact {
+            get {
+                return ResourceManager.GetString("AffinityValueartifact", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Formula.
+        /// </summary>
+        public static string AffinityValueformula {
+            get {
+                return ResourceManager.GetString("AffinityValueformula", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scroll.
+        /// </summary>
+        public static string AffinityValuescroll {
+            get {
+                return ResourceManager.GetString("AffinityValuescroll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mystical potion.
+        /// </summary>
+        public static string AffinityValuemysticalpotion {
+            get {
+                return ResourceManager.GetString("AffinityValuemysticalpotion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Health or energy potion.
+        /// </summary>
+        public static string AffinityValuepotion {
+            get {
+                return ResourceManager.GetString("AffinityValuepotion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dye.
+        /// </summary>
+        public static string AffinityValuedye {
+            get {
+                return ResourceManager.GetString("AffinityValuedye", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quest item.
+        /// </summary>
+        public static string AffinityValuequest {
+            get {
+                return ResourceManager.GetString("AffinityValuequest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broken.
+        /// </summary>
+        public static string AffinityValuebroken {
+            get {
+                return ResourceManager.GetString("AffinityValuebroken", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Common.
+        /// </summary>
+        public static string AffinityValuecommon {
+            get {
+                return ResourceManager.GetString("AffinityValuecommon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Common with an affix.
+        /// </summary>
+        public static string AffinityValuemagical {
+            get {
+                return ResourceManager.GetString("AffinityValuemagical", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rare.
+        /// </summary>
+        public static string AffinityValuerare {
+            get {
+                return ResourceManager.GetString("AffinityValuerare", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Monster Infrequent.
+        /// </summary>
+        public static string AffinityValuemi {
+            get {
+                return ResourceManager.GetString("AffinityValuemi", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Epic.
+        /// </summary>
+        public static string AffinityValueepic {
+            get {
+                return ResourceManager.GetString("AffinityValueepic", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Legendary.
+        /// </summary>
+        public static string AffinityValuelegendary {
+            get {
+                return ResourceManager.GetString("AffinityValuelegendary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set item.
+        /// </summary>
+        public static string AffinityValueset {
+            get {
+                return ResourceManager.GetString("AffinityValueset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Letter.
+        /// </summary>
+        public static string AffinityValueparchment {
+            get {
+                return ResourceManager.GetString("AffinityValueparchment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Single-use item.
+        /// </summary>
+        public static string AffinityValueoneshot {
+            get {
+                return ResourceManager.GetString("AffinityValueoneshot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Physical.
+        /// </summary>
+        public static string AffinityValuephysical {
+            get {
+                return ResourceManager.GetString("AffinityValuephysical", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Piercing.
+        /// </summary>
+        public static string AffinityValuepierce {
+            get {
+                return ResourceManager.GetString("AffinityValuepierce", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fire.
+        /// </summary>
+        public static string AffinityValuefire {
+            get {
+                return ResourceManager.GetString("AffinityValuefire", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cold.
+        /// </summary>
+        public static string AffinityValuecold {
+            get {
+                return ResourceManager.GetString("AffinityValuecold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lightning.
+        /// </summary>
+        public static string AffinityValuelightning {
+            get {
+                return ResourceManager.GetString("AffinityValuelightning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poison.
+        /// </summary>
+        public static string AffinityValuepoison {
+            get {
+                return ResourceManager.GetString("AffinityValuepoison", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vitality.
+        /// </summary>
+        public static string AffinityValuevitality {
+            get {
+                return ResourceManager.GetString("AffinityValuevitality", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Elemental.
+        /// </summary>
+        public static string AffinityValueelemental {
+            get {
+                return ResourceManager.GetString("AffinityValueelemental", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bleeding.
+        /// </summary>
+        public static string AffinityValuebleeding {
+            get {
+                return ResourceManager.GetString("AffinityValuebleeding", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Life or energy leech.
+        /// </summary>
+        public static string AffinityValueleech {
+            get {
+                return ResourceManager.GetString("AffinityValueleech", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pet bonus.
+        /// </summary>
+        public static string AffinityValuepet {
+            get {
+                return ResourceManager.GetString("AffinityValuepet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Attributes (all).
+        /// </summary>
+        public static string AffinityValueattributes {
+            get {
+                return ResourceManager.GetString("AffinityValueattributes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Health.
+        /// </summary>
+        public static string AffinityValuehealth {
+            get {
+                return ResourceManager.GetString("AffinityValuehealth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Speed (all).
+        /// </summary>
+        public static string AffinityValuespeed {
+            get {
+                return ResourceManager.GetString("AffinityValuespeed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recharge.
+        /// </summary>
+        public static string AffinityValuerecharge {
+            get {
+                return ResourceManager.GetString("AffinityValuerecharge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Offensive ability.
+        /// </summary>
+        public static string AffinityValueoffense {
+            get {
+                return ResourceManager.GetString("AffinityValueoffense", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Defensive ability.
+        /// </summary>
+        public static string AffinityValuedefense {
+            get {
+                return ResourceManager.GetString("AffinityValuedefense", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resistances (all).
+        /// </summary>
+        public static string AffinityValueresist {
+            get {
+                return ResourceManager.GetString("AffinityValueresist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Retaliation.
+        /// </summary>
+        public static string AffinityValueretaliation {
+            get {
+                return ResourceManager.GetString("AffinityValueretaliation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Strength.
+        /// </summary>
+        public static string AffinityValuestrength {
+            get {
+                return ResourceManager.GetString("AffinityValuestrength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Intelligence.
+        /// </summary>
+        public static string AffinityValueintelligence {
+            get {
+                return ResourceManager.GetString("AffinityValueintelligence", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dexterity.
+        /// </summary>
+        public static string AffinityValuedexterity {
+            get {
+                return ResourceManager.GetString("AffinityValuedexterity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Energy.
+        /// </summary>
+        public static string AffinityValueenergy {
+            get {
+                return ResourceManager.GetString("AffinityValueenergy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Regeneration (all).
+        /// </summary>
+        public static string AffinityValueregeneration {
+            get {
+                return ResourceManager.GetString("AffinityValueregeneration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Health regeneration.
+        /// </summary>
+        public static string AffinityValueregenhealth {
+            get {
+                return ResourceManager.GetString("AffinityValueregenhealth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Energy regeneration.
+        /// </summary>
+        public static string AffinityValueregenenergy {
+            get {
+                return ResourceManager.GetString("AffinityValueregenenergy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Attack speed.
+        /// </summary>
+        public static string AffinityValuespeedattack {
+            get {
+                return ResourceManager.GetString("AffinityValuespeedattack", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Casting speed.
+        /// </summary>
+        public static string AffinityValuespeedcast {
+            get {
+                return ResourceManager.GetString("AffinityValuespeedcast", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bonus to mastery (all).
+        /// </summary>
+        public static string AffinityValuemastery {
+            get {
+                return ResourceManager.GetString("AffinityValuemastery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Movement speed.
+        /// </summary>
+        public static string AffinityValuespeedrun {
+            get {
+                return ResourceManager.GetString("AffinityValuespeedrun", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Physical resistance.
+        /// </summary>
+        public static string AffinityValueresistphysical {
+            get {
+                return ResourceManager.GetString("AffinityValueresistphysical", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Piercing resistance.
+        /// </summary>
+        public static string AffinityValueresistpierce {
+            get {
+                return ResourceManager.GetString("AffinityValueresistpierce", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fire resistance.
+        /// </summary>
+        public static string AffinityValueresistfire {
+            get {
+                return ResourceManager.GetString("AffinityValueresistfire", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cold resistance.
+        /// </summary>
+        public static string AffinityValueresistcold {
+            get {
+                return ResourceManager.GetString("AffinityValueresistcold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lightning resistance.
+        /// </summary>
+        public static string AffinityValueresistlightning {
+            get {
+                return ResourceManager.GetString("AffinityValueresistlightning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Elemental resistance.
+        /// </summary>
+        public static string AffinityValueresistelemental {
+            get {
+                return ResourceManager.GetString("AffinityValueresistelemental", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poison resistance.
+        /// </summary>
+        public static string AffinityValueresistpoison {
+            get {
+                return ResourceManager.GetString("AffinityValueresistpoison", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vitality resistance.
+        /// </summary>
+        public static string AffinityValueresistvitality {
+            get {
+                return ResourceManager.GetString("AffinityValueresistvitality", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bleeding resistance.
+        /// </summary>
+        public static string AffinityValueresistbleeding {
+            get {
+                return ResourceManager.GetString("AffinityValueresistbleeding", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Leech resistance.
+        /// </summary>
+        public static string AffinityValueresistleech {
+            get {
+                return ResourceManager.GetString("AffinityValueresistleech", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stun resistance.
+        /// </summary>
+        public static string AffinityValueresiststun {
+            get {
+                return ResourceManager.GetString("AffinityValueresiststun", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sleep resistance.
+        /// </summary>
+        public static string AffinityValueresistsleep {
+            get {
+                return ResourceManager.GetString("AffinityValueresistsleep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Freeze resistance.
+        /// </summary>
+        public static string AffinityValueresistfreeze {
+            get {
+                return ResourceManager.GetString("AffinityValueresistfreeze", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Petrify resistance.
+        /// </summary>
+        public static string AffinityValueresistpetrify {
+            get {
+                return ResourceManager.GetString("AffinityValueresistpetrify", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trap resistance.
+        /// </summary>
+        public static string AffinityValueresisttrap {
+            get {
+                return ResourceManager.GetString("AffinityValueresisttrap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Slow resistance.
+        /// </summary>
+        public static string AffinityValueresistslow {
+            get {
+                return ResourceManager.GetString("AffinityValueresistslow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Disruption resistance.
+        /// </summary>
+        public static string AffinityValueresistdisruption {
+            get {
+                return ResourceManager.GetString("AffinityValueresistdisruption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Yes.
+        /// </summary>
+        public static string AffinityValueyes {
+            get {
+                return ResourceManager.GetString("AffinityValueyes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No.
+        /// </summary>
+        public static string AffinityValueno {
+            get {
+                return ResourceManager.GetString("AffinityValueno", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The records could not be read..
+        /// </summary>
+        public static string RecordPickerFailed {
+            get {
+                return ResourceManager.GetString("RecordPickerFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Item level.
+        /// </summary>
+        public static string RecordPickerItemLevel {
+            get {
+                return ResourceManager.GetString("RecordPickerItemLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search.
+        /// </summary>
+        public static string RecordPickerSearch {
+            get {
+                return ResourceManager.GetString("RecordPickerSearch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Words of the name, the type, the quality or the path.
+        /// </summary>
+        public static string RecordPickerSearchTT {
+            get {
+                return ResourceManager.GetString("RecordPickerSearchTT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Owned only.
+        /// </summary>
+        public static string RecordPickerOwnedOnly {
+            get {
+                return ResourceManager.GetString("RecordPickerOwnedOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        public static string RecordPickerName {
+            get {
+                return ResourceManager.GetString("RecordPickerName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Effect.
+        /// </summary>
+        public static string RecordPickerEffect {
+            get {
+                return ResourceManager.GetString("RecordPickerEffect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Owned.
+        /// </summary>
+        public static string RecordPickerOwned {
+            get {
+                return ResourceManager.GetString("RecordPickerOwned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Record.
+        /// </summary>
+        public static string RecordPickerPath {
+            get {
+                return ResourceManager.GetString("RecordPickerPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reading the records.
+        /// </summary>
+        public static string RecordPickerReading {
+            get {
+                return ResourceManager.GetString("RecordPickerReading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} ticked, {1} of {2} shown.
+        /// </summary>
+        public static string RecordPickerCount {
+            get {
+                return ResourceManager.GetString("RecordPickerCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tick all shown.
+        /// </summary>
+        public static string RecordPickerTickShown {
+            get {
+                return ResourceManager.GetString("RecordPickerTickShown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Untick all shown.
+        /// </summary>
+        public static string RecordPickerUntickShown {
+            get {
+                return ResourceManager.GetString("RecordPickerUntickShown", resourceCulture);
             }
         }
     }

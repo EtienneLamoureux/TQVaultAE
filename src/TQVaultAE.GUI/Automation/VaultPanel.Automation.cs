@@ -156,6 +156,22 @@ public partial class VaultPanel
 		return AutomationMenus.Render(this.contextMenu, []);
 	}
 
+	/// <summary>The dispatch button of <paramref name="target"/>'s bag; refused while it is hidden, as for the sort button.</summary>
+	private DispatchButton DispatchButtonOf(SackPanel target)
+	{
+		var button = this.dispatchButtons.FirstOrDefault(b => ReferenceEquals(this.SortTarget(b), target))
+			?? throw new AutomationRefusedException("This panel has no dispatch button.");
+		return button.Visible ? button : throw new AutomationRefusedException("The dispatch button of this panel is hidden.");
+	}
+
+	/// <summary>Draws the menu of the dispatch button of <paramref name="target"/>, closed after.</summary>
+	internal Bitmap AutomationRenderDispatchMenu(SackPanel target)
+	{
+		var button = this.DispatchButtonOf(target);
+		this.DispatchButtonClick(button, AutomationInput.CenterClick(button, MouseButtons.Right));
+		return AutomationMenus.Render(this.contextMenu, []);
+	}
+
 	/// <summary>The key under which the sort button of <paramref name="target"/> keeps its own order, and the order a left click uses.</summary>
 	internal (SortButtonKey Key, SackSortAlgorithm Algorithm) AutomationSortOrder(SackPanel target)
 	{

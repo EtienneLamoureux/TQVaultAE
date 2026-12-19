@@ -58,14 +58,14 @@ public partial class SearchDialogAdvanced
 	{
 		this.QueryFilters.Clear();
 		var queries = this.SearchQueryService.Queries;
-		if (queries.Count == 0)
-			return;
+		if (queries.Count > 0)
+		{
+			var liveFilters = this.LiveFilters();
 
-		var liveFilters = this.LiveFilters();
-
-		// Saved filters may not be found if you have lost the items that carry the corresponding properties.
-		foreach (var query in queries)
-			this.QueryFilters[query] = this.AttachFilters(query, liveFilters);
+			// Saved filters may not be found if you have lost the items that carry the corresponding properties.
+			foreach (var query in queries)
+				this.QueryFilters[query] = this.AttachFilters(query, liveFilters);
+		}
 
 		SearchQueriesInit();
 	}

@@ -689,9 +689,9 @@ internal static partial class AutomationTools
 	}
 
 	[McpServerTool(Name = "capture_menu", ReadOnly = true)]
-	[Description("Opens a menu like the user and renders it to PNG with the sub menus opened along 'open' (' > ' between levels, e.g. 'Modded'), drawn to the right level with their entry, then closes it without choosing anything. Target: 'vaultTools' for the vault tools button next to the vault list, 'characterTools' for the tools button next to the character list (as it opens for the selected character), a panel id with x and y for the right-click menu of that cell, or '<panel>.sort' (vault.sort, player.sort, playerBag.sort, stash.sort...) for the right-click menu of that panel's sort button, '<panel>.bag<N>' (vault.bag3, stash.bag1...) for the right-click menu of that bag button (it selects that bag), 'loadouts' for the loadout bar's right-click menu, 'loadouts.list' for its drop-down list.")]
+	[Description("Opens a menu like the user and renders it to PNG with the sub menus opened along 'open' (' > ' between levels, e.g. 'Modded'), drawn to the right level with their entry, then closes it without choosing anything. Target: 'vaultTools' for the vault tools button next to the vault list, 'characterTools' for the tools button next to the character list (as it opens for the selected character), a panel id with x and y for the right-click menu of that cell, or '<panel>.sort' (vault.sort, player.sort, playerBag.sort, stash.sort...) for the right-click menu of that panel's sort button, '<panel>.dispatch' (player, playerBag, stash) for its dispatch button's, '<panel>.bag<N>' (vault.bag3, stash.bag1...) for the right-click menu of that bag button (it selects that bag), 'loadouts' for the loadout bar's right-click menu, 'loadouts.list' for its drop-down list.")]
 	public static IEnumerable<ContentBlock> CaptureMenu(
-		[Description("'vaultTools', 'characterTools', a panel id, '<panel>.sort', '<panel>.bag<N>', 'loadouts' or 'loadouts.list'.")] string target,
+		[Description("'vaultTools', 'characterTools', a panel id, '<panel>.sort', '<panel>.dispatch', '<panel>.bag<N>', 'loadouts' or 'loadouts.list'.")] string target,
 		[Description("Cell column, for a panel.")] int x = 0,
 		[Description("Cell row, for a panel.")] int y = 0,
 		[Description("Sub menus to open, texts separated by ' > '; empty for the menu alone.")] string? open = null)
@@ -705,6 +705,8 @@ internal static partial class AutomationTools
 				? form.AutomationCharacterCombo.AutomationRenderMenu(path)
 				: target.EndsWith(".sort", StringComparison.OrdinalIgnoreCase)
 				? RenderSortMenu(form, target[..^".sort".Length])
+				: target.EndsWith(".dispatch", StringComparison.OrdinalIgnoreCase)
+				? RenderDispatchMenu(form, target[..^".dispatch".Length])
 				: BagMenuTarget(target) is var (bagPanel, bag)
 				? RenderBagMenu(form, bagPanel, bag, path)
 				: target.StartsWith("loadouts", StringComparison.OrdinalIgnoreCase)
@@ -744,6 +746,13 @@ internal static partial class AutomationTools
 	{
 		var (sortPanel, container) = AutomationPanels.ResolveContainer(form, panel, "sort button");
 		return container.AutomationRenderSortMenu(sortPanel);
+	}
+
+	/// <summary>The menu of <paramref name="panel"/>'s dispatch button, drawn as it opens.</summary>
+	private static Bitmap RenderDispatchMenu(MainForm form, string panel)
+	{
+		var (target, container) = AutomationPanels.ResolveContainer(form, panel, "dispatch button");
+		return container.AutomationRenderDispatchMenu(target);
 	}
 
 	#endregion

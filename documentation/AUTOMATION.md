@@ -44,6 +44,7 @@ reads the app's own models instead, and drives drags through the panels' own mou
 |---|---|
 | `TQVAULT_MCP_PORT` | Listen on another port. |
 | `TQVAULT_MCP_DISABLED=1` | Do not start the endpoint. |
+| `TQVAULT_MY_GAMES` | Debug builds: the folder used in place of `Documents\My Games`. Copy the save folders there to change the shared stashes freely. |
 
 ## Headless mode (`--headless`)
 
@@ -122,6 +123,7 @@ Developer tools are marked *(Debug)*; the others are user tools, served by Relea
   - item menu flows: `socket_click`;
   - the statistics panels' Buffs tab and weapon set gems: `character_buffs`, `character_buff_toggle`, `character_weapon_set`;
   - the character editor's class sets: `class_sets`;
+  - the vault affinities dialog and the dispatch of items to the vaults: `vault_affinities`, `vault_dispatch`;
   - floating character windows: `character_window_open`, `character_window`, `character_window_loadout`, `character_window_list`, `character_window_close`;
   - test aids: `create_item`, `picture_fault`, the `gameRunning` and `realGame` parameters of `loadouts`;
   - the headless mode.
@@ -447,6 +449,32 @@ General rules:
   - `key` presses a key in the dialog as is, last (`escape` disarms a click action; on a key action it is the new key).
   - `defaults=true` presses Defaults first.
   - Close with `close_dialog("Key binds", "OK")`, then `close_dialog("Settings", "OK")` to save.
+- **`vault_affinities(link?, pick?, values?, copy?)`** *(Debug)*: reads and drives the open vault affinities dialog (open
+  it with `vault_menu("Vault Affinities...")`).
+  - Returns the vaults as listed, the mode, the rule lines (control names and texts), the affinity of the selected
+    vault, the count of items it would take, the loaded items without facts (a record missing from the game data), the
+    vaults to change and the order.
+  - `link` clicks `addRule` or `addCondition<rule>`; `pick` opens the values of a condition (`value<rule>_<line>`) and
+    toggles `values` (texts separated by `|`); `copy` picks a vault in *Copy from a vault*. Refused on a vault that is
+    not a test vault.
+  - The other controls take `set_control` (`listVaults`, `radioSimple`, `radioAdvanced`, `textMinLevel`, `field0_0`,
+    `test0_0`, the `value0_0` of a text or number), `check_list_items` (`listKinds`, `listQualities`, `listDamage`,
+    `listCharacter`) and `click_control` (`buttonUp`, `buttonSee`, `remove0_0`, `buttonApply`, `buttonOk`). It is modeless: `close_form` closes it.
+  - OK and Apply give the affinities to the vaults, written by the next save, and write the order at once in the `Config` folder
+    of the vault folder: check on a scratch `VaultPath`.
+  - A condition on records opens the record picker, a form titled with the field's name: `set_control` for `textSearch`
+    and `checkOwned`, `grid_values(form, "grid")` for its rows (search first: up to 7500), `mouse_click` on `grid` to tick
+    one (`grid_click` does not).
+- **`vault_dispatch(panel?, x?, y?, undo?, menu?, hover?, wholeVault?)`** *(Debug)*: left-clicks a panel's dispatch button (`player`,
+  `playerBag`, `stash`), which sends the bag's items to the vaults whose affinity takes them; on a vault panel, clicks
+  *Dispatch by Affinity* in its bag's menu, or with `wholeVault` *Dispatch Whole Vault by Affinity* in the vault tools menu.
+  - `x`, `y`: the click shortcut on that item, with the selection holding it. `undo`: *Undo Last Dispatch*.
+  - `menu`: reads the button's right-click menu (`?`) or clicks an entry, e.g. `Items No Affinity Takes: To the Vault
+    Shown`, which changes the saved setting.
+  - `hover`: shows the button's tool tip and returns its text.
+  - Returns the report, the count each vault took and the items that stayed, counted by reason.
+  - Refused unless the source and every vault with an affinity are test files: check on a scratch `VaultPath`. The Transfer Area and the Relic
+    Vault also need a copy of the saves (`TQVAULT_MY_GAMES`).
 
 ### Tool tips and menus
 
@@ -918,6 +946,7 @@ General rules:
     tick, tags and their ticks);
   - a panel id with the cell `x`, `y`, for its right-click menu;
   - `<panel>.sort` (`vault.sort`, `player.sort`, `playerBag.sort`, `stash.sort`...): that panel's sort button menu;
+  - `<panel>.dispatch` (`player`, `playerBag`, `stash`): that panel's dispatch button menu;
   - `<panel>.bag<N>` (`vault.bag3`, `stash.bag1`...): that bag button's right-click menu (the vault bag menu, which
     selects that bag, or a stash tab's tool tip menu);
   - `loadouts`: the loadout bar's right-click menu; `loadouts.list`: its drop-down list.

@@ -29,6 +29,7 @@ public class VaultServiceTests
 	private readonly UserSettings _userSettings;
 	private readonly Mock<IItemProvider> _mockItemProvider;
 	private readonly Mock<IItemTextFormatter> _mockItemText;
+	private readonly Mock<IVaultAffinityOrderService> _mockAffinityOrder = new();
 	private readonly VaultService _vaultService;
 
 	/// <summary>
@@ -61,7 +62,8 @@ public class VaultServiceTests
 			_mockPathIO.Object,
 			_userSettings,
 			_mockItemProvider.Object,
-			_mockItemText.Object
+			_mockItemText.Object,
+			_mockAffinityOrder.Object
 		);
 	}
 
@@ -357,6 +359,35 @@ public class VaultServiceTests
 		{
 			_userSettings.VaultPath = originalPath;
 		}
+	}
+
+	[Fact]
+	public void ReindexVaultFolder_SearchHoldsOnlyTheFolderInUse_AndTheOldFoldersChangesAreStillSaved()
+	{
+		_mockGamePathService.Setup(p => p.GetVaultFile(It.IsAny<string>())).Returns<string>(name => $"new/{name}.vault.json");
+		var used = new PlayerCollection("Rings", "new/Rings.vault.json") { IsVault = true };
+		var before = new PlayerCollection("Rings", "old/Rings.vault.json") { IsVault = true };
+		before.CreateEmptySacks(1);
+		before.Sacks![0].IsModified = true;
+		foreach (var vault in new[] { used, before })
+			_sessionContext.Vaults.GetOrAddAtomic(vault.PlayerFile, _ => vault);
+
+		_vaultService.ReindexVaultFolder();
+
+		_mockItemDatabaseService.Verify(x => x.RemoveContainerFromDatabase(before.PlayerFile), Times.Once);
+		_mockItemDatabaseService.Verify(x => x.IndexVault(used, used.PlayerFile, "Rings"), Times.Once);
+		_mockItemDatabaseService.Verify(x => x.IndexVault(before, It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+		_vaultService.GetModifiedVaults().Should().ContainSingle().Which.Vault.Should().BeSameAs(before);
+	}
+
+	[Fact]
+	public void GetLoadedVaults_LeavesOutTheFolderUsedBefore()
+	{
+		_mockGamePathService.Setup(p => p.GetVaultFile(It.IsAny<string>())).Returns<string>(name => $"new/{name}.vault.json");
+		foreach (var file in new[] { "old/Rings.vault.json", "new/Rings.vault.json", "old/Relics.vault.json" })
+			_sessionContext.Vaults.GetOrAddAtomic(file, key => new PlayerCollection(Path.GetFileName(key).Split('.')[0], key) { IsVault = true });
+
+		_vaultService.GetLoadedVaults().Select(vault => vault.PlayerFile).Should().Equal("new/Rings.vault.json");
 	}
 
 	/// <summary>
@@ -674,6 +705,7 @@ public class VaultServiceTests
 		_sessionContext.Vaults.ContainsKey(newFile).Should().BeFalse();
 		// The items found under the old name go; they come back under the new one when it is loaded.
 		_mockItemDatabaseService.Verify(x => x.RemoveContainerFromDatabase(oldFile), Times.Once);
+		_mockAffinityOrder.Verify(x => x.Rename("Gear", IVaultService.MainVault), Times.Once);
 	}
 
 	[Fact]
@@ -706,6 +738,7 @@ public class VaultServiceTests
 		renamed.Should().BeFalse();
 		_mockFileIO.Verify(x => x.Move(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
 		_sessionContext.Vaults.ContainsKey(oldFile).Should().BeTrue();
+		_mockAffinityOrder.Verify(x => x.Rename(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
 	}
 
 	[Fact]

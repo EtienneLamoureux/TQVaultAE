@@ -851,11 +851,18 @@ public class Item
 			if (this.baseItemInfo is not null)
 				return this.baseItemInfo.ItemClass.Equals(ICLASS_POTIONHEALTH, noCase)
 					|| this.baseItemInfo.ItemClass.Equals(ICLASS_POTIONMANA, noCase)
-					|| this.baseItemInfo.ItemClass.Equals(ICLASS_SCROLL_ETERNAL, noCase); //AMS: New EE Potions (Mystical Potions)
+					|| this.IsMysticalPotion;
 
 			return this.BaseItemId is not null && this.BaseItemId.IsPotion;
 		}
 	}
+
+	/// <summary>
+	/// True for the Mystical Potions of Eternal Embers (Potion of Speed, Wu Tao's Elixir...), which <see cref="IsPotion"/>
+	/// counts with the life and mana potions. False while the base record is not loaded: only its class tells them apart.
+	/// </summary>
+	public bool IsMysticalPotion
+		=> this.baseItemInfo is not null && this.baseItemInfo.ItemClass.Equals(ICLASS_SCROLL_ETERNAL, noCase);
 
 	/// <summary>
 	/// Gets a value indicating whether the item is a charm and only a charm.

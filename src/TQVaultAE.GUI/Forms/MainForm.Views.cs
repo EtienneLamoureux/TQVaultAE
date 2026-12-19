@@ -254,6 +254,8 @@ public partial class MainForm
 			// Windows Forms scaled it to the DPI: only the zoom is left.
 			view.ApplyUserZoom(zoom);
 			view.Applied += this.SettingsView_Applied;
+			// The vault affinities window is that of the folder left: closed with it
+			view.ConfirmVaultPathChange = this.mainView.ConfirmDropVaultAffinities;
 			view.Cancelled += this.SettingsView_Cancelled;
 			return view;
 		}, out bool built, dpi: this.DeviceDpi);
@@ -285,7 +287,18 @@ public partial class MainForm
 		{
 			GamePathResolver.TQVaultSaveFolder = settings.VaultPath;
 			this.vaultService.UpdateVaultPath(settings.VaultPath);
+			// Its affinities are those of the other folder's vaults
+			this.mainView.CloseVaultAffinities();
+			this.vaultService.ReindexVaultFolder();
 			this.mainView.GetVaultList(true);
+			this.mainView.ReloadCharacterTags();
+
+			// The search finds every vault of the folder, as after a start: the files already loaded are not read again.
+			if (this.USettings.LoadAllFiles)
+			{
+				using (new WaitCursor(this))
+					this.LoadAllFiles(new Progress<int>());
+			}
 		}
 
 		if (settings.EnableTQVaultSoundsChanged)
@@ -326,7 +339,7 @@ public partial class MainForm
 
 		if (restart)
 		{
-			if (this.DoCloseStuff())
+			if (this.mainView.ConfirmDropVaultAffinities() && this.DoCloseStuff())
 				System.Windows.Forms.Application.Restart();
 		}
 	}

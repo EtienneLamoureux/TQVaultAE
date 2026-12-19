@@ -23,6 +23,10 @@ internal static class AutomationTestNames
 	internal const bool Enforced = false;
 #endif
 
+	/// <summary>Whether the app runs on a copy of the saves (<c>TQVAULT_MY_GAMES</c>, Debug builds): its shared stashes may change.</summary>
+	internal static bool SavesAreACopy
+		=> Enforced && !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("TQVAULT_MY_GAMES"));
+
 	/// <summary>Whether automation may change a tag: a test tag's (<see cref="TagPrefix"/>) in Debug builds, any in Release builds.</summary>
 	internal static bool IsTestTag(string? name)
 		=> !Enforced || (name is not null && name.StartsWith(TagPrefix, StringComparison.OrdinalIgnoreCase));

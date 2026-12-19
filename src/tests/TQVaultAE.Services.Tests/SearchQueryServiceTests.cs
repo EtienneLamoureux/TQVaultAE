@@ -95,6 +95,7 @@ public class SearchQueryServiceTests
 	private readonly Mock<IFileIO> _fileIO = new();
 	private readonly Mock<ILogger<SearchQueryService>> _log = new();
 	private readonly SearchQueryService _service;
+	private string _folder = ConfigFolder;
 
 	public SearchQueryServiceTests()
 	{
@@ -104,7 +105,7 @@ public class SearchQueryServiceTests
 		var pathIO = new Mock<IPathIO>();
 		pathIO.Setup(p => p.Combine(It.IsAny<string[]>())).Returns((string[] paths) => Path.Combine(paths));
 		var gamePath = new Mock<IGamePathService>();
-		gamePath.Setup(g => g.TQVaultConfigFolder).Returns(ConfigFolder);
+		gamePath.Setup(g => g.TQVaultConfigFolder).Returns(() => this._folder);
 		this._service = new SearchQueryService(this._log.Object, gamePath.Object, this._fileIO.Object, pathIO.Object);
 	}
 
@@ -149,6 +150,22 @@ public class SearchQueryServiceTests
 		Normalized(this._files[FilePath]).Should().Be(Normalized(FileOfEarlierVersions)
 			.Replace("\"HavingSkill\": false\n", "\"HavingSkill\": false,\n    \"Modded\": false\n", StringComparison.Ordinal));
 		this._service.Queries.Should().OnlyContain(q => !q.Modded);
+	}
+
+	[Fact]
+	public void VaultFolderChanged_UsesTheQueriesOfTheNewFolder_AndKeepsTheFileOfTheOldOne()
+	{
+		string newFile = Path.Combine("new", SearchQueryService.FileName);
+		this._files[FilePath] = FileOfEarlierVersions;
+		this._files[newFile] = """[{ "QueryName": "rings" }]""";
+		this._service.Queries.Should().HaveCount(2);
+
+		this._folder = "new";
+		this._service.Queries.Select(q => q.QueryName).Should().Equal("rings");
+		this._service.Save("added", WithFilter());
+
+		this._files[newFile].Should().Contain("rings").And.Contain("added").And.NotContain("charms");
+		this._files[FilePath].Should().Be(FileOfEarlierVersions);
 	}
 
 	[Fact]

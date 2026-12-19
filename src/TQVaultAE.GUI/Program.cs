@@ -158,6 +158,10 @@ public static class Program
 #endif
 			.AddTransient<IGameFileService, GameFileService>()
 			.AddSingleton<ITagService, TagService>()
+			.AddSingleton<IVaultAffinityOrderService, VaultAffinityOrderService>()
+			.AddSingleton<IVaultAffinityService, VaultAffinityService>()
+			.AddSingleton<IRecordChoiceService, RecordChoiceService>()
+			.AddSingleton<IVaultDispatchService, VaultDispatchService>()
 
 		// Application Layer - Core Services
 		.AddSingleton<IItemMovementService, ItemMovementService>()
@@ -216,6 +220,8 @@ public static class Program
 				.AddTransient<ModLinkDialog>()
 				.AddTransient<ResultsDialog>()
 				.AddTransient<SearchDialogAdvanced>()
+				.AddTransient<VaultAffinitiesDialog>()
+				.AddTransient<RecordPickerDialog>()
 				.AddTransient<VaultMaintenanceDialog>()
 				.AddTransient<SplashScreenForm>();
 

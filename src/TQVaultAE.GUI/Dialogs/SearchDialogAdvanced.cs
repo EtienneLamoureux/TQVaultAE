@@ -330,6 +330,12 @@ public partial class SearchDialogAdvanced : VaultForm
 		if (ReferenceEquals(database, this._builtDatabase) && database.Count == this._builtCount)
 		{
 			this.Log.LogInformation("Search dialog reopened in {Elapsed} ms (items unchanged)", this._openWatch.ElapsedMilliseconds);
+			// Another vault folder has its own saved queries.
+			if (!this.SearchQueryService.Queries.SequenceEqual(this.scalingComboBoxQueryList.Items.OfType<SearchQuery>()))
+			{
+				this.scalingComboBoxQueryList.ResetText();
+				this.LoadPersonnalQueries();
+			}
 			// Closed before the given state was restored.
 			this.RestorePendingState();
 			this.scalingTextBoxSearchTerm.Focus();

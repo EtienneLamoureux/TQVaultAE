@@ -137,11 +137,14 @@ public class ResultsMoveService(
 		var changedSacks = new List<SackCollection> { target };
 		var pieces = new List<ResultsMoveOrigin>();
 
+		// The target read again since is another object, with its own copy of the items: putting these back would double them.
+		bool targetReplaced = !ReferenceEquals(this.SackAt(batch.Target.Place), target);
+
 		// The last moved first: each finds its place as it left it.
 		foreach (var origin in batch.Origins.Reverse())
 		{
 			var item = origin.Item;
-			var refused = this.CanPutBack(origin, target);
+			var refused = targetReplaced ? ResultsMoveSkip.NotFound : this.CanPutBack(origin, target);
 			if (refused is not null)
 			{
 				skipped.Add(new(item, refused.Value));

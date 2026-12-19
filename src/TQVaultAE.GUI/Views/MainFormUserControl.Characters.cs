@@ -73,6 +73,11 @@ public partial class MainFormUserControl
 	internal void RefreshCharacters() => this.comboBoxCharacter.RefreshItems();
 
 	/// <summary>
+	/// The vault folder in use changed: the characters take the tags it keeps.
+	/// </summary>
+	internal void ReloadCharacterTags() => this.comboBoxCharacter.ReloadTags();
+
+	/// <summary>
 	/// Selects a character in the list, which loads it.
 	/// </summary>
 	internal void SelectCharacter(PlayerSave save) => this.comboBoxCharacter.SelectedItem = save;

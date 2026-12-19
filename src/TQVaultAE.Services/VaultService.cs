@@ -20,7 +20,8 @@ public class VaultService(
 	IPathIO pathIO,
 	UserSettings userSettings,
 	IItemProvider itemProvider,
-	IItemTextFormatter itemText) : IVaultService
+	IItemTextFormatter itemText,
+	IVaultAffinityOrderService affinityOrder) : IVaultService
 {
 	private readonly ILogger Log = log;
 	private readonly SessionContext userContext = userContext;
@@ -33,6 +34,7 @@ public class VaultService(
 	private readonly UserSettings UserSettings = userSettings;
 	private readonly IItemProvider ItemProvider = itemProvider;
 	private readonly IItemTextFormatter ItemText = itemText;
+	private readonly IVaultAffinityOrderService AffinityOrder = affinityOrder;
 
 	/// <summary>
 	/// Creates a new empty vault file.
@@ -442,6 +444,7 @@ public class VaultService(
 		// The search finds the items again under the new name once the renamed vault is loaded.
 		this.ItemDatabaseService.RemoveContainerFromDatabase(oldFileName);
 		this.ItemDatabaseService.RemoveContainerFromDatabase(newFileName);
+		this.AffinityOrder.Rename(oldName, newName);
 		return true;
 	}
 
@@ -460,6 +463,24 @@ public class VaultService(
 	/// <param name="vaultPath">Path to the vault files</param>
 	public void UpdateVaultPath(string vaultPath)
 		=> this.UserSettings.VaultPath = vaultPath;
+
+	/// <inheritdoc/>
+	public void ReindexVaultFolder()
+	{
+		foreach (var (file, _) in this.userContext.Vaults.LoadedEntries())
+			this.ItemDatabaseService.RemoveContainerFromDatabase(file);
+
+		// Back to a folder used before: its vaults are still loaded, so reading them again would not index them.
+		foreach (var vault in this.GetLoadedVaults())
+			this.ItemDatabaseService.IndexVault(vault, vault.PlayerFile, vault.PlayerName);
+	}
+
+	/// <inheritdoc/>
+	public IReadOnlyList<PlayerCollection> GetLoadedVaults()
+		=> [.. this.userContext.Vaults.LoadedEntries()
+			.Where(entry => entry.Value is { } vault
+				&& string.Equals(entry.Key, this.GamePathResolver.GetVaultFile(vault.PlayerName), StringComparison.OrdinalIgnoreCase))
+			.Select(entry => entry.Value!)];
 
 	/// <inheritdoc/>
 	public string[] GetVaultList()
